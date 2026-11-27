@@ -1,0 +1,742 @@
+{
+ "n_total": 130,
+ "excluded": {
+  "001": "media ENF presence test failed (rho=0.38)",
+  "002": "media ENF presence test failed (rho=0.34)",
+  "003": "media ENF presence test failed (rho=-0.08)",
+  "004": "media ENF presence test failed (rho=0.08)",
+  "005": "media ENF presence test failed (rho=0.05)",
+  "007": "media ENF presence test failed (rho=0.39)",
+  "010": "media ENF presence test failed (rho=0.15)",
+  "012": "media ENF presence test failed (rho=0.10)",
+  "013": "media ENF presence test failed (rho=0.07)",
+  "014": "media ENF presence test failed (rho=-0.07)",
+  "015": "media ENF presence test failed (rho=0.08)",
+  "016": "media ENF presence test failed (rho=0.08)",
+  "017": "media ENF presence test failed (rho=0.11)",
+  "018": "media ENF presence test failed (rho=0.09)",
+  "020": "media ENF presence test failed (rho=0.21)",
+  "022": "media ENF presence test failed (rho=-0.16)",
+  "024": "media ENF presence test failed (rho=0.03)",
+  "025": "media ENF presence test failed (rho=-0.01)",
+  "026": "media ENF presence test failed (rho=-0.01)",
+  "027": "media ENF presence test failed (rho=0.31)",
+  "028": "media ENF presence test failed (rho=0.25)",
+  "029": "media ENF presence test failed (rho=0.25)",
+  "030": "media ENF presence test failed (rho=0.12)",
+  "031": "media ENF presence test failed (rho=0.14)",
+  "032": "media ENF presence test failed (rho=0.08)",
+  "033": "media ENF presence test failed (rho=0.09)",
+  "034": "media ENF presence test failed (rho=0.30)",
+  "035": "media ENF presence test failed (rho=0.03)",
+  "036": "media ENF presence test failed (rho=0.32)",
+  "037": "media ENF presence test failed (rho=0.20)",
+  "038": "media ENF presence test failed (rho=0.08)",
+  "039": "media ENF presence test failed (rho=0.26)",
+  "040": "media ENF presence test failed (rho=-0.08)",
+  "041": "media ENF presence test failed (rho=0.04)",
+  "042": "media ENF presence test failed (rho=0.28)",
+  "043": "media ENF presence test failed (rho=0.10)",
+  "044": "media ENF presence test failed (rho=0.11)",
+  "045": "media ENF presence test failed (rho=-0.20)",
+  "046": "media ENF presence test failed (rho=-0.05)",
+  "048": "media ENF presence test failed (rho=0.25)",
+  "049": "media ENF presence test failed (rho=-0.11)",
+  "050": "media ENF presence test failed (rho=0.37)",
+  "051": "media ENF presence test failed (rho=-0.11)",
+  "052": "media ENF presence test failed (rho=0.41)",
+  "053": "media ENF presence test failed (rho=0.28)",
+  "056": "media ENF presence test failed (rho=-0.12)",
+  "058": "media ENF presence test failed (rho=0.22)",
+  "059": "media ENF presence test failed (rho=0.48)",
+  "063": "media ENF presence test failed (rho=-0.02)",
+  "064": "media ENF presence test failed (rho=0.37)",
+  "065": "media ENF presence test failed (rho=0.34)",
+  "067": "media ENF presence test failed (rho=0.43)",
+  "068": "media ENF presence test failed (rho=0.18)",
+  "069": "media ENF presence test failed (rho=0.08)",
+  "070": "media ENF presence test failed (rho=0.19)",
+  "071": "media ENF presence test failed (rho=-0.01)",
+  "072": "media ENF presence test failed (rho=0.17)",
+  "073": "media ENF presence test failed (rho=0.07)",
+  "074": "media ENF presence test failed (rho=-0.13)",
+  "075": "media ENF presence test failed (rho=0.31)",
+  "076": "media ENF presence test failed (rho=0.12)",
+  "077": "media ENF presence test failed (rho=0.08)",
+  "078": "media ENF presence test failed (rho=0.17)",
+  "079": "media ENF presence test failed (rho=0.29)",
+  "080": "media ENF presence test failed (rho=0.04)",
+  "081": "media ENF presence test failed (rho=0.18)",
+  "082": "media ENF presence test failed (rho=-0.27)",
+  "083": "media ENF presence test failed (rho=0.06)",
+  "084": "media ENF presence test failed (rho=0.11)",
+  "085": "media ENF presence test failed (rho=0.11)",
+  "086": "media ENF presence test failed (rho=0.16)",
+  "087": "media ENF presence test failed (rho=0.02)",
+  "088": "media ENF presence test failed (rho=0.34)",
+  "089": "media ENF presence test failed (rho=0.43)",
+  "092": "media ENF presence test failed (rho=0.20)",
+  "097": "media ENF presence test failed (rho=0.38)",
+  "098": "media ENF presence test failed (rho=0.12)",
+  "125": "media ENF presence test failed (rho=0.27)",
+  "126": "media ENF presence test failed (rho=0.19)",
+  "127": "media ENF presence test failed (rho=0.36)",
+  "128": "media ENF presence test failed (rho=0.01)",
+  "129": "media ENF presence test failed (rho=0.27)"
+ },
+ "per_recording": {
+  "001": {
+   "h": 3,
+   "rho_full": 0.3753246501475481,
+   "dur_s": 482.0025
+  },
+  "002": {
+   "h": 2,
+   "rho_full": 0.3388685572977217,
+   "dur_s": 537.0025
+  },
+  "003": {
+   "h": 1,
+   "rho_full": -0.07657956176354772,
+   "dur_s": 652.0025
+  },
+  "004": {
+   "h": 2,
+   "rho_full": 0.08125102278817892,
+   "dur_s": 604.0025
+  },
+  "005": {
+   "h": 1,
+   "rho_full": 0.0469166257262092,
+   "dur_s": 673.0025
+  },
+  "006": {
+   "h": 2,
+   "rho_full": 0.7094564573277566,
+   "dur_s": 565.0
+  },
+  "007": {
+   "h": 2,
+   "rho_full": 0.3851470954417998,
+   "dur_s": 604.0
+  },
+  "008": {
+   "h": 2,
+   "rho_full": 0.9639685646350917,
+   "dur_s": 761.0025
+  },
+  "009": {
+   "h": 2,
+   "rho_full": 0.6798850251123499,
+   "dur_s": 762.0025
+  },
+  "010": {
+   "h": 2,
+   "rho_full": 0.1455777718830235,
+   "dur_s": 730.0025
+  },
+  "011": {
+   "h": 2,
+   "rho_full": 0.9617108830898368,
+   "dur_s": 749.0025
+  },
+  "012": {
+   "h": 2,
+   "rho_full": 0.09869609553788503,
+   "dur_s": 647.0025
+  },
+  "013": {
+   "h": 3,
+   "rho_full": 0.06987331773721113,
+   "dur_s": 638.0025
+  },
+  "014": {
+   "h": 3,
+   "rho_full": -0.07422570848966611,
+   "dur_s": 712.0025
+  },
+  "015": {
+   "h": 2,
+   "rho_full": 0.0780582972406166,
+   "dur_s": 628.0025
+  },
+  "016": {
+   "h": 3,
+   "rho_full": 0.07632345586864378,
+   "dur_s": 722.0025
+  },
+  "017": {
+   "h": 3,
+   "rho_full": 0.10876546590478091,
+   "dur_s": 649.0025
+  },
+  "018": {
+   "h": 3,
+   "rho_full": 0.0902138780125199,
+   "dur_s": 706.0025
+  },
+  "019": {
+   "h": 2,
+   "rho_full": 0.9873361054706896,
+   "dur_s": 743.0025
+  },
+  "020": {
+   "h": 2,
+   "rho_full": 0.20992279454776727,
+   "dur_s": 705.0025
+  },
+  "021": {
+   "h": 2,
+   "rho_full": 0.9885374562657789,
+   "dur_s": 628.0025
+  },
+  "022": {
+   "h": 3,
+   "rho_full": -0.15682108941758371,
+   "dur_s": 700.0025
+  },
+  "023": {
+   "h": 2,
+   "rho_full": 0.664978055526042,
+   "dur_s": 749.0025
+  },
+  "024": {
+   "h": 3,
+   "rho_full": 0.033755062469147126,
+   "dur_s": 499.0025
+  },
+  "025": {
+   "h": 3,
+   "rho_full": -0.010810109386695221,
+   "dur_s": 861.0025
+  },
+  "026": {
+   "h": 2,
+   "rho_full": -0.009795040275143628,
+   "dur_s": 719.0025
+  },
+  "027": {
+   "h": 2,
+   "rho_full": 0.3073201606084669,
+   "dur_s": 709.0025
+  },
+  "028": {
+   "h": 2,
+   "rho_full": 0.24600965969095087,
+   "dur_s": 569.0025
+  },
+  "029": {
+   "h": 2,
+   "rho_full": 0.24525635325870987,
+   "dur_s": 684.0025
+  },
+  "030": {
+   "h": 2,
+   "rho_full": 0.11967473853380245,
+   "dur_s": 632.0025
+  },
+  "031": {
+   "h": 2,
+   "rho_full": 0.14092305978413536,
+   "dur_s": 649.0025
+  },
+  "032": {
+   "h": 3,
+   "rho_full": 0.0786896227976816,
+   "dur_s": 650.0025
+  },
+  "033": {
+   "h": 2,
+   "rho_full": 0.08992196486891435,
+   "dur_s": 829.0025
+  },
+  "034": {
+   "h": 2,
+   "rho_full": 0.30331644259804036,
+   "dur_s": 658.0025
+  },
+  "035": {
+   "h": 2,
+   "rho_full": 0.027184739282554715,
+   "dur_s": 665.0025
+  },
+  "036": {
+   "h": 2,
+   "rho_full": 0.31919645779321276,
+   "dur_s": 603.0025
+  },
+  "037": {
+   "h": 2,
+   "rho_full": 0.19851150923829472,
+   "dur_s": 647.0025
+  },
+  "038": {
+   "h": 3,
+   "rho_full": 0.07541783430756667,
+   "dur_s": 953.0025
+  },
+  "039": {
+   "h": 2,
+   "rho_full": 0.2598862428780519,
+   "dur_s": 694.0025
+  },
+  "040": {
+   "h": 3,
+   "rho_full": -0.08382860333010607,
+   "dur_s": 621.0025
+  },
+  "041": {
+   "h": 2,
+   "rho_full": 0.03713902918380269,
+   "dur_s": 804.0025
+  },
+  "042": {
+   "h": 2,
+   "rho_full": 0.2796762418107814,
+   "dur_s": 657.0025
+  },
+  "043": {
+   "h": 2,
+   "rho_full": 0.1039722380539234,
+   "dur_s": 607.0025
+  },
+  "044": {
+   "h": 3,
+   "rho_full": 0.10673065205252108,
+   "dur_s": 607.0025
+  },
+  "045": {
+   "h": 3,
+   "rho_full": -0.1978187124508984,
+   "dur_s": 607.0025
+  },
+  "046": {
+   "h": 3,
+   "rho_full": -0.05144864191927948,
+   "dur_s": 602.0025
+  },
+  "047": {
+   "h": 2,
+   "rho_full": 0.6859980302141648,
+   "dur_s": 455.0025
+  },
+  "048": {
+   "h": 2,
+   "rho_full": 0.24863699147561416,
+   "dur_s": 696.0025
+  },
+  "049": {
+   "h": 3,
+   "rho_full": -0.10774467104238,
+   "dur_s": 623.0025
+  },
+  "050": {
+   "h": 2,
+   "rho_full": 0.3657573306209019,
+   "dur_s": 604.0025
+  },
+  "051": {
+   "h": 3,
+   "rho_full": -0.1071369003807179,
+   "dur_s": 628.0025
+  },
+  "052": {
+   "h": 2,
+   "rho_full": 0.407056031906013,
+   "dur_s": 589.0025
+  },
+  "053": {
+   "h": 2,
+   "rho_full": 0.28089726501821155,
+   "dur_s": 439.0025
+  },
+  "054": {
+   "h": 2,
+   "rho_full": 0.6382146701246497,
+   "dur_s": 675.0025
+  },
+  "055": {
+   "h": 2,
+   "rho_full": 0.5508995376269618,
+   "dur_s": 624.0025
+  },
+  "056": {
+   "h": 3,
+   "rho_full": -0.12134469804276339,
+   "dur_s": 608.0025
+  },
+  "057": {
+   "h": 2,
+   "rho_full": 0.5594496531902213,
+   "dur_s": 598.0025
+  },
+  "058": {
+   "h": 2,
+   "rho_full": 0.2168812852438315,
+   "dur_s": 603.0025
+  },
+  "059": {
+   "h": 2,
+   "rho_full": 0.4760042140053422,
+   "dur_s": 567.0025
+  },
+  "060": {
+   "h": 2,
+   "rho_full": 0.5419077893609949,
+   "dur_s": 627.0025
+  },
+  "061": {
+   "h": 2,
+   "rho_full": 0.9246603633362519,
+   "dur_s": 602.0025
+  },
+  "062": {
+   "h": 2,
+   "rho_full": 0.942771469264452,
+   "dur_s": 461.0025
+  },
+  "063": {
+   "h": 3,
+   "rho_full": -0.01658440652073989,
+   "dur_s": 647.0025
+  },
+  "064": {
+   "h": 2,
+   "rho_full": 0.3666224480989441,
+   "dur_s": 622.0025
+  },
+  "065": {
+   "h": 2,
+   "rho_full": 0.33719956489838854,
+   "dur_s": 622.0025
+  },
+  "066": {
+   "h": 2,
+   "rho_full": 0.5257034024977845,
+   "dur_s": 616.0025
+  },
+  "067": {
+   "h": 2,
+   "rho_full": 0.43481262302275775,
+   "dur_s": 604.0025
+  },
+  "068": {
+   "h": 2,
+   "rho_full": 0.17607530903420504,
+   "dur_s": 592.0
+  },
+  "069": {
+   "h": 2,
+   "rho_full": 0.07745594243569127,
+   "dur_s": 604.0025
+  },
+  "070": {
+   "h": 2,
+   "rho_full": 0.1913473744670906,
+   "dur_s": 600.0025
+  },
+  "071": {
+   "h": 2,
+   "rho_full": -0.010881722308666013,
+   "dur_s": 601.0025
+  },
+  "072": {
+   "h": 2,
+   "rho_full": 0.17132801085063998,
+   "dur_s": 607.0025
+  },
+  "073": {
+   "h": 2,
+   "rho_full": 0.0728022323607167,
+   "dur_s": 583.0025
+  },
+  "074": {
+   "h": 2,
+   "rho_full": -0.12795098304186978,
+   "dur_s": 604.0025
+  },
+  "075": {
+   "h": 2,
+   "rho_full": 0.31293361069720976,
+   "dur_s": 595.0025
+  },
+  "076": {
+   "h": 2,
+   "rho_full": 0.12297583519473781,
+   "dur_s": 541.0025
+  },
+  "077": {
+   "h": 2,
+   "rho_full": 0.07617136938251362,
+   "dur_s": 597.0025
+  },
+  "078": {
+   "h": 2,
+   "rho_full": 0.1663160828505719,
+   "dur_s": 600.0025
+  },
+  "079": {
+   "h": 2,
+   "rho_full": 0.28674004898571964,
+   "dur_s": 597.0025
+  },
+  "080": {
+   "h": 3,
+   "rho_full": 0.03596813481189753,
+   "dur_s": 496.0025
+  },
+  "081": {
+   "h": 2,
+   "rho_full": 0.17920132229013402,
+   "dur_s": 602.0025
+  },
+  "082": {
+   "h": 3,
+   "rho_full": -0.26995191112926104,
+   "dur_s": 604.0025
+  },
+  "083": {
+   "h": 1,
+   "rho_full": 0.0646009525881197,
+   "dur_s": 600.0025
+  },
+  "084": {
+   "h": 2,
+   "rho_full": 0.11387342749442465,
+   "dur_s": 600.0025
+  },
+  "085": {
+   "h": 2,
+   "rho_full": 0.11428571815304595,
+   "dur_s": 420.0025
+  },
+  "086": {
+   "h": 3,
+   "rho_full": 0.16087096688991526,
+   "dur_s": 604.0025
+  },
+  "087": {
+   "h": 3,
+   "rho_full": 0.020545660820911204,
+   "dur_s": 598.0025
+  },
+  "088": {
+   "h": 2,
+   "rho_full": 0.3440507117526039,
+   "dur_s": 600.0025
+  },
+  "089": {
+   "h": 2,
+   "rho_full": 0.4327277732229376,
+   "dur_s": 418.0025
+  },
+  "090": {
+   "h": 2,
+   "rho_full": 0.963607437544344,
+   "dur_s": 604.0025
+  },
+  "091": {
+   "h": 2,
+   "rho_full": 0.964932057952957,
+   "dur_s": 596.0025
+  },
+  "092": {
+   "h": 2,
+   "rho_full": 0.20120965443735897,
+   "dur_s": 268.0025
+  },
+  "093": {
+   "h": 2,
+   "rho_full": 0.9744613066380852,
+   "dur_s": 599.0025
+  },
+  "094": {
+   "h": 2,
+   "rho_full": 0.983411854462363,
+   "dur_s": 609.0025
+  },
+  "095": {
+   "h": 2,
+   "rho_full": 0.950095822971706,
+   "dur_s": 599.0
+  },
+  "096": {
+   "h": 2,
+   "rho_full": 0.9526206154918619,
+   "dur_s": 604.0025
+  },
+  "097": {
+   "h": 2,
+   "rho_full": 0.37657115028533233,
+   "dur_s": 594.0025
+  },
+  "098": {
+   "h": 2,
+   "rho_full": 0.12349847283327828,
+   "dur_s": 659.0025
+  },
+  "099": {
+   "h": 2,
+   "rho_full": 0.9958409344209633,
+   "dur_s": 593.0025
+  },
+  "100": {
+   "h": 2,
+   "rho_full": 0.9990563750634657,
+   "dur_s": 601.0025
+  },
+  "101": {
+   "h": 2,
+   "rho_full": 0.9854425672832948,
+   "dur_s": 601.0025
+  },
+  "102": {
+   "h": 2,
+   "rho_full": 0.9956871707434238,
+   "dur_s": 601.0025
+  },
+  "103": {
+   "h": 3,
+   "rho_full": 0.9819998942695919,
+   "dur_s": 610.0025
+  },
+  "104": {
+   "h": 2,
+   "rho_full": 0.9840344222148462,
+   "dur_s": 577.0025
+  },
+  "105": {
+   "h": 2,
+   "rho_full": 0.9911266492135591,
+   "dur_s": 552.0025
+  },
+  "106": {
+   "h": 2,
+   "rho_full": 0.9658496826127898,
+   "dur_s": 593.0025
+  },
+  "107": {
+   "h": 2,
+   "rho_full": 0.9606187436736292,
+   "dur_s": 461.0025
+  },
+  "108": {
+   "h": 2,
+   "rho_full": 0.9747626060771059,
+   "dur_s": 612.0025
+  },
+  "109": {
+   "h": 2,
+   "rho_full": 0.999354792765463,
+   "dur_s": 605.0025
+  },
+  "110": {
+   "h": 2,
+   "rho_full": 0.9839192730562909,
+   "dur_s": 586.0025
+  },
+  "111": {
+   "h": 2,
+   "rho_full": 0.9991113101537963,
+   "dur_s": 599.0025
+  },
+  "112": {
+   "h": 2,
+   "rho_full": 0.9972498473309025,
+   "dur_s": 580.0025
+  },
+  "113": {
+   "h": 2,
+   "rho_full": 0.9944311287405765,
+   "dur_s": 599.0025
+  },
+  "114": {
+   "h": 2,
+   "rho_full": 0.9223003983763888,
+   "dur_s": 573.0
+  },
+  "115": {
+   "h": 2,
+   "rho_full": 0.9994564775344966,
+   "dur_s": 335.0025
+  },
+  "116": {
+   "h": 2,
+   "rho_full": 0.700317842446796,
+   "dur_s": 579.0025
+  },
+  "117": {
+   "h": 2,
+   "rho_full": 0.9768332869037101,
+   "dur_s": 351.975
+  },
+  "118": {
+   "h": 2,
+   "rho_full": 0.9804371150825097,
+   "dur_s": 617.0025
+  },
+  "119": {
+   "h": 2,
+   "rho_full": 0.9944725225273817,
+   "dur_s": 617.0025
+  },
+  "120": {
+   "h": 2,
+   "rho_full": 0.98769471046135,
+   "dur_s": 592.0025
+  },
+  "121": {
+   "h": 2,
+   "rho_full": 0.9855407938117451,
+   "dur_s": 579.0025
+  },
+  "122": {
+   "h": 2,
+   "rho_full": 0.9995864690097733,
+   "dur_s": 592.0025
+  },
+  "123": {
+   "h": 2,
+   "rho_full": 0.9845298744842907,
+   "dur_s": 516.0025
+  },
+  "124": {
+   "h": 2,
+   "rho_full": 0.9755029059597228,
+   "dur_s": 592.0025
+  },
+  "125": {
+   "h": 2,
+   "rho_full": 0.27209019106637766,
+   "dur_s": 592.0025
+  },
+  "126": {
+   "h": 2,
+   "rho_full": 0.1900977466957646,
+   "dur_s": 567.0025
+  },
+  "127": {
+   "h": 2,
+   "rho_full": 0.36097923407991533,
+   "dur_s": 567.0025
+  },
+  "128": {
+   "h": 3,
+   "rho_full": 0.010230554958998567,
+   "dur_s": 579.0025
+  },
+  "129": {
+   "h": 3,
+   "rho_full": 0.26924690765703824,
+   "dur_s": 617.0025
+  },
+  "130": {
+   "h": 3,
+   "rho_full": 0.9509350970735915,
+   "dur_s": 655.0025
+  }
+ },
+ "n_included": 48,
+ "n_noise_files": 50,
+ "criterion": "full-length Pearson(ENF_media, ENF_ref) >= 0.5 (8 s STFT frames, 1 s hop, best of harmonics 1-3)"
+}

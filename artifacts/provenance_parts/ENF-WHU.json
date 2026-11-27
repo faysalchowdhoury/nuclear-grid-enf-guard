@@ -1,0 +1,2489 @@
+{
+ "citation": "G. Hua, H. Liao, H. Zhang, D. Ye, J. Ma, 'Robust ENF Estimation Based on Harmonic Enhancement and Maximum Weight Clique', IEEE TIFS 16:3874-3887, 2021, doi:10.1109/TIFS.2021.3099697",
+ "source": "https://github.com/ghua-ac/ENF-WHU-Dataset",
+ "license": "MIT",
+ "grid": "China (50 Hz nominal), Wuhan University campus",
+ "processing": "audio decimated to 400 Hz with polyphase anti-alias filter; H1_ref kept at native 400 Hz; sha256 refers to the original downloaded bytes",
+ "files": {
+  "H1_ref/001_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/001_ref.wav",
+   "sha256": "b86e58d85ce9a4b5d19ae1ebd5434e9bb106903d554cf21a94e42dd8076e76b9",
+   "bytes": 385646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 192801
+  },
+  "H1_ref/002_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/002_ref.wav",
+   "sha256": "b24fffd825d4f47d3e0bef78fb0986189c4a95e8355c4e7fc5c93257f1ef82bd",
+   "bytes": 429646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 214801
+  },
+  "H1_ref/003_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/003_ref.wav",
+   "sha256": "1e387dd020a013d9a3c52b51950ff70e31831ef772fcb154bc1797c46caaca05",
+   "bytes": 521646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 260801
+  },
+  "H1_ref/004_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/004_ref.wav",
+   "sha256": "d7ae9654bee77f67170f54a1566b9ed59b1f4df3dc9405330f43d50d26bb635b",
+   "bytes": 483246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241601
+  },
+  "H1_ref/005_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/005_ref.wav",
+   "sha256": "90c9fb87330d9fab85dda5458e0a59c2d7e396f41b69a18bcca0dde46e0f70cc",
+   "bytes": 538446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 269201
+  },
+  "H1_ref/006_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/006_ref.wav",
+   "sha256": "00793f472c98087540fd054d0ddd6eea04458cb71a04c18e5afc903f1a54a423",
+   "bytes": 452044,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 226000
+  },
+  "H1_ref/007_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/007_ref.wav",
+   "sha256": "2c8e581d34c78b5f208c976f70dcf4a446dbedfd3384a0323e24712217ee48b2",
+   "bytes": 483244,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241600
+  },
+  "H1_ref/008_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/008_ref.wav",
+   "sha256": "daf1234a37ac04961c66af09477d8321dacc18ed975e7d65a82fba3d11a105a0",
+   "bytes": 608846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 304401
+  },
+  "H1_ref/009_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/009_ref.wav",
+   "sha256": "36d3a6ded5bc84e7e80c988925a03c93a1e0cd9d765d1ee6ac70df26ca9200cf",
+   "bytes": 609646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 304801
+  },
+  "H1_ref/010_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/010_ref.wav",
+   "sha256": "d287d542b4d7d557286427a08d62f68e8c18ff38bdd4ddeefa419e26a0c13b0a",
+   "bytes": 584046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 292001
+  },
+  "H1_ref/011_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/011_ref.wav",
+   "sha256": "455ffc2f0d93c78efcfff0b21a88ecb736e05627c372f4995c8a18fe7bfca7d3",
+   "bytes": 599246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 299601
+  },
+  "H1_ref/012_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/012_ref.wav",
+   "sha256": "7fb52a1fc1a02cc586651b00ed9eae99f40f6c571e3654e86e72b21b358c465e",
+   "bytes": 517646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 258801
+  },
+  "H1_ref/013_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/013_ref.wav",
+   "sha256": "02f0e0aa614b3fbc3a4a853fd15414e2c3b9b83b7268577b2d0ffd7d885e08ff",
+   "bytes": 510446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 255201
+  },
+  "H1_ref/014_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/014_ref.wav",
+   "sha256": "cc46ae528a55632c1cabf79b7e5789b6fc8ccaacbbab013d2e00256e731e14d6",
+   "bytes": 569646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 284801
+  },
+  "H1_ref/015_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/015_ref.wav",
+   "sha256": "cd79618b11063a19765229117137cfb8dfc23db037f9871547d52f4749c83604",
+   "bytes": 502446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 251201
+  },
+  "H1_ref/016_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/016_ref.wav",
+   "sha256": "031ce716c2f62abb6369748b46a5a5837f6d958c61e1a03c99891dc72ed6afa9",
+   "bytes": 577646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 288801
+  },
+  "H1_ref/017_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/017_ref.wav",
+   "sha256": "7ff286693f1e5d5a823d9b7835dd8965e2fda604955340aaf3a5e2950a3c443a",
+   "bytes": 519246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 259601
+  },
+  "H1_ref/018_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/018_ref.wav",
+   "sha256": "dc145952682faaf143614016eb5247544867492a7f9b34277eb66e2204da19e6",
+   "bytes": 564846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 282401
+  },
+  "H1_ref/019_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/019_ref.wav",
+   "sha256": "4b736b978423908d6c5442c96cbf5570eb1edab54319c57b535b6e6fe44dbb4e",
+   "bytes": 594446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 297201
+  },
+  "H1_ref/020_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/020_ref.wav",
+   "sha256": "556bebab4d1d5103d202bc90aa11c322c942b54bb8d8027fd2667a27b9e49c6a",
+   "bytes": 564046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 282001
+  },
+  "H1_ref/021_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/021_ref.wav",
+   "sha256": "7c3b9853425658e11af7536347821ac22f94e49eb2792092ef017e0c1c9a7ecd",
+   "bytes": 502446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 251201
+  },
+  "H1_ref/022_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/022_ref.wav",
+   "sha256": "a1883dec798c88e7fbc051c4788a4216cf46bbc7bc5e4b743d3547a51891e6ac",
+   "bytes": 560046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 280001
+  },
+  "H1_ref/023_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/023_ref.wav",
+   "sha256": "89ee645e852e1e3d38209f50b0d4c8cfa37ffd58d744eba82ab671aa44408927",
+   "bytes": 599246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 299601
+  },
+  "H1_ref/024_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/024_ref.wav",
+   "sha256": "1d572151cb58cfefcd9f67c44f46e7bb12edf8e013c0df041d088dd27fb8a2d9",
+   "bytes": 399246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 199601
+  },
+  "H1_ref/025_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/025_ref.wav",
+   "sha256": "7201553999df5c8a0a4911e3c19572245df3681d2a971530c438560248ed4588",
+   "bytes": 688846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 344401
+  },
+  "H1_ref/026_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/026_ref.wav",
+   "sha256": "c9004c4808c00a8e7891237a2402d963afcc37291579fc3f74aacfbe56f8dea5",
+   "bytes": 575246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 287601
+  },
+  "H1_ref/027_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/027_ref.wav",
+   "sha256": "54eccf2d9a9125416d83adc62f8d547ac8e6f228dd7a0f8534c273c7fce05d10",
+   "bytes": 567246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 283601
+  },
+  "H1_ref/028_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/028_ref.wav",
+   "sha256": "b15ea02d0bcac34f485cded6aa153450aef1a8588ebc09960171d5f3e702f5c5",
+   "bytes": 455246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 227601
+  },
+  "H1_ref/029_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/029_ref.wav",
+   "sha256": "2a4a0bda7063f5b3722dadf317ec4c43e25073954f007649f64d93e97572c144",
+   "bytes": 547246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 273601
+  },
+  "H1_ref/030_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/030_ref.wav",
+   "sha256": "47872958cb9e6435b372fc9fe7e71c3eabadfa3857433aec49106d69d9b40222",
+   "bytes": 505646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 252801
+  },
+  "H1_ref/031_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/031_ref.wav",
+   "sha256": "c0034c6fdb40c16fc12db7ceab651e2a464a6fe93b77dba4de6ad945c67792f3",
+   "bytes": 519246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 259601
+  },
+  "H1_ref/032_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/032_ref.wav",
+   "sha256": "baaa5430659c52becf64e279d6a7366a8453368d34bb442c0caa0a6c88916589",
+   "bytes": 520046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 260001
+  },
+  "H1_ref/033_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/033_ref.wav",
+   "sha256": "f21f954162ed37a60218c0ba33326e078c515d7786b7ce814874836aade47a25",
+   "bytes": 663246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 331601
+  },
+  "H1_ref/034_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/034_ref.wav",
+   "sha256": "c0d12f48ecc55de64362156c8713aef2e73878656e534980a9edfefec537dd77",
+   "bytes": 526446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 263201
+  },
+  "H1_ref/035_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/035_ref.wav",
+   "sha256": "881fc32b4135df9e05841df7d4151a0cfa28e3fc255f081114f1bee37481c1b9",
+   "bytes": 532046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 266001
+  },
+  "H1_ref/036_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/036_ref.wav",
+   "sha256": "c8eca8ba992133e197fbae2b06802b01eb469fc88698c36d5802cb29784d9e7c",
+   "bytes": 482446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241201
+  },
+  "H1_ref/037_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/037_ref.wav",
+   "sha256": "c5acf1df5822a5445081c5946070d4b3b0c8c21f5b195649a306dac15eadec6d",
+   "bytes": 517646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 258801
+  },
+  "H1_ref/038_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/038_ref.wav",
+   "sha256": "90a5035cbdfdfccfbdbe77013537cb71b3fdde49815530e2b1de51e566a81bf5",
+   "bytes": 762446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 381201
+  },
+  "H1_ref/039_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/039_ref.wav",
+   "sha256": "99ceaaa9815dfc0bb78c32aee3700e19e6d5ece41fbff6b29165433b10c839be",
+   "bytes": 555246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 277601
+  },
+  "H1_ref/040_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/040_ref.wav",
+   "sha256": "8e7b2cd831952d72728be26bb53506ad50dea6d9450932bbd4428556c3acfaeb",
+   "bytes": 496846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 248401
+  },
+  "H1_ref/041_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/041_ref.wav",
+   "sha256": "d1b12e7f5a9d20a6ed84be55270613ce9fc8ff683a8032da7c4d76cc7821e50b",
+   "bytes": 643246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 321601
+  },
+  "H1_ref/042_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/042_ref.wav",
+   "sha256": "dab117ab369b245e51b4994732d2fd0e6a0c951ca00f65acd5b59f4fc2c72644",
+   "bytes": 525646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 262801
+  },
+  "H1_ref/043_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/043_ref.wav",
+   "sha256": "9ef5fdbb6b03fb05082952e30f8afebfd96640b09e46773f5e0097b396fd221b",
+   "bytes": 485646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 242801
+  },
+  "H1_ref/044_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/044_ref.wav",
+   "sha256": "47f068583d1bb6d02f88f77a8f1efd8bd64b4dac3bd192c3eadf4c7a97c5d35c",
+   "bytes": 485646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 242801
+  },
+  "H1_ref/045_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/045_ref.wav",
+   "sha256": "51985c6d6f58e0adf59f006075a2a2a169d13089a02c7cb688a859ee78c9a2ac",
+   "bytes": 485646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 242801
+  },
+  "H1_ref/046_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/046_ref.wav",
+   "sha256": "4cd5f26dd7ac6576067e321b5cfbcc7ea33a3fdf3603bf48df71c37bdddf2f5f",
+   "bytes": 481646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240801
+  },
+  "H1_ref/047_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/047_ref.wav",
+   "sha256": "9205fd49f762a6bcfc2577a2ed6bc27871dbb9e1a72f7070d0466deb24be7c15",
+   "bytes": 364046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 182001
+  },
+  "H1_ref/048_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/048_ref.wav",
+   "sha256": "02b82f1c87277c110801c0e4e5d49f36b94044591491d5b00a5d0d5ffd34ad79",
+   "bytes": 556846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 278401
+  },
+  "H1_ref/049_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/049_ref.wav",
+   "sha256": "16adc9586424100a980ca0b0270a3d82e8f455cb0343cfcdee447fda141d1e5b",
+   "bytes": 498446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 249201
+  },
+  "H1_ref/050_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/050_ref.wav",
+   "sha256": "59ad31ceccdab2ee07e90498c5a21b74775e10911792c261f07cf5180a56b868",
+   "bytes": 483246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241601
+  },
+  "H1_ref/051_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/051_ref.wav",
+   "sha256": "812dc41e3fdda3c45aab87e4c162dd38a99fab077a3931f0752005766e48ae98",
+   "bytes": 502446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 251201
+  },
+  "H1_ref/052_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/052_ref.wav",
+   "sha256": "f631eafb764b675c21fcc57a91986ea1afa2db1cf455deb4a559888acc5c8ebc",
+   "bytes": 471246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 235601
+  },
+  "H1_ref/053_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/053_ref.wav",
+   "sha256": "e869f2c030ec76658254dd8310ddd04df77f7948612f6743da6d97a4550e5ae7",
+   "bytes": 351246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 175601
+  },
+  "H1_ref/054_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/054_ref.wav",
+   "sha256": "c8e9ec39477c67a057ddd2db620e4931dbbcc9ef433991056eb4af3254d41259",
+   "bytes": 540046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 270001
+  },
+  "H1_ref/055_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/055_ref.wav",
+   "sha256": "883bb332f44ce324b1c6510c9d6164b244ff2e954dd2d5eeef5b748d37cdb05a",
+   "bytes": 499246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 249601
+  },
+  "H1_ref/056_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/056_ref.wav",
+   "sha256": "ab7d2b4a133e81af75171be8eda99c2def1bd819f10c7d5d5352368da14c0c5e",
+   "bytes": 486446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 243201
+  },
+  "H1_ref/057_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/057_ref.wav",
+   "sha256": "28fb2bcf008feae9e7fbf51997b74addb92c9dae3cba826844e75c80cb2d0b3a",
+   "bytes": 478446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 239201
+  },
+  "H1_ref/058_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/058_ref.wav",
+   "sha256": "401f7f12d8a7ecfaf451bbeb407cd254df0aedefac50c3a41fe371f5253c50bd",
+   "bytes": 482446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241201
+  },
+  "H1_ref/059_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/059_ref.wav",
+   "sha256": "4c90286aecf83bbfcf180a9ea86c0bf2d4aaa1d66c032d68556ecefe63bee7a1",
+   "bytes": 453646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 226801
+  },
+  "H1_ref/060_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/060_ref.wav",
+   "sha256": "a0c4ee2ad6682bae7b2c8f65acc5e98eedb9140b69dae3575d2b357497f5ea50",
+   "bytes": 501646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 250801
+  },
+  "H1_ref/061_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/061_ref.wav",
+   "sha256": "8dc2f4e114b2997bad7b22d4daa052e5d8e33205cb2fc562bd22e2deb9e3ce38",
+   "bytes": 481646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240801
+  },
+  "H1_ref/062_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/062_ref.wav",
+   "sha256": "c988aabdfe30674739b5823a9c5a8f9bd3523df4177881e9650b7262ccad4084",
+   "bytes": 368846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 184401
+  },
+  "H1_ref/063_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/063_ref.wav",
+   "sha256": "6afcc1e58766bba3925948bb599265e8a37323cc8f5f144d195720a4a3efa4c4",
+   "bytes": 517646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 258801
+  },
+  "H1_ref/064_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/064_ref.wav",
+   "sha256": "a8f952402d4fd6720a3c1df5967cf27339e618fc804ac663286871d28155e1bf",
+   "bytes": 497646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 248801
+  },
+  "H1_ref/065_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/065_ref.wav",
+   "sha256": "dae2f9f187d6bcd4715760edf8f1973fa09f8516f93cbeafde90736ec1ab2a52",
+   "bytes": 497646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 248801
+  },
+  "H1_ref/066_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/066_ref.wav",
+   "sha256": "8f9fc52929c87c2ce4b18cde4b4a8c6206c884d8aed6f633239f89aa06b6effb",
+   "bytes": 492846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 246401
+  },
+  "H1_ref/067_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/067_ref.wav",
+   "sha256": "eafee0c5d312a9e08c93e3dba032048192f3b8951d061a42afd4d11275c9be00",
+   "bytes": 483246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241601
+  },
+  "H1_ref/068_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/068_ref.wav",
+   "sha256": "52bbf858c40ee3632778dd2afcdd6637a097c6a264c0c095634ce54529160b0a",
+   "bytes": 473644,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 236800
+  },
+  "H1_ref/069_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/069_ref.wav",
+   "sha256": "d5996a93644f6e0c9da57ba88bfac1130afb266143c99463347ec5480035bc65",
+   "bytes": 483246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241601
+  },
+  "H1_ref/070_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/070_ref.wav",
+   "sha256": "bb44cffb18405311dee986d72e4ce70c862325c9e395f80179f09665e2536701",
+   "bytes": 480046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240001
+  },
+  "H1_ref/071_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/071_ref.wav",
+   "sha256": "0b4354b75b8e488cec6ea54bd2e77000fa1179aa4760bd28bffe8bdcf80e89a6",
+   "bytes": 480846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240401
+  },
+  "H1_ref/072_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/072_ref.wav",
+   "sha256": "c96cc3f3d0e9031e1ab0a1b3a859193f87181926c66dc2ab4ecc9d104aaf16f0",
+   "bytes": 485646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 242801
+  },
+  "H1_ref/073_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/073_ref.wav",
+   "sha256": "a7bda26439620725afb02a057b761cb9628462b12e501744e050615fb7102724",
+   "bytes": 466446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 233201
+  },
+  "H1_ref/074_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/074_ref.wav",
+   "sha256": "241a944900530b606a9c9de76cfafcc27de15d0d25761f4085b5c782a5648a5e",
+   "bytes": 483246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241601
+  },
+  "H1_ref/075_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/075_ref.wav",
+   "sha256": "16dfdd82947d7afebbfc690aa49a1b4a32c44be6d130c2d439485b4667f39758",
+   "bytes": 476046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 238001
+  },
+  "H1_ref/076_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/076_ref.wav",
+   "sha256": "5e7bb50f3f02d0e404e5cd4bab597808ff43add56e0ecff25f43890f2556f48c",
+   "bytes": 432846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 216401
+  },
+  "H1_ref/077_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/077_ref.wav",
+   "sha256": "e4964afcd9dc1bd445809d74c90f23b95497523605155a83948683ca84f2c9dd",
+   "bytes": 477646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 238801
+  },
+  "H1_ref/078_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/078_ref.wav",
+   "sha256": "568acb162244bf44aea027a48178144562c5c6b55c6e3872d7dc7f3e95709628",
+   "bytes": 480046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240001
+  },
+  "H1_ref/079_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/079_ref.wav",
+   "sha256": "df7933df239d2bfa3eeb05e366703f7460068ee109588e38484ee56cb5a58350",
+   "bytes": 477646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 238801
+  },
+  "H1_ref/080_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/080_ref.wav",
+   "sha256": "8fed58c00451c694492f4d9debc0cadb4cd99c5e51a61bb89b671b0623e0c31f",
+   "bytes": 396846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 198401
+  },
+  "H1_ref/081_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/081_ref.wav",
+   "sha256": "1c6d64db40101fcb949fe7e9af831fccf89a95a8be5c8fbce133eee9ac8ab6b2",
+   "bytes": 481646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240801
+  },
+  "H1_ref/082_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/082_ref.wav",
+   "sha256": "bcca713fa57cacc4c2809f930465ddab17d8c451d3713865653edbee38042026",
+   "bytes": 483246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241601
+  },
+  "H1_ref/083_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/083_ref.wav",
+   "sha256": "996f6ba24ccdfb39b0b23d8fa48d9a0e78e157e7fa8e6e20a25aee039df00582",
+   "bytes": 480046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240001
+  },
+  "H1_ref/084_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/084_ref.wav",
+   "sha256": "040f2b8c33514fa66bd160668bdb44e0e82de19ca1c35639683a6fad1d47edfe",
+   "bytes": 480046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240001
+  },
+  "H1_ref/085_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/085_ref.wav",
+   "sha256": "d1e351aa29edba69f0c9674a3cbbd7d4d84a3ec54cc3e0db3e5065c71beef6bd",
+   "bytes": 336046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 168001
+  },
+  "H1_ref/086_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/086_ref.wav",
+   "sha256": "d5f443996a010f1d3a094477a6d949b3783dd3eb6c703a96e351a5a221a22ee7",
+   "bytes": 483246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241601
+  },
+  "H1_ref/087_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/087_ref.wav",
+   "sha256": "63c5e6357be33b17af83f1830368551803a3867a435b0cb55969b54a08394d50",
+   "bytes": 478446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 239201
+  },
+  "H1_ref/088_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/088_ref.wav",
+   "sha256": "ef5863bf10db75c136f3ff79c65c147fccae857b2794a8fb93395f8e3f2b73d6",
+   "bytes": 480046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240001
+  },
+  "H1_ref/089_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/089_ref.wav",
+   "sha256": "6e004308dc32292725d8dff157b90447296f945c67f156b37aa44bec0f4f028d",
+   "bytes": 334446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 167201
+  },
+  "H1_ref/090_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/090_ref.wav",
+   "sha256": "23fd464f81b738b82cc3ae7a63a8dd5ba85a1b3aa94117cbe49a4997e1ef52bb",
+   "bytes": 483246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241601
+  },
+  "H1_ref/091_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/091_ref.wav",
+   "sha256": "63a014f3107ab0d997a11fd79dc68d8a4bd9020c7c566547cbfd00008837e78d",
+   "bytes": 476846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 238401
+  },
+  "H1_ref/092_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/092_ref.wav",
+   "sha256": "226a2e0cbd24f8fae02feebb509fd4b59c7b7a79af61675437b1a64da2ac8426",
+   "bytes": 214446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 107201
+  },
+  "H1_ref/093_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/093_ref.wav",
+   "sha256": "c33bb6a1eaed625aec8a7c372118405b393ee53573c207dccefcb5f84b4a757c",
+   "bytes": 479246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 239601
+  },
+  "H1_ref/094_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/094_ref.wav",
+   "sha256": "e435e24da2f69be4aa27d1249eecff204c55adc35bca03ad62ad024c84b74023",
+   "bytes": 487246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 243601
+  },
+  "H1_ref/095_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/095_ref.wav",
+   "sha256": "c274dc26ae6845bf3ee459ab2af8ae8f5f25226f9895579c7f75f54ef87e646e",
+   "bytes": 479244,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 239600
+  },
+  "H1_ref/096_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/096_ref.wav",
+   "sha256": "da25841d038eba5d49169b04b192aedc872a31b52c460e16e3a99cbe3d307b2e",
+   "bytes": 483246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 241601
+  },
+  "H1_ref/097_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/097_ref.wav",
+   "sha256": "5c7542f5282ab1e4c859d83565cf1109fcc92ef257b5d1ee1dcda5b18ae63f29",
+   "bytes": 475246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 237601
+  },
+  "H1_ref/098_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/098_ref.wav",
+   "sha256": "fd84beeb70711f8dece9e1ad189d1e759d89393b864b83c750c392bbdb38f919",
+   "bytes": 527246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 263601
+  },
+  "H1_ref/099_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/099_ref.wav",
+   "sha256": "ed5c8a7dc0bec348901b2e209f6484eeb24e74af744fcbb104e10f5fcb52fb7d",
+   "bytes": 474446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 237201
+  },
+  "H1_ref/100_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/100_ref.wav",
+   "sha256": "453e2004585f8e0f17b5db96696b7c44edf885766131c8c5a04256afe7c890e5",
+   "bytes": 480846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240401
+  },
+  "H1_ref/101_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/101_ref.wav",
+   "sha256": "8d7cdffea2fc05fa47b0900843eaa47bbd4a7086de477475500963a5d0ddcaf9",
+   "bytes": 480846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240401
+  },
+  "H1_ref/102_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/102_ref.wav",
+   "sha256": "cd989bc3a29fd9fae7e0283fad49ac7d1a1dab61d091f0a18b506d11f9a2b2e0",
+   "bytes": 480846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 240401
+  },
+  "H1_ref/103_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/103_ref.wav",
+   "sha256": "aeb7feb81f6c65850c3a43fab4a01bf976cdb4f544c2548a7a3f3cfa40e8eb52",
+   "bytes": 488046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 244001
+  },
+  "H1_ref/104_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/104_ref.wav",
+   "sha256": "e7897c8fbe4e5bc6cb8f420ea20932cb3c1f1b7d6ec75cd3e1f24f0d649a9ffb",
+   "bytes": 461646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 230801
+  },
+  "H1_ref/105_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/105_ref.wav",
+   "sha256": "8e94d787233bcb237afe49dc4c93576392f42a6171cd36a2abfc78035783894b",
+   "bytes": 441646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 220801
+  },
+  "H1_ref/106_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/106_ref.wav",
+   "sha256": "52e8eb053890cd242c8ef3b9e5ded61bed593b386bbfeca335e9d240472adc46",
+   "bytes": 474446,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 237201
+  },
+  "H1_ref/107_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/107_ref.wav",
+   "sha256": "37fd64c736260fd267a94618d30a318df30f4b10804c91d045067e0a90d3e318",
+   "bytes": 368846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 184401
+  },
+  "H1_ref/108_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/108_ref.wav",
+   "sha256": "9fa5c76198634c71c8bac7fb265c1dd763c3f6f5de98f0f8be257728a70364d7",
+   "bytes": 489646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 244801
+  },
+  "H1_ref/109_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/109_ref.wav",
+   "sha256": "ed5f159559d3a4d372d7b4bba12224b11cd08c146a4223b1e5b8304f5f9acc8d",
+   "bytes": 484046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 242001
+  },
+  "H1_ref/110_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/110_ref.wav",
+   "sha256": "81f9ef8ed322a11c4df1b0c46544dbc54b963c1ea3b461e4e0df61a38a4445a8",
+   "bytes": 468846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 234401
+  },
+  "H1_ref/111_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/111_ref.wav",
+   "sha256": "285cd0407750c7774b042e5fc0ccd04cdf715d9b38d9957ef8c3a4df2db0f33f",
+   "bytes": 479246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 239601
+  },
+  "H1_ref/112_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/112_ref.wav",
+   "sha256": "8df264191538c6a96f20b8e187662161574236319d39dc3cfb0e7ce5c688d7d3",
+   "bytes": 464046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 232001
+  },
+  "H1_ref/113_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/113_ref.wav",
+   "sha256": "6df35bff9c0996389ef738d6271efb09091f25892a844f27973f77c75be647bb",
+   "bytes": 479246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 239601
+  },
+  "H1_ref/114_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/114_ref.wav",
+   "sha256": "4d012f35701ebb9fe8b8c0ceb2fd9cc2689e86acfd0fe58f4277e7d8f545685f",
+   "bytes": 458444,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 229200
+  },
+  "H1_ref/115_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/115_ref.wav",
+   "sha256": "ef3d06665f3eb64303ab1c7bcb73a22a22863643219cd6833045552deb5bbbe3",
+   "bytes": 268046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 134001
+  },
+  "H1_ref/116_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/116_ref.wav",
+   "sha256": "1be5795e8c4aca91ba69155fe18bfcfd64f00391715ae569d2497acd6be1f263",
+   "bytes": 463246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 231601
+  },
+  "H1_ref/117_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/117_ref.wav",
+   "sha256": "76509c92a4b8ecd1e77b799e8ceef102a46bfe630708ceddc4b2b75575c14bd4",
+   "bytes": 281624,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 140790
+  },
+  "H1_ref/118_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/118_ref.wav",
+   "sha256": "ec3cab193dd897131dc8c17b306d2eda8420e4ad00d479962dba144b1a0bc47f",
+   "bytes": 493646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 246801
+  },
+  "H1_ref/119_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/119_ref.wav",
+   "sha256": "79ad66abd3336435e232bdd7d900bc2ef4245a2c13587780894c6dc5c79a810c",
+   "bytes": 493646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 246801
+  },
+  "H1_ref/120_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/120_ref.wav",
+   "sha256": "571c6e9577ec35ae1b156bb3b7ab5b48dc4612d2a307100b052e25fbac8ee19b",
+   "bytes": 473646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 236801
+  },
+  "H1_ref/121_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/121_ref.wav",
+   "sha256": "30d881919c7d7ac3fb3c1ddedd70bc2aba241733cf88cbb44dc57a2c07e6facc",
+   "bytes": 463246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 231601
+  },
+  "H1_ref/122_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/122_ref.wav",
+   "sha256": "fd048ef3f49ab4965c0f97fbb020759801949acbde7cda67a77c75cafbe0151e",
+   "bytes": 473646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 236801
+  },
+  "H1_ref/123_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/123_ref.wav",
+   "sha256": "dd5f8d7a123f97533da6eab6b503c8fd5f5409d96297c101c23aee210d25096e",
+   "bytes": 412846,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 206401
+  },
+  "H1_ref/124_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/124_ref.wav",
+   "sha256": "635dc2c3530e5256eb4cc51a1f7d90e29425c9cffc7ae8e504acdcfe73edd4fe",
+   "bytes": 473646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 236801
+  },
+  "H1_ref/125_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/125_ref.wav",
+   "sha256": "f10b96f550e138f6c15a5614bae1f902476fdb69211605fec958068011ef597c",
+   "bytes": 473646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 236801
+  },
+  "H1_ref/126_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/126_ref.wav",
+   "sha256": "9933399e12bb919320840bded513c7232b79f10723c36b2bbf5847378d9f301e",
+   "bytes": 453646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 226801
+  },
+  "H1_ref/127_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/127_ref.wav",
+   "sha256": "062e02766a4857a2c9965da14f579f1a022733b9de1213729a984662a992de2c",
+   "bytes": 453646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 226801
+  },
+  "H1_ref/128_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/128_ref.wav",
+   "sha256": "1466b2febb3e3af1bff73a8b1a0df36a96abcee9b4bf7e08442110e64f1b54d8",
+   "bytes": 463246,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 231601
+  },
+  "H1_ref/129_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/129_ref.wav",
+   "sha256": "19a18c005ea934a78f9dcf73d965b65772c49bbb6cfe22a74dbaed8b147cc797",
+   "bytes": 493646,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 246801
+  },
+  "H1_ref/130_ref.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1_ref/130_ref.wav",
+   "sha256": "db50286ed92dacf92924c959ab9d631d5c3c8e094dbaf19af491dede2469398a",
+   "bytes": 524046,
+   "fs_native": 400,
+   "fs_processed": 400,
+   "n_processed": 262001
+  },
+  "H1/001.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/001.wav",
+   "sha256": "1138d6c1d8a9b8909f1cfafe12d6e5318e3ba4c408699df5e81151c8c3df67a1",
+   "bytes": 7723342,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 193083
+  },
+  "H1/002.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/002.wav",
+   "sha256": "787bc836d0d97e967059ceeda73301dd44f4a9de777d210fcd0b60865043ff3b",
+   "bytes": 8595794,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 214894
+  },
+  "H1/003.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/003.wav",
+   "sha256": "403b738aea9c185e39e4dc74601f02c4a2d2bb40fa98cd5ade431f945c4f22b2",
+   "bytes": 10446934,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 261173
+  },
+  "H1/004.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/004.wav",
+   "sha256": "64d04e36a6810dca3bd3bdc737b88bafc5a6fcf9cecf3a64561db49253faab05",
+   "bytes": 9669112,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241727
+  },
+  "H1/005.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/005.wav",
+   "sha256": "9009c75bd937f98d1875110b338db45348f8555d1d2eb0ef7885ddc9a64f9741",
+   "bytes": 10783810,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 269595
+  },
+  "H1/006.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/006.wav",
+   "sha256": "008be07afc5757a2fe5b48d9d65ab6baad8dea1e07edb592405480e26dd9937d",
+   "bytes": 9048444,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 226210
+  },
+  "H1/007.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/007.wav",
+   "sha256": "a00506784328c7614985f1e79b4847c8e118aec5f15d3f23d58358161c5e19c7",
+   "bytes": 9675800,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241894
+  },
+  "H1/008.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/008.wav",
+   "sha256": "f1181c94189d0b41486c59ca99e9685ce0b38588aa659d7debd55eefb4043333",
+   "bytes": 12191078,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 304776
+  },
+  "H1/009.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/009.wav",
+   "sha256": "23325d1f4c30daa5d7b5b248cb2f1eda8679b49475da8ea3b57c692e13430da6",
+   "bytes": 12193586,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 304839
+  },
+  "H1/010.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/010.wav",
+   "sha256": "4f8ba2c4441562c95f99aec7fddb394106e463ff1f8eb1db6bed0abfe8ac9d9b",
+   "bytes": 11688274,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 292206
+  },
+  "H1/011.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/011.wav",
+   "sha256": "89d19544d131c6224809b7b8e403a791d3bf8e7d1775e557185701101e701197",
+   "bytes": 11985024,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 299625
+  },
+  "H1/012.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/012.wav",
+   "sha256": "79bf42c1acd25b172ac5fa4529f099a46a36ec20278ab2f77d444a912702b954",
+   "bytes": 10355842,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 258895
+  },
+  "H1/013.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/013.wav",
+   "sha256": "4578b32a948e27c9c4d3aecc376ea2a18b3009d02951191de2d4ec17ee96fca7",
+   "bytes": 10212042,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 255300
+  },
+  "H1/014.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/014.wav",
+   "sha256": "f2246b8c8f1980cbeb21cc696a9dc399a56ae0484e7e3d4ba157a88834890429",
+   "bytes": 11394866,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 284871
+  },
+  "H1/015.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/015.wav",
+   "sha256": "f7d6cba7da299640841f9f5bbf88bbc6ee8fcf402695bff1d0ad8f805addcc48",
+   "bytes": 10053636,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 251340
+  },
+  "H1/016.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/016.wav",
+   "sha256": "944e0acc9d53394eef4b2f2dd237800550f2f932897d25f67193bc6e602dc6bb",
+   "bytes": 11556616,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 288915
+  },
+  "H1/017.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/017.wav",
+   "sha256": "6cb78fb5c3849dbd00755444192606a5eebb7b688fa05f11be89e47054ae6dbc",
+   "bytes": 10391346,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 259783
+  },
+  "H1/018.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/018.wav",
+   "sha256": "bea650c4d549084632aaf4030829ba9b945a1ddc5872d906c1ba37c5b8b64be8",
+   "bytes": 11299990,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 282499
+  },
+  "H1/019.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/019.wav",
+   "sha256": "32dfd75405adb9b66648e3027eec045118a07051244b1ec1c03ecde273e7e744",
+   "bytes": 11891402,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 297284
+  },
+  "H1/020.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/020.wav",
+   "sha256": "842da1ed4bb1730252fba1f29b296e0947a2466af429df2aa6014fd8d065de08",
+   "bytes": 11287868,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 282196
+  },
+  "H1/021.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/021.wav",
+   "sha256": "968b18a05f0ccc811e95539f1b0b13c949365b3a2ec1a28d5e1c8b6234bcb273",
+   "bytes": 10061158,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 251528
+  },
+  "H1/022.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/022.wav",
+   "sha256": "75e87ee2b9cd7c385c88471922ca33a062ec673e7d758ebfeef5fdad74d9dc16",
+   "bytes": 11213472,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 280336
+  },
+  "H1/023.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/023.wav",
+   "sha256": "a23d3443e2fa6f794b69c085f836f6c2befaa54253b8e7362cd747ba58432e6c",
+   "bytes": 11990040,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 299750
+  },
+  "H1/024.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/024.wav",
+   "sha256": "a329c42d996fa6437b48370f54209a90eeca565928e0edfff44e17db258a01bb",
+   "bytes": 7989916,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 199747
+  },
+  "H1/025.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/025.wav",
+   "sha256": "1d9e81a40982ba4691ca1b58a6c0df27f36d2d9ecd6323b6ee40f53097275143",
+   "bytes": 13790190,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 344754
+  },
+  "H1/026.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/026.wav",
+   "sha256": "8e688641c4da3049f243d3a7a25eb8660c903cce6dd82f2384eb460acf6ed828",
+   "bytes": 11516530,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 287913
+  },
+  "H1/027.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/027.wav",
+   "sha256": "0f387d7f73f9e4df99841f36329191ebf90a63dc38639813c484126502b7de94",
+   "bytes": 11350452,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 283761
+  },
+  "H1/028.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/028.wav",
+   "sha256": "283434d56366236af8e02db34e7308280d224c9363909f7395773b7efb34e148",
+   "bytes": 9115316,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 227882
+  },
+  "H1/029.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/029.wav",
+   "sha256": "bb5858da0655a8aee720a358466344885ee2a43c2958f0b72274c94cee6ceb87",
+   "bytes": 10949966,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 273749
+  },
+  "H1/030.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/030.wav",
+   "sha256": "e197ed0e0101126885b1cf94922823952e3d25a366be639b8c2673c0bd164e8d",
+   "bytes": 10120508,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 253012
+  },
+  "H1/031.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/031.wav",
+   "sha256": "95548b51011bd7501d152e9e5d28ca36cb10870d14b9e2ca2fc22daceb695d6a",
+   "bytes": 10393436,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 259835
+  },
+  "H1/032.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/032.wav",
+   "sha256": "f53fe88368384d582247719d9d28ad43765d718cbeaed3a504dc4d7d2590b354",
+   "bytes": 10405802,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 260144
+  },
+  "H1/033.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/033.wav",
+   "sha256": "bd17a0c4f9f016fb8723868385677b3464361439fb695d11cd4d6130d12f1e62",
+   "bytes": 13270668,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 331766
+  },
+  "H1/034.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/034.wav",
+   "sha256": "4fe7f0744e2b59d1ffded78c7a1e22061a2ddf9d610f0af093daf0d57090d797",
+   "bytes": 10537632,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 263440
+  },
+  "H1/035.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/035.wav",
+   "sha256": "effdd529e136ca716f7f8621e32ec590682bb858698db87b75dc4ba1583da6ba",
+   "bytes": 10648360,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 266208
+  },
+  "H1/036.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/036.wav",
+   "sha256": "720d4013ba2c9cd87c620b7a2228eca8c1e2b28ca00fceaabb44eb7a38de6c88",
+   "bytes": 9649004,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241224
+  },
+  "H1/037.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/037.wav",
+   "sha256": "8f561aaab18998d9702d7beb2fb3702f60edadcf32e232940bfd71708089ce6b",
+   "bytes": 10356238,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 258905
+  },
+  "H1/038.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/038.wav",
+   "sha256": "ee0f3c64f71f1afba56c81ff41cb707d0869bf4bfe7c0deb7ff42b53fed052e9",
+   "bytes": 15263914,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 381597
+  },
+  "H1/039.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/039.wav",
+   "sha256": "e6a58eeb4c3b11b4f8a284d7e0c962732421de951e3c53d74c925114eba9a663",
+   "bytes": 11112620,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 277815
+  },
+  "H1/040.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/040.wav",
+   "sha256": "99656f2588fcc3c8a8b3ace9a89eb6709795de803a3c900450b284e2d2ab1895",
+   "bytes": 9942874,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 248571
+  },
+  "H1/041.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/041.wav",
+   "sha256": "f2ad895ede021a03f2430bf7c8980764f062d6eb1513e5dc0cb3a6dfcd37397f",
+   "bytes": 12867236,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 321680
+  },
+  "H1/042.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/042.wav",
+   "sha256": "5106c3cde180e2d6a15e19791325548c252d1278151a66970178b32bfda087b6",
+   "bytes": 10527748,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 263193
+  },
+  "H1/043.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/043.wav",
+   "sha256": "36428f3b34b5ad3aabf38f96d4e43a6789d87bcfd835bb2f636a5b26c77f2fba",
+   "bytes": 9719146,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 242978
+  },
+  "H1/044.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/044.wav",
+   "sha256": "c71499813f909f3f2b45c898a07f76737ee65253b5f766fc60615c696975a0cf",
+   "bytes": 9719146,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 242978
+  },
+  "H1/045.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/045.wav",
+   "sha256": "3705ed5763632fffd0b6873ef4cbfd3fcc71eeb4ac7a2e673303058f65b2b84a",
+   "bytes": 9719146,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 242978
+  },
+  "H1/046.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/046.wav",
+   "sha256": "d8a7c2c95b8c2a1b8381ad015dd1e88f772fdefd68f9d31e7ba6d8f3b6b88241",
+   "bytes": 9645516,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241137
+  },
+  "H1/047.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/047.wav",
+   "sha256": "c56354f4f2270cea4cbb9961746f563ea670b089237c7e4c1675f4123cb746e4",
+   "bytes": 7289370,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 182234
+  },
+  "H1/048.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/048.wav",
+   "sha256": "c05bd6598886374a76da3a9003bc62c79752fa6de571ce9ba3b1a6268f710b2b",
+   "bytes": 11137430,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 278435
+  },
+  "H1/049.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/049.wav",
+   "sha256": "ea47093da084b0af07dc22791e8c16ea876f0cff892cd0d576e01d2097672319",
+   "bytes": 9977286,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 249432
+  },
+  "H1/050.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/050.wav",
+   "sha256": "d4295b00d2c9b5159b8559241ccb6b45993f59af871671d68f72983a5546508c",
+   "bytes": 9667914,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241697
+  },
+  "H1/051.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/051.wav",
+   "sha256": "4386b9792e073a962c707bff51862e10d9140bbc5a84b4496e73707e663ce063",
+   "bytes": 10054630,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 251365
+  },
+  "H1/052.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/052.wav",
+   "sha256": "8d903123de6533fb9669b36c8202df9b544a4985d502cf8d45b0d410d4f343f3",
+   "bytes": 9435886,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 235897
+  },
+  "H1/053.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/053.wav",
+   "sha256": "f75f1c342f3d490eb760f207e1e6bce69a8f132f79ce7aad1584ba97b91e1424",
+   "bytes": 7038254,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 175956
+  },
+  "H1/054.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/054.wav",
+   "sha256": "2f71d0a42b645462992dde52c0a9d9380ee7bae4ac33c69932ee3ba24690d38e",
+   "bytes": 10810572,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 270264
+  },
+  "H1/055.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/055.wav",
+   "sha256": "e39a700f379cd57ef17301fc598909f22193961751ff7c914c351db8f5dd392f",
+   "bytes": 9985340,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 249633
+  },
+  "H1/056.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/056.wav",
+   "sha256": "2aa8bc11b0c6f033694b65884ed3496096bf1096df9711976a836e0f7e5a6b88",
+   "bytes": 9737772,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 243444
+  },
+  "H1/057.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/057.wav",
+   "sha256": "8f4e7729e75470ac15d98cb15f73ba31f17c96cc69f7e95cf7230ab835a7d83f",
+   "bytes": 9572724,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 239317
+  },
+  "H1/058.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/058.wav",
+   "sha256": "cdf26e2972405668e7175f0aeea9198422fbdce06c95f7b88e6f63d829c44034",
+   "bytes": 9655248,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241381
+  },
+  "H1/059.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/059.wav",
+   "sha256": "ba109d18b8a6b0fa48e23447153a2a3d08f98665d4f26c506496cbdb63ed4519",
+   "bytes": 9077586,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 226939
+  },
+  "H1/060.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/060.wav",
+   "sha256": "9150d19420b440d6c782b29aa8668c69862a2ee9040a75e6b00601afbd5d1e03",
+   "bytes": 10040628,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 251015
+  },
+  "H1/061.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/061.wav",
+   "sha256": "eee552943515f8d580a1c2b78bf8e2c3bbf6c004882e5ac83da12172eef711f3",
+   "bytes": 9639004,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240974
+  },
+  "H1/062.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/062.wav",
+   "sha256": "7f50b712773f22b0ef4f0a0f4b52890d2e45b483de7c8538a9fc9a24839d03b6",
+   "bytes": 7389914,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 184747
+  },
+  "H1/063.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/063.wav",
+   "sha256": "72ffe2b1add24f711144fa24efa86c9b78245c962c833d9cd9b9cff74aaad27e",
+   "bytes": 10361926,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 259048
+  },
+  "H1/064.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/064.wav",
+   "sha256": "180c63e8f40afbab12ff560bab461c4e44156e416a96c9c018882be65d21aef3",
+   "bytes": 9960302,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 249007
+  },
+  "H1/065.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/065.wav",
+   "sha256": "2d58fb4c3bedf5967f932b4996c1cb1b9854de2a4bd2d67dba61b9683fcab293",
+   "bytes": 9960020,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 249000
+  },
+  "H1/066.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/066.wav",
+   "sha256": "99596cad3ac814f6f3b49f4c4d28ff13c479d689e66a5020b7398c48eaff7e7c",
+   "bytes": 9863322,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 246582
+  },
+  "H1/067.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/067.wav",
+   "sha256": "4b8387b12cef17a1f6143ebf829693b3d8833cc9886b7e9ef9560951ee9ae6ff",
+   "bytes": 9669924,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241747
+  },
+  "H1/068.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/068.wav",
+   "sha256": "825d0f55bed18b3dce6f158860a6c508aed95aaaf75966f9a1a2ee9ff28d2993",
+   "bytes": 9476526,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 236913
+  },
+  "H1/069.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/069.wav",
+   "sha256": "494e6483fcc9464b6e13cf1b9c8d700282ad6331181709a65d63fca8ee4f2e15",
+   "bytes": 9669924,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241747
+  },
+  "H1/070.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/070.wav",
+   "sha256": "f7bc445f4fd69656f7ef53adc78ada4a804c7ff8696ba43261557485614e7bfb",
+   "bytes": 9605668,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240141
+  },
+  "H1/071.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/071.wav",
+   "sha256": "4602bdb2ecc706321ca0c587f8865a7852c114b18f5be9f0d29f2dcde6a840e5",
+   "bytes": 9619504,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240487
+  },
+  "H1/072.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/072.wav",
+   "sha256": "82a3ddb247bd5523c036473b54b2e054a248f33fd43a8f68d277f2c6132ca275",
+   "bytes": 9712898,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 242822
+  },
+  "H1/073.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/073.wav",
+   "sha256": "09dafd4b1bc50b35da36c2a9c118d01095251f24c61a6758a0e16cc44461b80f",
+   "bytes": 9339326,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 233483
+  },
+  "H1/074.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/074.wav",
+   "sha256": "92f932e5bf98eef838b3620131a5bf1ca2b2965fc6c54b1afd3c11a45a567aa5",
+   "bytes": 9675154,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241878
+  },
+  "H1/075.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/075.wav",
+   "sha256": "8df616dfda8ca34032e0d51c970b3391abc8b8a74f248ee072f0e31307236ef0",
+   "bytes": 9531286,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 238282
+  },
+  "H1/076.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/076.wav",
+   "sha256": "5fda4395ef0aca893f9dfe89cb8913a296d8c25b71ac02bdba0fbd53530032a0",
+   "bytes": 8668078,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 216701
+  },
+  "H1/077.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/077.wav",
+   "sha256": "166a79c7071ddc425954f1b8b9758f1ff4b6fdb0625008423529e3787c789979",
+   "bytes": 9567252,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 239181
+  },
+  "H1/078.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/078.wav",
+   "sha256": "9ee5d79775a8f03ba0be1284d8c22392188633197f502997a853d9d0ad9dc3eb",
+   "bytes": 9603220,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240080
+  },
+  "H1/079.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/079.wav",
+   "sha256": "d6daa55a2d9c64da902bd23517dd4feb656ffb90802ad1be06cdce10a543ef45",
+   "bytes": 9567252,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 239181
+  },
+  "H1/080.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/080.wav",
+   "sha256": "996af14fd72c6916f685e13b318e5aea9fd4e7549b808ee21d00812da8144ebc",
+   "bytes": 7951370,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 198784
+  },
+  "H1/081.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/081.wav",
+   "sha256": "536bcdfb9ea0609ac75d16def985d01ade6c06647986f5adaad9c70a3da0cc90",
+   "bytes": 9641808,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241045
+  },
+  "H1/082.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/082.wav",
+   "sha256": "8b5cdeb7288632286841ae4cfda8b077c648e061dd6b1b404e6c77cf094cd647",
+   "bytes": 9673112,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241827
+  },
+  "H1/083.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/083.wav",
+   "sha256": "4ddd58acf348b53218933b36eb749fb8a182dd14658347145b9bda494a865bef",
+   "bytes": 9610504,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240262
+  },
+  "H1/084.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/084.wav",
+   "sha256": "1690f7b0c631f00c8ab6a5872acafb1e7d7947a33413b06fbdcf051fa42835cd",
+   "bytes": 9610504,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240262
+  },
+  "H1/085.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/085.wav",
+   "sha256": "5cc7e1c9917dfa4a30244f77cf405c5687f745461647d6e5f5d19baf652c28c6",
+   "bytes": 6730496,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 168262
+  },
+  "H1/086.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/086.wav",
+   "sha256": "f0141575a015e32b0a23ab05876b984de3ca36683590e43bc3774f030b09faf7",
+   "bytes": 9674432,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241860
+  },
+  "H1/087.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/087.wav",
+   "sha256": "d91ff4ac7fd3e3694cacca1b6b3d832e68965ab023e82676622d53ce595107ab",
+   "bytes": 9582120,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 239552
+  },
+  "H1/088.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/088.wav",
+   "sha256": "f43b560199445da0629c16d577ba4f397d6211300e7a259564d7199be84e48e3",
+   "bytes": 9600582,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240014
+  },
+  "H1/089.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/089.wav",
+   "sha256": "86854bbeada4fc3db0456203296cca18cda6b8c323404e9b681989c53800ff28",
+   "bytes": 6697100,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 167427
+  },
+  "H1/090.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/090.wav",
+   "sha256": "373523c55be6a87167713faad3d18295bd7d9d77a56d25ed4fd5edf8502292b0",
+   "bytes": 9664150,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241603
+  },
+  "H1/091.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/091.wav",
+   "sha256": "acbd723cde0274a8f8eee516322f7bedbcab6e1be8bb02a82e2a6453e3030e15",
+   "bytes": 9536990,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 238424
+  },
+  "H1/092.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/092.wav",
+   "sha256": "7f7a3483ffd80da00fff6c949a17d3a1e41f92a07519482257d867b6ccb88c0c",
+   "bytes": 4289000,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 107224
+  },
+  "H1/093.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/093.wav",
+   "sha256": "0c5a1ab335655cdf1a9b5e7e5ea100f54182983fc0f41aa10d7852f4951ee009",
+   "bytes": 9591706,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 239792
+  },
+  "H1/094.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/094.wav",
+   "sha256": "076c75bd68c8a540e71ae5bdac60ee400ad4c76fffb5944299bc1c552edf50fb",
+   "bytes": 9747668,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 243691
+  },
+  "H1/095.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/095.wav",
+   "sha256": "7bbe88e72c08a197cd1b10fd62f9ce5c234f71746cb9177ae42f37943c2f061c",
+   "bytes": 9591706,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 239792
+  },
+  "H1/096.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/096.wav",
+   "sha256": "efd6a02a45ca1022fa05be6a02d8f7ca3ef8735d3411d9e927a90578f92bac84",
+   "bytes": 9669688,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 241742
+  },
+  "H1/097.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/097.wav",
+   "sha256": "4985c9f5ea9131a46e8ea83f67d2160ddfb8b3674045e5377cb0006f183995a7",
+   "bytes": 9513724,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 237842
+  },
+  "H1/098.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/098.wav",
+   "sha256": "d99cfe58c96683d7d373e44e217eba890a55ff77b27a5c3c6bd9f651c870e780",
+   "bytes": 10553370,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 263834
+  },
+  "H1/099.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/099.wav",
+   "sha256": "d92eb508cbf6cf98a456500d833ebc3048b79c184d120e7c9cbde6de8a1886df",
+   "bytes": 9498038,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 237450
+  },
+  "H1/100.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/100.wav",
+   "sha256": "ec597e177e7785dc842a5dedccd8fdc1d2bec9d018c4650802108b7b13f5dd92",
+   "bytes": 9629954,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240748
+  },
+  "H1/101.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/101.wav",
+   "sha256": "e60862b01a139753952ef35b7c10b439cdf2c6b37c6a703e5dd802ef2352c962",
+   "bytes": 9629954,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240748
+  },
+  "H1/102.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/102.wav",
+   "sha256": "cdae5ac8b06c346c437eebbabb012323bb70e9e052d53de83f7d2063d6f47b11",
+   "bytes": 9629954,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240748
+  },
+  "H1/103.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/103.wav",
+   "sha256": "a6029108c4feb41440751a0bd4aa4a0e78fa1285a97c85f85b84e95844127ed6",
+   "bytes": 9761870,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 244046
+  },
+  "H1/104.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/104.wav",
+   "sha256": "34ed9d79317a0da908554f1fde451aac89257c0b7ff95b026ea0c418b39864be",
+   "bytes": 9234204,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 230854
+  },
+  "H1/105.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/105.wav",
+   "sha256": "ffcdf4798d76245fe9fb6b3b45379a7fd51b7c9db019872100d2c458d46d2635",
+   "bytes": 8838454,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 220961
+  },
+  "H1/106.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/106.wav",
+   "sha256": "b0b3dbfdcbecd64e4cdc1608dfe6666e05cc3005504119168698cf34343d7762",
+   "bytes": 9498038,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 237450
+  },
+  "H1/107.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/107.wav",
+   "sha256": "c4fb0b42aa811d12b33eab98872d022b45c27274888340c76a9f95273fa18ede",
+   "bytes": 7387372,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 184684
+  },
+  "H1/108.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/108.wav",
+   "sha256": "a5eaacfb948bac748c0137d761476fa17182e8a6d0941222a435b6ffc4b72c0b",
+   "bytes": 9797188,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 244929
+  },
+  "H1/109.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/109.wav",
+   "sha256": "94dbf9d60fd82daa771a7cde072739ddc3dc1ca5763892319fac6d68b50230e9",
+   "bytes": 9694060,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 242351
+  },
+  "H1/110.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/110.wav",
+   "sha256": "82672083e8012741cf714505bcc6621accf5968a683a39bdcd27096fe57df6e7",
+   "bytes": 9384678,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 234616
+  },
+  "H1/111.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/111.wav",
+   "sha256": "852e55dd709e465e746633718a1998f4bbe818072bc38ccd539d1c0c2b1896bc",
+   "bytes": 9590932,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 239773
+  },
+  "H1/112.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/112.wav",
+   "sha256": "5d0ccf895da8feb148dfa385a5d2343d85da89b4a8226d8b6d8a4ccff1efa0ef",
+   "bytes": 9281550,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 232038
+  },
+  "H1/113.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/113.wav",
+   "sha256": "afb5f6b60dbf49c5ecdaf7061e15aac2424c3ae224b8f5b8e0e8c11764034c85",
+   "bytes": 9590932,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 239773
+  },
+  "H1/114.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/114.wav",
+   "sha256": "bcda2b6385f1837248e2df42e080e158969a382ae41717016a4dc5d9eec18566",
+   "bytes": 9178422,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 229460
+  },
+  "H1/115.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/115.wav",
+   "sha256": "b26129c727251e2abb29ed269246dbde61257080cb5bcaee1e6e1a8b33a327c8",
+   "bytes": 5362692,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 134067
+  },
+  "H1/116.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/116.wav",
+   "sha256": "68417051196c77401fe29d6233fd7b62918ddbc3bb72489d9f421d1f4976f769",
+   "bytes": 9278842,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 231970
+  },
+  "H1/117.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/117.wav",
+   "sha256": "6d31ff07ad989edcea205b06f9ae8920e921b91109f8d251d50e79f03fdb3216",
+   "bytes": 5632008,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 140800
+  },
+  "H1/118.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/118.wav",
+   "sha256": "cdef80a37f14984aac3945ca2089ab24f4e3f95d247e3af3211beaa96c24c4a2",
+   "bytes": 9883980,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 247099
+  },
+  "H1/119.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/119.wav",
+   "sha256": "f7535d6678316b35feaf6971859794ec94a4f9804ff38b47b02fa9bde4d46461",
+   "bytes": 9883980,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 247099
+  },
+  "H1/120.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/120.wav",
+   "sha256": "46015bf671f1b07feb11663ce7b8e8e9d49656e9c0b89a900cf2e03ef9e2e100",
+   "bytes": 9480554,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 237013
+  },
+  "H1/121.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/121.wav",
+   "sha256": "bc377acf14666ed7d4045ad63af2148b56d9d2d47de0393a9ecab077bcdd7090",
+   "bytes": 9278842,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 231970
+  },
+  "H1/122.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/122.wav",
+   "sha256": "3f67d1ce40a1742c378f981fb2e4d8e5629a41b561ce52ed1114120e0cfbdc4a",
+   "bytes": 9480556,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 237013
+  },
+  "H1/123.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/123.wav",
+   "sha256": "ea0f011295a71cf2117edbbe4b00876b7007caeb11623074a58e48b05ca39afc",
+   "bytes": 8270278,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 206756
+  },
+  "H1/124.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/124.wav",
+   "sha256": "ba939bd773f615a49527a2b88184fad8bfac691cafb067c342b85a6b7df4a760",
+   "bytes": 9480556,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 237013
+  },
+  "H1/125.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/125.wav",
+   "sha256": "4afa744050305acf90fd8b6c502089a2ad18e1bafe568a410cb00cf7e6526254",
+   "bytes": 9480554,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 237013
+  },
+  "H1/126.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/126.wav",
+   "sha256": "bd144a1d39ef724885933131b0d89b63eaa1a89d04832dbaa1091f909e75f41a",
+   "bytes": 9077130,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 226928
+  },
+  "H1/127.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/127.wav",
+   "sha256": "3606b384a0b42ffbf543ea3f40d238a7952fcc0042e4c3aa06d265fee89d6e55",
+   "bytes": 9077130,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 226928
+  },
+  "H1/128.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/128.wav",
+   "sha256": "de4cdc9bd3abf37a10d28e5020f2980dbf5ca4d27b4e8f0773f326bb87d44b9b",
+   "bytes": 9278842,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 231970
+  },
+  "H1/129.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/129.wav",
+   "sha256": "85605850bff8ea0133949e68109b70205f4b8fdbae12d74c8c5a8ca8d9e5d435",
+   "bytes": 9883982,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 247099
+  },
+  "H1/130.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H1/130.wav",
+   "sha256": "48efe25c170565e1d7bf63fc6a63c7d80c34be245ec4db7a625ef4e09d14dfbb",
+   "bytes": 10489120,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 262227
+  },
+  "H0/01.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/01.wav",
+   "sha256": "1f919a552b5cf588fabd5f604ac8e18168399cec5e141699e21bf4bc51e32d21",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/02.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/02.wav",
+   "sha256": "cd1c6ebdd1fd01da75874f59827a21d57c9c7a61a850c62b5d62af0383c7cfae",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/03.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/03.wav",
+   "sha256": "004783bf9514a07e918686a5caf63b7cd3a076fed269ced1b6e54f7c20ab3316",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/04.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/04.wav",
+   "sha256": "c264af681f6807d673f394023fecb4e35ea10f100ef3d1e5e9a515be17e968f3",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/05.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/05.wav",
+   "sha256": "860e8c10bdf2cfa8b7fa96dc4d0525bd474ba612db92ceb4985bca0186643788",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/06.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/06.wav",
+   "sha256": "02e429da685743ae6e6d8adf6560e38e922374a069b3e46544406516462fe261",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/07.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/07.wav",
+   "sha256": "f9914d8810f3ca9d23a722f89f8b25902276a9867538cb3abb4c21842c5ad256",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/08.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/08.wav",
+   "sha256": "5035dc10334bfbc98762cd15ecb12b43f9e39934a10147d462858f597cbf2296",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/09.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/09.wav",
+   "sha256": "a7ccdfc47285d9b7b9757623478e610a0dad5bdf788007b88db0628a4b7c847d",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/10.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/10.wav",
+   "sha256": "fe7ba6060966911e7cab745eed5b8659dfbe18355531370f6e1590092b350b09",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/11.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/11.wav",
+   "sha256": "2b49e4e7d898dca733d17787f0d643959bc2c7558237c9f2c7c9bde424bae2ee",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/12.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/12.wav",
+   "sha256": "00a0f71e7048eccbf7e72a918e83524cc647658f2bf068d1b0b31c3815d26283",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/13.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/13.wav",
+   "sha256": "1556e6d880d8b6e798f467dc37999c02f5dd40b33aa87eb580f154a71956530c",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/14.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/14.wav",
+   "sha256": "1e63351a4eaa8da1be5eca04b71b2474a115c4da9243989fd447fdcef5a864c1",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/15.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/15.wav",
+   "sha256": "fc4732dc2ec1d84b844a03b8482dfee74db8a9ef8462354eedbc739e368bc4c3",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/16.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/16.wav",
+   "sha256": "1d8310b7035870f3815b50ae473df77c66ad8d414a528d3b0e94ad6c485dd84a",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/17.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/17.wav",
+   "sha256": "f6873e43c01f95180cfe62e61df56ab715d42f7e131c70858d2b74098f429d68",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/18.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/18.wav",
+   "sha256": "d1b74c198981356f862fc2c3b3371c24e0611596f825bea3fe9f934d3e005841",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/19.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/19.wav",
+   "sha256": "49c74c19b95d491675c55ae0b7bd847db3940d49a71456a20dfcd15f822e2f47",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/20.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/20.wav",
+   "sha256": "1da271df37161f11a5eaf70116ef2ddcd4609aeed1f9d313f64f5b0bac40b364",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/21.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/21.wav",
+   "sha256": "b84b8184ef0d8ae0edee796e9a97ff49f7e50ed46c5d3de70319019fb2d59c29",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/22.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/22.wav",
+   "sha256": "0b3982988495c28ab625b1a38c39aff97a126baffde8a476093b670bcb663586",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/23.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/23.wav",
+   "sha256": "d3733bdc84b47f6d3f66d44afbbd3e1b4e0c9de4d9a952a923327cc68fba156d",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/24.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/24.wav",
+   "sha256": "ae82d6f11e9856b2bb929481190a2cad06ef77038edd47cf0d0d8f8aa59b3027",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/25.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/25.wav",
+   "sha256": "2e85a01d69cdaaf53d14412d72e4c9b0c230a046f019848c05f307565bbe9beb",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/26.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/26.wav",
+   "sha256": "aa20c921aa9fcc63012d6ae6e05872dc716335af82697a5962acbb7acf07ff75",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/27.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/27.wav",
+   "sha256": "f4867e4062f7ec31688a452d0c5bb9ebf10b8f0aff656867c648b02d2ea847a3",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/28.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/28.wav",
+   "sha256": "f943f86a6266a03e210476d502ef99bc18ed0a75777c33f6bf080fe37eb0add7",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/29.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/29.wav",
+   "sha256": "1a3e5183dbb712ab8069e117a48da7cd6ef2528a8ba1ea8f022b6fa152a0ffeb",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/30.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/30.wav",
+   "sha256": "4980d6edbfb66fa2af36b3cb35be3ca12e07cabb473c153c71927785c9ed8db4",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/31.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/31.wav",
+   "sha256": "90db295c65e67bccfa58e7d7bcb1719e68c4dcbbc3274fccbcee4dfc48452a3c",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/32.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/32.wav",
+   "sha256": "0cf60ec4000f0557736b7e8cf7f84d5bb6ad3186cb730fe8f0b569e3b65e4330",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/33.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/33.wav",
+   "sha256": "11e1ea9ba4608d1839b0660dd48aa81d2f0170c5901c77255dfc24a84fdc5b3b",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/34.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/34.wav",
+   "sha256": "065fe0aed7fbb739eab8c8ff10105022532de2eb2ff2198e76aca5f297210d91",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/35.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/35.wav",
+   "sha256": "5f1c0c49679c4cac4c1e3c36b7007e417e2eb7d04adf27c0ae92a36e16d4fb62",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/36.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/36.wav",
+   "sha256": "5747a97a1a7045c0c338a4c8577c3fd03d7998809d64041a40ce58770e9858ef",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/37.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/37.wav",
+   "sha256": "d42a0bf3642ff4f2902de5d0a8830193b0dc9ccf2353accaffe0e3b184b6b4a5",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/38.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/38.wav",
+   "sha256": "3dca4d2ca94e717893200b1ec246275e3b6cbecff55e8404957e5967d4ec0004",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/39.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/39.wav",
+   "sha256": "a451de149a09b6b5793e3b2eafc86bf7cc10e0827940ce0cdf0a8747f5292cc0",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/40.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/40.wav",
+   "sha256": "7aefe2fe7512b09b85558d3a4b7738fc5ad5e592f46844884c1c6e177cb1ffe2",
+   "bytes": 7680044,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 192000
+  },
+  "H0/O01.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/O01.wav",
+   "sha256": "66a8afe38b899c63db12ca7559c561479d3074dab2e73afdb0a500e4ea65a741",
+   "bytes": 4634376,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 115859
+  },
+  "H0/O02.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/O02.wav",
+   "sha256": "d06db73c14ab28ae6997fddb2b584b606e932852fead923488dfedb56b520cec",
+   "bytes": 12562644,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 314065
+  },
+  "H0/O03.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/O03.wav",
+   "sha256": "ae4456a4a484cda8b2033a44b279823b0e9cafd47e306725caebc15800d41a04",
+   "bytes": 12273416,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 306835
+  },
+  "H0/O04.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/O04.wav",
+   "sha256": "9dfa7a02d0a5e3b55bff1496fc11444689995c062b1d9e9d7f73d05c29ee4a7e",
+   "bytes": 10275154,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 256878
+  },
+  "H0/O05.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/O05.wav",
+   "sha256": "68b33fbf6681fb6def9b8e9392a6efb6dd6dc57dcd4a660982644bd57adb6c3f",
+   "bytes": 14680444,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 367010
+  },
+  "H0/O06.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/O06.wav",
+   "sha256": "6f4e8ba590e2e8df94ca7658927148c3949d8b0d0804c7a41e76f79538eed52a",
+   "bytes": 10906690,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 272667
+  },
+  "H0/O07.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/O07.wav",
+   "sha256": "e267c6632069728a52660fca05ea750a33f0f7f595d57cab32c1c991b1f99820",
+   "bytes": 9370498,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 234262
+  },
+  "H0/O08.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/O08.wav",
+   "sha256": "8516c1f36aa2c8f1bcdc46ef8ff3313942076d9c336370417e0466415933fd43",
+   "bytes": 9198300,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 229957
+  },
+  "H0/O09.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/O09.wav",
+   "sha256": "5b4b0e60ce2407fb18df677aaaa9bcb699b7ae36b8df4845348e4c8143540183",
+   "bytes": 9615840,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 240395
+  },
+  "H0/O10.wav": {
+   "url": "https://raw.githubusercontent.com/ghua-ac/ENF-WHU-Dataset/master/ENF-WHU-Dataset/H0/O10.wav",
+   "sha256": "8417ab149e8c7b5aa2a56a6fd0c0551502dfeaf839d72849ce1c744a99128390",
+   "bytes": 8764876,
+   "fs_native": 8000,
+   "fs_processed": 400,
+   "n_processed": 219121
+  }
+ }
+}

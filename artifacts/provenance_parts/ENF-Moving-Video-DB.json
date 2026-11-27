@@ -1,0 +1,117 @@
+{
+ "citation": "S. Fernandez-Menduina, F. Perez-Gonzalez, 'ENF Moving Video Database', Zenodo, 2019, doi:10.5281/zenodo.3549379",
+ "source": "https://zenodo.org/records/3549379",
+ "license": "cc-by-4.0",
+ "grid": "Spain (50 Hz nominal, Continental Europe synchronous area)",
+ "files": {
+  "MOV1_20190505_085445A.mp4": {
+   "url": "https://zenodo.org/api/records/3549379/files/MOV1_20190505_085445A.mp4/content",
+   "zenodo_md5": "aeb3d9fce060cf2936d7b0bfdfeae9d5",
+   "bytes": 2765285906,
+   "note": "not downloaded"
+  },
+  "MOV3_20190513_123538A.mp4": {
+   "url": "https://zenodo.org/api/records/3549379/files/MOV3_20190513_123538A.mp4/content",
+   "zenodo_md5": "7c12136508b32e2bb4c55ed39fc2f5cb",
+   "bytes": 2645688515,
+   "note": "not downloaded"
+  },
+  "f4066951fde2L_tensiunator3_20190512_215148.wav": {
+   "url": "https://zenodo.org/api/records/3549379/files/f4066951fde2L_tensiunator3_20190512_215148.wav/content",
+   "sha256": "4fd3367dff3beb5581d4f500cefbf62d81b5fc7cd6f93ee220d2fc414d50e542",
+   "zenodo_md5": "c2cdce30208715264f56a7054d4a16b7",
+   "bytes": 1800044
+  },
+  "74852a0e021cL_tensiunator3_20190505_081501.wav": {
+   "url": "https://zenodo.org/api/records/3549379/files/74852a0e021cL_tensiunator3_20190505_081501.wav/content",
+   "sha256": "2f8faae475763fded54700a0b9e1fb3808dc50e284b6c5beea1297b6cd14a9c1",
+   "zenodo_md5": "30e73912f794bd716814d92ea8f6b163",
+   "bytes": 1800044
+  },
+  "74852a0e021cL_tensiunator3_20190505_110029.wav": {
+   "url": "https://zenodo.org/api/records/3549379/files/74852a0e021cL_tensiunator3_20190505_110029.wav/content",
+   "sha256": "04de314641bfc681f3ed64fa54b096b7a19aec5bbaa9bb41a7c888def183bb20",
+   "zenodo_md5": "2228e42187ea77e13e156803064ad7f0",
+   "bytes": 1800044
+  },
+  "b827ebd746d7_tensiunator2_20190508_203558.wav": {
+   "url": "https://zenodo.org/api/records/3549379/files/b827ebd746d7_tensiunator2_20190508_203558.wav/content",
+   "sha256": "3280ee55183cee97593aa505598eab1473571ce277cbd367317021fd869f921c",
+   "zenodo_md5": "9cb6b487a4ce4563df8f2c2e28df4aec",
+   "bytes": 1800044
+  },
+  "f4066951fde2L_tensiunator3_20190513_123529.wav": {
+   "url": "https://zenodo.org/api/records/3549379/files/f4066951fde2L_tensiunator3_20190513_123529.wav/content",
+   "sha256": "afd2837cb6838f11511b2dd3044c4d5591934c0ff98617089b87c1ecac768309",
+   "zenodo_md5": "cd4ea48f9e90b0f9fc4dce6265175a93",
+   "bytes": 1800044
+  },
+  "74852a0e021cL_tensiunator3_20190507_233133.wav": {
+   "url": "https://zenodo.org/api/records/3549379/files/74852a0e021cL_tensiunator3_20190507_233133.wav/content",
+   "sha256": "c4335e94108d6af96cec5c4d1a49cab182fadd7c819bac5ff420e740143adc83",
+   "zenodo_md5": "54681c200bd01b581fac1bea28af9082",
+   "bytes": 1800044
+  },
+  "MOV2_20190507_233129A.mp4": {
+   "url": "https://zenodo.org/api/records/3549379/files/MOV2_20190507_233129A.mp4/content",
+   "zenodo_md5": "336f18e65e2e2ea3737dfcea0e552b36",
+   "bytes": 2242940584,
+   "note": "not downloaded"
+  },
+  "74852a0e021cL_tensiunator3_20190505_100253.wav": {
+   "url": "https://zenodo.org/api/records/3549379/files/74852a0e021cL_tensiunator3_20190505_100253.wav/content",
+   "sha256": "9f9239fce9f1bd8c5c04562eb0ae39910835eb1fd41d61f444742a057cd90792",
+   "zenodo_md5": "385f4fe12b3119815731379d2bc9662c",
+   "bytes": 1800044
+  },
+  "MOV1_20190505_100348A.mp4": {
+   "url": "https://zenodo.org/api/records/3549379/files/MOV1_20190505_100348A.mp4/content",
+   "zenodo_md5": "45557090573adec81b9829fea801b937",
+   "bytes": 3537724483,
+   "note": "not downloaded"
+  },
+  "MOV3_20190513_194620A.mp4": {
+   "url": "https://zenodo.org/api/records/3549379/files/MOV3_20190513_194620A.mp4/content",
+   "zenodo_md5": "a9a171bb31af32f6cff3eaeef2ab1858",
+   "bytes": 2964222693,
+   "note": "not downloaded"
+  },
+  "MOV2_20190508_200450A.mp4": {
+   "url": "https://zenodo.org/api/records/3549379/files/MOV2_20190508_200450A.mp4/content",
+   "zenodo_md5": "cd940e751d85e5ae2b7c3fb46a4e40ae",
+   "bytes": 1212054170,
+   "note": "not downloaded"
+  },
+  "MOV1_20190505_110016A.mp4": {
+   "url": "https://zenodo.org/api/records/3549379/files/MOV1_20190505_110016A.mp4/content",
+   "sha256": "3de8f4daca900ae7bb1b0678b8693e9ccdd85be078f22a07cb0af8ab2aab4bd5",
+   "zenodo_md5": "11f424a254fc3edb10af584f0ccf291a",
+   "md5_verified": true,
+   "bytes": 2673494805,
+   "frames_decoded": 20402,
+   "resolution": [
+    1280,
+    720
+   ],
+   "processing": "streamed (not stored); rows width-averaged to 4 cols (gray16, area filter), original PTS kept (fps_mode passthrough); audio 1 kHz mono"
+  },
+  "MOV3_20190512_215145A.mp4": {
+   "url": "https://zenodo.org/api/records/3549379/files/MOV3_20190512_215145A.mp4/content",
+   "zenodo_md5": "44d123bcc32d986fa9b17b5620aabb14",
+   "bytes": 3261854182,
+   "note": "not downloaded"
+  },
+  "f4066951fde2L_tensiunator3_20190513_194624.wav": {
+   "url": "https://zenodo.org/api/records/3549379/files/f4066951fde2L_tensiunator3_20190513_194624.wav/content",
+   "sha256": "8b1fac7a4463d9936a9acb8cb310cc0c19a5238b3b2eb466528c09940525059b",
+   "zenodo_md5": "7bc467ac121bf9b9e92ce7f4a391b6d4",
+   "bytes": 1800044
+  },
+  "b827ebd746d7_tensiunator2_20190508_200340.wav": {
+   "url": "https://zenodo.org/api/records/3549379/files/b827ebd746d7_tensiunator2_20190508_200340.wav/content",
+   "sha256": "a408ce58f6fd6c3bcd0b3a0ffc7deb132dc0fdb87e095f303d286d3e4111fae4",
+   "zenodo_md5": "9b478a76c5222552f2d4f85178fe493a",
+   "bytes": 1800044
+  }
+ }
+}

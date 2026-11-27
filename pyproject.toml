@@ -1,0 +1,17 @@
+[project]
+name = "nuclear-grid-enf-guard"
+version = "0.1.0"
+description = "Three-arm bus rigidity and wavelet-EKF attestation against power-line manipulation of ENF-authenticated surveillance"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8", "torch>=2.1", "kymatio>=0.3",
+  "PyWavelets>=1.5", "soundfile>=0.12", "requests>=2.31", "pillow>=10",
+]
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["data_pipeline", "models", "theory", "experiments", "figures"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
