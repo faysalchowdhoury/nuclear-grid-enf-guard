@@ -2,7 +2,8 @@
 
 Bound (single real tone, unknown amplitude/phase/frequency, white noise):
 
-    Var(f_hat) >= 6 fs^2 / ((2 pi)^2 * SNR * N (N^2 - 1)),   SNR = A^2 / (2 sigma^2)
+    Var(f_hat) >= 6 fs^2 / ((2 pi)^2 * SNR * N (N^2 - 1)),
+    with the effective real-tone SNR = A^2 / (4 sigma^2) (equivalent to Kay 1993, eq. 3.41)
 
 For K arms observing the same bus frequency with independent noise, the Fisher
 information adds:  CRLB_K = (sum_k 1/CRLB_k)^-1  (= CRLB_1 / K for equal SNR).
@@ -66,7 +67,7 @@ def verify(recs, noise, seg_s: float = 1.0, snrs_db=(0, 5, 10, 15, 20, 25, 30), 
                 sig = 0.5  # unit-amplitude fundamental
                 x = clean + np.sqrt(sig / 10 ** (snr_db / 10)) * w
                 if k == 0:
-                    # measured in-band SNR (A^2/2sigma^2 using the local noise PSD)
+                    # measured effective in-band SNR A^2/(4 sigma^2) (local noise PSD)
                     snr_meas.append(tone_snr(x, FS, 50.0))
                 ests.append(mle_freq(x, FS))
             for K in Ks:
@@ -76,9 +77,14 @@ def verify(recs, noise, seg_s: float = 1.0, snrs_db=(0, 5, 10, 15, 20, 25, 30), 
                "crlb_var": float(crlb_freq_var(snr_eff, n, FS))}
         for K in Ks:
             e = np.asarray(errs[K])
+            mad = float(np.median(np.abs(e - np.median(e))))
             row[f"var_emp_K{K}"] = float(np.var(e))
+            row[f"var_robust_K{K}"] = (1.4826 * mad) ** 2  # Gaussian-consistent MAD^2
             row[f"crlb_var_K{K}"] = row["crlb_var"] / K
             row[f"efficiency_K{K}"] = row["crlb_var"] / K / float(np.var(e))
+            row[f"efficiency_robust_K{K}"] = row["crlb_var"] / K / row[f"var_robust_K{K}"]
+            row[f"excess_kurtosis_K{K}"] = float(np.mean((e - e.mean()) ** 4) / np.var(e) ** 2 - 3)
+        row["robust_var_ratio_K1_over_K3"] = row["var_robust_K1"] / row["var_robust_K3"]
         out["rows"].append(row)
     return out
 
@@ -90,7 +96,8 @@ def main():
     ART.mkdir(exist_ok=True)
     (ART / "theory_crlb.json").write_text(json.dumps(res, indent=1))
     for r in res["rows"]:
-        print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
+        print({k: (float(f"{v:.3g}") if isinstance(v, float) else v) for k, v in r.items()
+               if k.startswith(("snr", "efficiency", "robust", "excess"))})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,61 @@
+\section{Discussion}
+\textbf{What does the third arm buy?} Mainly identifiability. Against an imprint on the camera
+branch, a verifier that checks the media against the untouched main bus already does most of the
+work. The single-bus failure in E1 comes from trusting the wrong reference, not from a lack of
+signal. The third arm matters when the verifier does not know which reference is untouched. E4 makes
+this concrete: moving the imprint to the main bus defeats the two-arm verifier that trusts M
+(\EfourMdrTwoArmpTen\% missed at $+10$~dB) but not the three-arm observer (\EfourMdrOurspTen\%).
+Theorem~\ref{thm:rigid}(iii) predicts this and Fig.~\ref{fig:ups}(c) shows it geometrically.
+
+\textbf{Why does the bound not bind?} The CRLB floor is near zero for every SNR we tested, while
+every real detector misses some weak imprints. The gap comes from what~\eqref{eq:crlb} leaves out:
+weak and intermittent media ENF (median media--reference correlation \MediaRhoMedian), heavy-tailed
+non-Gaussian noise (Table~\ref{tab:crlb}), and the need to calibrate thresholds on finite real data.
+We therefore treat the CRLB as a design limit for how small the rigidity thresholds can be. It is
+not a performance target that a deployed verifier approaches.
+
+\textbf{Where does the observer fail, and why?} Three failure modes are visible. (1) Weak imprints
+($\le-15$~dB) on recordings whose media ENF is poor. These imprints cannot mask footage
+(Lemma~\ref{lem:capture}), so the cost is limited to detecting an attempt, not a successful replay.
+(2) Heavy motor inrush raises false alarms to \EtwoPfaOursThree\%. That is lower than the baselines
+but too high for a plant control room, and the RL-EKF did not reduce it in our ablation. (3) A
+change of UPS operating state breaks synchronised-mode thresholds unless the state is fed to the
+verifier. Failures (2) and (3) are protocol problems with a clear remedy: state-aware thresholds
+and recalibration that includes routine plant transients.
+
+\textbf{Self-critique.} One objection is that the arms M and C are built from the same mains
+reference with independent real noise, which makes them more similar than two real buses. This
+matters for the strength of the healthy-rigidity assumption: real branches add harmonic distortion
+and load-dependent phase shifts, which would widen the clean-data score distribution and raise
+the MDR at a fixed $P_{FA}$. Our thresholds are calibrated rather than analytic, so the method
+adapts to wider spread. The absolute MDRs, however, should be read as optimistic for co-located
+sensors and re-measured on a real multi-bus installation.
+
+\section{Limitations}
+In order of importance:
+(1) \emph{No plant data.} The arms come from a campus grid and residential appliances. The UPS arm
+is a PLL/crystal model, because no public online-UPS recordings exist. Next step: a three-bus
+recording campaign in an industrial facility with an online UPS and large motors.
+(2) \emph{Small effective sample.} Only \NRecIncluded{} of \NRecTotal{} ENF-WHU recordings pass the
+media-ENF presence test, so each seed tests about 14 recordings and the seed-to-seed spread is
+large (Table~\ref{tab:e1}). Next step: video datasets with stronger optical ENF and longer
+simultaneous references.
+(3) \emph{Imprint model.} The adversary adds a scaled real mains recording. An adaptive adversary
+could shape the imprint against the verifier. Theorem~\ref{thm:rigid}(i) still applies, since it
+holds for any $s(t)$, but our empirical MDRs do not cover adaptive attacks.
+(4) \emph{Capacity analysis is model-based.} The 2--30~MHz band was not observed in any recording
+used here.
+(5) \emph{RL identifiability.} Branch inductance was not identifiable at 60~Hz from PLAID, and a
+50~Hz imprint is nearly collinear with 50~Hz current, so the RL-EKF partly absorbs it.
+
+\section{Conclusion}
+An ENF verifier whose only reference is the camera's own power branch can be defeated by imprinting
+the replayed footage's ENF on that branch. With real recordings, its missed-detection rate rises to
+\MdrNagpTen\% exactly when the imprint is strong enough to mask the footage. Three rigidly coupled
+arms restore soundness against a single compromised arm. A capture lemma and a triangle-inequality
+argument show that masking and stealth are mutually exclusive, and that three arms, but not two,
+identify the tampered arm. The Wavelet-Kalman observer realises this with $\le$\MdrOursmFive\% MDR at
+$\ge-5$~dB, near-target false alarms, and 99\% localisation of a compromised main bus. It does
+not beat spectral kurtosis on weak imprints in clean conditions, and it is not yet robust enough to
+heavy motor starts for deployment. Covert PLC command channels need about \AminHundred~dB of
+filtering to close, so physical-layer attestation remains necessary.

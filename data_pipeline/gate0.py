@@ -34,7 +34,8 @@ NOMINAL_LAG_S = 13.0  # 11:00:29 (mains) - 11:00:16 (video), from file names
 
 def load_video(stem: str = VIDEO, row_group: int = 8):
     d = PROC / "video" / stem
-    rows = np.load(d / "rows.npy").astype(np.float32).mean(-1)  # (n, 720)
+    rm = np.load(d / "rows.npy", mmap_mode="r")  # (n, 720, COLS) uint16, memory-mapped
+    rows = np.concatenate([rm[i:i + 2000].astype(np.float32).mean(-1) for i in range(0, rm.shape[0], 2000)])
     pts = np.load(d / "pts.npy")
     n, H = rows.shape
     rows = rows[:, : H // row_group * row_group].reshape(n, -1, row_group).mean(-1)
@@ -141,8 +142,7 @@ def main():
              t_audio=ta, enf_audio=ea, lag=lag, lag_audio=lag_a)
     # 3. multi-channel coherence on ENF-WHU (real ref vs real audio) ---------------------------
     from experiments.trials import load_enfwhu
-    recs, noise, g0 = load_enfwhu(gate0=False, cache=False)
-    (ART / "gate0_enfwhu.json").write_text(json.dumps(g0, indent=1))
+    recs, noise, g0 = load_enfwhu(gate0=False, cache=True)  # reuse the benchmark's inclusion cache
     msc = []
     for r in recs:
         if r.rho_full < 0.5:

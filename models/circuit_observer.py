@@ -52,6 +52,14 @@ class ObserverConfig:
     use_rigidity: bool = True
     use_scattering: bool = True
     arms: tuple = ARMS
+    # Commissioning calibration (attack-free, at installation): inter-bus gain/phase are
+    # measured and frozen (g = 1, delta = 0 for co-located calibrated sensors); the branch
+    # R, L start from a commissioning prior and may only drift very slowly, so a time-varying
+    # imprint cannot be absorbed into the circuit parameters.
+    rl_R0: float = 0.76   # ohm-equivalent per-unit, median of the PLAID identification
+    rl_sR: float = 0.4
+    rl_L0: float = 0.0
+    rl_sL: float = 2e-4
     l2: float = 1e-2
     pfa: float = 0.01
     extra: dict = field(default_factory=dict)
@@ -94,7 +102,9 @@ class WaveletRLObserver:
         with torch.no_grad():
             for i in range(0, len(xd), 64):
                 s = self._scat(torch.as_tensor(xd[i:i + 64], dtype=torch.float32))
-                out.append(torch.log1p(s.mean(-1) / 1e-3).numpy())
+                # drop the zeroth-order path (a signed low-pass mean, not an energy); keep the
+                # non-negative first- and second-order moduli
+                out.append(torch.log1p(s[:, 1:].mean(-1) / 1e-3).numpy())
         return np.concatenate(out)
 
     def arm_tracks(self, arms: dict[str, np.ndarray]) -> dict:
@@ -150,8 +160,10 @@ class WaveletRLObserver:
             iC = batch.get("iC", np.zeros_like(xM))
             didt = np.gradient(iC, 1 / c.fs, axis=-1)
             r = np.var(batch["C"] - batch["M"], -1).mean() + 1e-9
-            rl = ekf_branch_rl(batch["C"], xM, xqM, iC, didt, r=r,
-                               q=(1e-10, 1e-10, 1e-6, 1e-6))
+            Bn = len(xM)
+            x0 = np.tile([1.0, 0.0, c.rl_R0, c.rl_L0], (Bn, 1))
+            rl = ekf_branch_rl(batch["C"], xM, xqM, iC, didt, r=r, q=(0.0, 0.0, 1e-12, 1e-14),
+                               x0=x0, P0=(1e-12, 1e-12, c.rl_sR ** 2, c.rl_sL ** 2))
             inn = rl["innov"]
             info["rl_state"] = rl["state"][:, -1]
             info["rl_innov"] = inn

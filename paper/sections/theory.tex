@@ -1,0 +1,126 @@
+\section{Threat Model and Theory}
+\label{sec:theory}
+
+\subsection{Plant model and adversary}
+Let $\theta(t)=2\pi\int_0^t f_{\mathrm{ENF}}(\tau)\,d\tau$ be the bulk-grid phase.
+The verifier digitises $K=3$ electrical arms on a common clock: the main plant bus ($M$), the
+camera power-over-Ethernet injector branch ($C$) and the output of an online double-conversion
+UPS ($U$),
+\begin{equation}
+x_k(t)=A_k\cos\big(\vartheta_k(t)\big)+w_k(t),\qquad k\in\{M,C,U\},
+\label{eq:arm}
+\end{equation}
+with $\vartheta_M=\theta+\varphi_M$, $\vartheta_C=\theta+\varphi_C$ and, while the UPS is
+synchronised to bypass, $\vartheta_U=(h_{\mathrm{PLL}}\ast\theta)+\varphi_U$, where
+$h_{\mathrm{PLL}}$ is the inverter's phase-locked loop. $\varphi_k$ are static offsets and
+$w_k$ is sensor noise. The camera also yields a media phase $\vartheta_{\mathrm{med}}(t)$ from
+the 100~Hz illumination flicker that rolling-shutter rows sample~\cite{garg2013seeing,su2014rolling}.
+
+The adversary has no insider access. It reaches arm $C$ through a covert 2--30~MHz power-line
+command channel that drives programmable load modulation on that branch
+(cf.\ power-line covert channels~\cite{guri2020powerhammer}). Its goal is to replay footage
+recorded at another time, which carries phase $\theta'(t)$, while imprinting $\theta'$ on the camera
+branch so that a single-bus verifier~\cite{nagothu2019detecting}, which compares the media with
+the branch it is powered from, sees agreement.
+
+\begin{assumption}[single-arm adversary]\label{as:single}
+The adversary can add an arbitrary signal $s(t)$ to at most one arm. Which arm is not known to
+the verifier.
+\end{assumption}
+\begin{assumption}[healthy rigidity]\label{as:rigid}
+Without an attack, the pairwise phase differences are rigid up to known slack: let
+$d(g)=\min_{c\in\mathbb{R}}\sup_{t\in[0,T]}|g(t)-c|$ (offset-free sup distance). Then
+$d(\vartheta_k-\vartheta_l)\le\varepsilon_{kl}$, with $\varepsilon_{MC}=0$ and $\varepsilon_{MU},\varepsilon_{CU}$
+bounded by the PLL tracking error. Phase estimates obey $d(\hat\psi_k-\vartheta_k)\le\beta_k$ with
+high probability.
+\end{assumption}
+$d(\cdot)$ is a pseudometric on phase trajectories. In particular,
+$d(g+h)\le d(g)+d(h)$. Define edge thresholds $\eta_{kl}=\varepsilon_{kl}+\beta_k+\beta_l$, a media
+tolerance $\tau$, and the replay distance $D=d(\theta'-\theta)$.
+
+\subsection{Capture by a near-frequency imprint}
+\begin{lemma}[Capture]\label{lem:capture}
+Let $z(t)=e^{j\alpha(t)}+a\,e^{j\alpha'(t)}$ with $a\ge0$. If $a<1$,
+$\sup_t|\arg(z\,e^{-j\alpha})|\le\arcsin a$. If $a>1$, $\sup_t|\arg(z\,e^{-j\alpha'})|\le\arcsin(1/a)$.
+\end{lemma}
+\begin{proof}
+Write $z e^{-j\alpha}=1+a e^{j\Delta}$ with $\Delta=\alpha'-\alpha$. Then
+$\sin\arg(1+ae^{j\Delta})=a\sin\Delta/\sqrt{1+a^2+2a\cos\Delta}$, and the real part $1+a\cos\Delta$ is
+positive for $a<1$. Maximising over $\Delta$ gives the stationary point $\cos\Delta=-a$, where the
+value is $a$, so $|\arg|\le\arcsin a$. For $a>1$, factor out $a e^{j\alpha'}$ and apply the same
+argument with $1/a$.
+\end{proof}
+Hence the composite phase of the camera branch winds with the stronger tone. For an injection
+SNR below 0~dB ($a<1$) the branch stays within $\arcsin a$ of the true bus and cannot follow
+$\theta'$. Above 0~dB it follows $\theta'$ to within $\arcsin(1/a)$. The lemma applies to the analytic
+signal of the band-limited ENF component and is verified in the unit tests.
+
+\subsection{Three-arm rigidity}
+\begin{theorem}[Three-arm rigidity and compression by contradiction]\label{thm:rigid}
+Under Assumptions~\ref{as:single}--\ref{as:rigid} with arms $\{M,C,U\}$:
+\begin{enumerate}
+\item[(i)] \emph{(Contradiction.)} If the adversary acts on $C$, no injection $s(t)$ can satisfy both
+\emph{masking}, $d(\hat\psi_C-\theta')\le\tau$, and \emph{stealth},
+$d(\hat\psi_C-\hat\psi_M)\le\eta_{MC}$, whenever $D>\tau+\eta_{MC}+\beta_M$.
+\item[(ii)] \emph{(Localisation.)} If $d(\hat\psi_C-\hat\psi_M)>\eta_{MC}+\eta_{MU}+\eta_{CU}$, then
+both edges incident on $C$ exceed their thresholds while the edge $M$--$U$ does not. By symmetry,
+the same holds for an attack on any single arm, so the arm common to the two violated edges is
+the tampered one.
+\item[(iii)] \emph{(Necessity of $K\ge3$.)} With two arms there exist an attacked and an honest
+scenario that produce identical observations, so no two-arm verifier is correct in both.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By the triangle inequality for $d$ and Assumption~\ref{as:rigid},
+$D=d(\theta'-\theta)\le d(\theta'-\hat\psi_C)+d(\hat\psi_C-\hat\psi_M)+d(\hat\psi_M-\theta)$.
+Masking and stealth bound the first two terms by $\tau$ and $\eta_{MC}$; the arm $M$ is untouched,
+so the third is at most $\beta_M$. Then $D\le\tau+\eta_{MC}+\beta_M$, a contradiction.
+(ii) The edge $M$--$U$ is untouched, so $d(\hat\psi_M-\hat\psi_U)\le\eta_{MU}$. The reverse triangle
+inequality gives $d(\hat\psi_C-\hat\psi_U)\ge d(\hat\psi_C-\hat\psi_M)-d(\hat\psi_M-\hat\psi_U)>\eta_{CU}$.
+(iii) Scenario A: footage replayed with phase $\theta'$, true bus phase $\theta$, imprint on $C$, so
+$(\hat\psi_M,\hat\psi_C,\vartheta_{\mathrm{med}})=(\theta,\theta',\theta')$. Scenario B: genuine footage
+of a bus whose true phase is $\theta'$, imprint of $\theta$ on $M$, so the observations are again
+$(\theta,\theta',\theta')$. The footage is fake in A and genuine in B. With a third arm, $\hat\psi_U$
+equals $\theta$ in A and $\theta'$ in B, which separates them. This is the $2f{+}1$ argument of
+Byzantine agreement~\cite{lamport1982byzantine} for $f=1$.
+\end{proof}
+\begin{remark}[Compression]
+An adversary who ``compresses'' the injection so that arm $C$ stays rigid needs, by
+Lemma~\ref{lem:capture}, $\arcsin a\le\eta_{MC}$. Then $\hat\psi_C$ stays near $\theta$ and the footage
+fails even the single-bus check, by at least $D-\arcsin a-\tau$. Raising $a$ above 1 to mask the
+footage breaks rigidity on both edges incident on $C$. The CRLB fixes how small the thresholds can
+be made, and therefore how small a replay distance $D$ can be guaranteed to be caught.
+\end{remark}
+
+\subsection{Estimation floor}
+For $N$ samples at rate $f_s$, an unbiased frequency estimate obeys~\cite{rife1974single,kay1993fundamentals}
+\begin{equation}
+\mathrm{Var}(\hat f)\ \ge\ \frac{6 f_s^2}{(2\pi)^2\,\mathrm{SNR}\cdot N(N^2-1)},
+\label{eq:crlb}
+\end{equation}
+where SNR is $b^2/\sigma_c^2$ for a complex tone $b e^{j(\omega n+\phi)}$ in circular white noise. For
+the real bus voltages in~\eqref{eq:arm}, \eqref{eq:crlb} is exact with the effective
+$\mathrm{SNR}=A_k^2/(4\sigma_k^2)$, which is equivalent to Kay's real-tone bound
+$12f_s^2/((2\pi)^2\eta N(N^2-1))$ with $\eta=A_k^2/(2\sigma_k^2)$~\cite{kay1993fundamentals}.
+Independent arms add Fisher information, so the fused $K$-arm floor is
+$\big(\sum_k\mathrm{CRLB}_k^{-1}\big)^{-1}$, which is $\mathrm{CRLB}_1/K$ for equal SNR. The pairwise rigidity
+statistic used by the observer normalises the frequency mismatch of an edge by this floor,
+\begin{equation}
+T_{kl}=\frac{|\overline{\Delta f}_{kl}|}{\sqrt{\mathrm{CRLB}_k+\mathrm{CRLB}_l}},
+\label{eq:tkl}
+\end{equation}
+where $\overline{\Delta f}_{kl}$ is the least-squares slope of the unwrapped EKF phase difference.
+
+\subsection{Covert-channel capacity and the filter needed to close it}
+The PLC command channel from the attacker's injector to the modulating load has
+frequency-selective capacity~\cite{shannon1948mathematical}
+\begin{equation}
+C(A)=\int_{2\,\mathrm{MHz}}^{30\,\mathrm{MHz}}\log_2\!\Big(1+\frac{S(f)\,|H(f)|^2\,10^{-A/10}}{N(f)}\Big)\,df,
+\label{eq:cap}
+\end{equation}
+where $S(f)$ is the transmit power spectral density, $|H(f)|^2$ the cable and coupling loss, $N(f)$
+the background noise, and $A$ the attenuation of a power-line filter inserted at the camera
+branch. Steering an ENF imprint needs roughly one 16-bit set-point per second plus framing,
+$R_{\mathrm{cmd}}\approx32$~b/s. The minimum attenuation $A_{\min}$ solves $C(A_{\min})=R_{\mathrm{cmd}}$.
+At large $A$, $C(A)\approx10^{-A/10}\ln^{-1}2\int S|H|^2/N\,df$, so $A_{\min}$ grows only
+logarithmically with the attacker's power.

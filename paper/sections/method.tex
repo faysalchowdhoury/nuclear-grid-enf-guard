@@ -1,0 +1,142 @@
+\section{Wavelet-Kalman Circuit Observer}
+\label{sec:method}
+Fig.~\ref{fig:arch} shows the observer. Its subsections follow the figure from the inputs to the
+verifier. No component is a neural network: the physics enters as state-space models, and the
+only learned stage is a regularised logistic verifier with 172 inputs.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig1_nuclear_observer_architecture.png}
+\caption{Three-arm rigidity and dual-branch state-space observer. Left: the media phase is
+extracted from rolling-shutter row luminance. Right: three synchronised bus arms feed per-arm phase
+EKFs, a coupled RL-branch EKF whose innovation is summarised by 1D wavelet scattering, and the
+rigidity test of Theorem~\ref{thm:rigid}. The Neyman--Pearson verifier fuses media cross-checks
+against all arms, rigidity statistics and scattering descriptors at $P_{FA}=1\%$.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Media branch: rolling-shutter ENF}
+Row $r$ of frame $n$ is exposed at $t_{n,r}=t_n+rT_{ro}/H$, where $t_n$ is the presentation
+timestamp, $H=720$ is the number of rows and $T_{ro}$ the read-out time. Scene content is removed
+with a per-row one-second moving mean. The 100~Hz flicker is then estimated from the non-uniform
+samples with a zoomed non-uniform DFT on 4~s windows, and $\hat f_{\mathrm{med}}$ is half the peak.
+$T_{ro}$ is not taken from a data sheet: Gate~0 estimates it by maximising the flicker peak
+(Section~\ref{sec:gate0}). For audio-borne media (ENF-WHU), $\hat f_{\mathrm{med}}$ is the
+zero-padded STFT peak (8~s frames, 1~s hop) at the harmonic $h\in\{1,2,3\}$ with the highest in-band
+to near-band power ratio~\cite{hajjahmad2013spectrum,hua2021robust}.
+
+\subsection{Per-arm phase EKF}
+Each arm is demodulated to complex baseband around 50~Hz and decimated to 20~Hz. The EKF state is
+$[\phi,\ \delta f,\ A]$, with transition $\phi_{k+1}=\phi_k+2\pi\delta f_k T_s$ and random-walk
+$\delta f$, $A$. The measurement is $[\mathrm{Re},\mathrm{Im}]$ of $A e^{j\phi}$~\cite{simon2006optimal}.
+The tracks $\hat\psi_k=\phi_k$ feed~\eqref{eq:tkl}. Block-averaged Hilbert instantaneous
+frequencies~\cite{garg2013seeing} feed the media cross-correlator.
+
+\subsection{Multi-bus Hilbert cross-correlator}
+For each arm $k$ the verifier computes $\rho(\hat f_{\mathrm{med}},\hat f_k)$ and the RMS
+difference. The single-bus baseline~\cite{nagothu2019detecting} uses only $k=C$, the branch that
+powers the camera and therefore the branch the adversary controls. The observer checks the media
+against every arm and lets the verifier weigh them, so the untouched arms anchor the decision.
+
+\subsection{Coupled RL-branch EKF}
+By Kirchhoff's voltage law the camera branch sees the main bus through a gain/phase $(g,\delta)$,
+minus the drop of its own current across the series branch impedance:
+\begin{equation}
+v_C=g\,\mathrm{Re}\{e^{-j\delta}z_M\}-R\,i_C-L\,\frac{di_C}{dt}+e,\qquad L\frac{di}{dt}+Ri=\Delta v,
+\label{eq:kvl}
+\end{equation}
+where $z_M$ is the analytic signal of $v_M$. The state is $[g,\delta,R,L]$. Two design choices
+follow from a failure we observed. If $(g,\delta)$ and $(R,L)$ are allowed to drift, they absorb a
+50~Hz imprint, because the imprint is nearly collinear with the 50~Hz current. Instead,
+$(g,\delta)$ are fixed by an attack-free commissioning calibration. $(R,L)$ start from a
+commissioning prior (median of the PLAID identification, $\sigma_R=0.4$, $\sigma_L=0.2$~mH) and may
+drift only slowly ($q_R=10^{-12}$ per sample). Legitimate inrush is then explained by~\eqref{eq:kvl},
+and the innovation $e$ keeps what the circuit cannot explain.
+
+\subsection{Wavelet scattering of the innovation}
+The normalised innovation is decimated to 100~Hz and passed through a 1D scattering
+transform~\cite{anden2014deep,andreux2020kymatio} ($J=9$, $Q=4$; first and second order, 153
+paths; the signed zeroth-order low-pass is excluded because it is not an energy). Time-averaged log coefficients give a translation-invariant descriptor that is stable to
+small deformations, which suits keyed or beating residuals that a single spectral statistic misses.
+
+\subsection{Neyman--Pearson verifier}
+The 172 features are: the media cross-check against M, C and U (correlation and log RMS
+difference), four rigidity statistics per edge, 153 scattering paths and the mean normalised
+innovation squared. They are standardised and fed to an $\ell_2$-regularised, class-balanced
+logistic model, which approximates the log-likelihood ratio. Its threshold is set to the
+$(1-\alpha)$ quantile of attack-free scores on \emph{calibration recordings}, $\alpha=1\%$, in line
+with the Neyman--Pearson criterion~\cite{neyman1933problem}. A training-free alternative,
+$\min(T_{MC},T_{UC})-T_{MU}$, implements Theorem~\ref{thm:rigid}(ii) directly. The 2-of-3 vote on
+the residual drift of the three edges localises the tampered arm.
+
+\section{Data, Gate 0 and Protocol}
+\label{sec:data}
+\subsection{Real recordings}
+All carriers are public recordings; nothing in the benchmarks is a generated waveform.
+The provenance file lists the URL, licence and SHA-256 of every input
+(\NFilesHashed{} hashed files).
+\begin{itemize}
+\item \textbf{ENF-WHU}~\cite{hua2021robust} (MIT licence): \NRecTotal{} audio recordings (8~kHz)
+from a university campus on the 50~Hz Chinese grid, each with a simultaneous mains reference
+(400~Hz), plus recordings that carry no ENF. The references supply the bus arms, the audio supplies
+the media, and the ENF-free recordings supply real sensor noise.
+\item \textbf{ENF Moving Video Database}~\cite{fernandez2019zenodo,fernandez2020temporal}
+(CC-BY-4.0): smartphone rolling-shutter videos with simultaneous mains-voltage recordings
+(1~kHz, 50~Hz Spanish grid). One 680~s static-scene video (2.7~GB) was streamed, hashed and
+decoded to row luminance without storing the file. Its MD5 matched the archive.
+\item \textbf{PLAID 2018}~\cite{medico2020plaid} (CC-BY-4.0): 30~kHz voltage and current of household
+appliances on the 60~Hz US grid. Selected clips include induction-motor loads (air conditioners,
+fridges, fans, washing machines, vacuums) and resistive controls.
+\end{itemize}
+\textbf{What is modelled, and why.} (a) The attack: an imprint must be synthesised by
+definition. We add the \emph{real} mains reference recorded alongside the replayed footage, scaled
+to the injection SNR. (b) The UPS arm: no public online-UPS recordings exist. We drive a type-2 PLL
+($\omega_n=2\pi\cdot0.2$~rad/s, $\zeta=0.707$) with the real main-bus phase (synchronised mode), or
+use a free-running crystal at up to 50~ppm (battery mode). (c) Capacity: no plant PLC noise floor
+is public, so~\eqref{eq:cap} uses published empirical noise~\cite{esmailian2003inbuilding} and
+cable models~\cite{zimmermann2002multipath}. (d) Motor inrush: real PLAID currents, time-scaled
+from 60 to 50~Hz, are dropped across the branch impedance identified from PLAID. No nuclear-plant
+data were used.
+
+\subsection{Gate 0 feasibility checks}
+\label{sec:gate0}
+Before any benchmark we checked four things.
+(1) \emph{Sample-rate alignment}: every ENF-WHU channel reaches the 400~Hz analysis rate by integer
+decimation, and PLAID is decimated $30\to6$~kHz.
+(2) \emph{Rolling-shutter timing}: the video has a variable frame rate (frame-interval s.d.\
+\FrameStdMs~ms), so frames keep their original timestamps. The estimated read-out time is
+$T_{ro}=\TroMs$~ms. The optical ENF matches the simultaneous mains recording with
+$\rho=\OptRho$ over \OptN~s at a recovered lag of \OptLag~s, against \NomLag~s implied by the file
+timestamps, which have 1~s resolution.
+(3) \emph{Multi-channel coherence}: the media ENF of ENF-WHU is often weak (median full-length
+$\rho=\MediaRhoMedian$). We therefore fixed, before benchmarking, an ENF-presence criterion
+($\rho\ge0.5$), which retains \NRecIncluded{} of \NRecTotal{} recordings. The video's own audio
+track carries no measurable ENF ($\rho=\AudioTrackRho$), so it is not used as an arm.
+(4) \emph{Physics identifiability}: the source-RL EKF on \NIdent{} PLAID clips with peak current
+above 5~A gives a branch resistance of median \RMedian~$\Omega$ (IQR \RQone--\RQthree). $L$ is not
+identifiable at 60~Hz with these sensors.
+
+\subsection{Trials and splits}
+A trial is a 60~s window ($N=24{,}000$ samples). Recordings, not windows, are split, separately for
+each seed: 30\% test, then 30\% of the remainder for calibration and the rest for fitting. Every
+fitting step (logistic weights, CNN weights, feature standardisation) uses fit recordings. Every
+threshold uses attack-free calibration recordings. Test recordings are used only for reporting.
+Every non-overlapping window gives an attack-free trial. The first three windows of each recording
+also give one attack trial per SNR in $\{-20,-15,\dots,+10\}$~dB, with a donor recording from the
+same split. Arm sensor SNRs are 30~dB (M, U) and 20~dB (C), using real ENF-free noise. Seeds are
+42, 101, 202, 303 and 404. Per seed there are on average \NFit{} fit, \NCal{} calibration and
+\NTest{} test trials (\NTestHzero{} attack-free).
+
+\subsection{Baselines and metrics}
+Each baseline answers one question. \emph{Single-bus ENF correlation}~\cite{nagothu2019detecting}:
+what does the current practice achieve when its reference can be reached? \emph{Unstructured
+1D-CNN} (four conv layers on raw 200~Hz waveforms of all arms and the media, the same inputs as
+ours): is the physics structure needed, or does a generic learner suffice? \emph{Spectral
+kurtosis}~\cite{antoni2006spectral}: does a classic non-stationarity detector see the imprint?
+The primary metric is the missed-detection rate (MDR) at $P_{FA}=1\%$, because in a
+zero-passenger, integrity-first site a missed intrusion costs more than an investigated alarm.
+AUC is reported as a threshold-free check. The \emph{CRLB floor} is the MDR of an ideal
+matched-filter detector of the frequency deviation that the imprint induces on arm C relative to
+M, with per-second estimation variance exactly at~\eqref{eq:crlb} (Gaussian approximation). It
+bounds what any unbiased-estimator rigidity test can achieve. It does not bound the media
+cross-check, which uses different evidence.

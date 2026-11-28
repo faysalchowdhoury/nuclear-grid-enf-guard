@@ -1,0 +1,21 @@
+\begin{tabular}{l l c c c c}
+\toprule
+Stress & Method & $P_{FA}$ (\%) & \multicolumn{3}{c}{MDR (\%) at SNR (dB)}\\
+\cmidrule(lr){4-6}
+ & & & $-10$ & $0$ & $+10$\\
+\midrule
+$\kappa{=}1.0$ & Single-bus ENF corr.~\cite{nagothu2019detecting} & 4.9$\pm$8.1 & 42.9$\pm$16.8 & 66.7$\pm$23.6 & 93.3$\pm$9.9\\
+ & Unstructured 1D-CNN & 6.9$\pm$3.8 & 1.4$\pm$1.9 & 0.0$\pm$0.0 & 0.0$\pm$0.0\\
+ & Spectral kurtosis~\cite{antoni2006spectral} & 6.9$\pm$1.9 & 1.9$\pm$1.8 & 1.9$\pm$2.8 & 0.5$\pm$1.0\\
+ & \textbf{Three-arm Wavelet-EKF (ours)} & 5.0$\pm$2.5 & 5.7$\pm$5.9 & 0.5$\pm$1.0 & 0.0$\pm$0.0\\
+\midrule
+$\kappa{=}3.0$ & Single-bus ENF corr.~\cite{nagothu2019detecting} & 5.0$\pm$8.4 & 43.3$\pm$17.0 & 69.0$\pm$22.4 & 93.3$\pm$9.9\\
+ & Unstructured 1D-CNN & 17.2$\pm$8.5 & 1.0$\pm$1.2 & 0.0$\pm$0.0 & 0.0$\pm$0.0\\
+ & Spectral kurtosis~\cite{antoni2006spectral} & 29.1$\pm$4.5 & 1.9$\pm$1.8 & 1.9$\pm$2.8 & 0.5$\pm$1.0\\
+ & \textbf{Three-arm Wavelet-EKF (ours)} & 10.5$\pm$6.4 & 6.2$\pm$7.3 & 0.5$\pm$1.0 & 0.0$\pm$0.0\\
+\midrule
+$\kappa{=}3.0$, no $i_C$ & Single-bus ENF corr.~\cite{nagothu2019detecting} & 5.0$\pm$8.4 & 43.3$\pm$17.0 & 69.0$\pm$22.4 & 93.3$\pm$9.9\\
+ & Spectral kurtosis~\cite{antoni2006spectral} & 29.1$\pm$4.5 & 1.9$\pm$1.8 & 1.9$\pm$2.8 & 0.5$\pm$1.0\\
+ & \textbf{Three-arm Wavelet-EKF (ours)} & 11.1$\pm$6.6 & 5.7$\pm$7.2 & 0.5$\pm$1.0 & 0.0$\pm$0.0\\
+\bottomrule
+\end{tabular}

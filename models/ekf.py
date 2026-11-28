@@ -101,7 +101,7 @@ def ekf_phase_tracker(z: np.ndarray, fs: float, q_phi: float = 1e-6, q_f: float 
 
 
 def ekf_branch_rl(vC: np.ndarray, xM: np.ndarray, xqM: np.ndarray, i: np.ndarray, didt: np.ndarray,
-                  r: float, q=(1e-7, 1e-7, 1e-6, 1e-6), x0=None):
+                  r: float, q=(1e-7, 1e-7, 1e-6, 1e-6), x0=None, P0=(0.1, 0.1, 1.0, 1.0)):
     """Coupled main-bus -> camera-branch RL observer (batched).
 
     vC, xM, xqM, i, didt: (B, T) real.  ``xqM`` is the Hilbert quadrature of ``xM``.
@@ -112,7 +112,7 @@ def ekf_branch_rl(vC: np.ndarray, xM: np.ndarray, xqM: np.ndarray, i: np.ndarray
     x = np.zeros((B, 4)) if x0 is None else np.array(x0, float).copy()
     if x0 is None:
         x[:, 0] = 1.0
-    P = np.tile(np.diag([0.1, 0.1, 1.0, 1.0]), (B, 1, 1))
+    P = np.tile(np.diag(P0), (B, 1, 1))
     Q = np.diag(q)
     Rm = np.full((1, 1), r)
     out = np.empty((B, T, 4)); inn = np.empty((B, T)); nis = np.empty((B, T))

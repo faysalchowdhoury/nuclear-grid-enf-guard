@@ -1,0 +1,26 @@
+\begin{abstract}
+Electrical-network-frequency (ENF) authentication of surveillance video compares the ENF in the
+footage with the ENF on the camera's power branch. It assumes the adversary cannot touch the
+wiring. At a nuclear plant, where integrity outranks every other security goal, we drop that
+assumption. An adversary steers programmable load modulation over a covert 2--30~MHz power-line
+channel and imprints the ENF of replayed footage on the camera branch. We prove a three-arm
+rigidity theorem for the main bus, the camera branch and an online UPS output: an imprint cannot
+both mask the footage and keep the camera branch phase-rigid with the other arms, and three arms,
+but not two, identify which arm was tampered with. We derive the Cram\'er--Rao bound that limits
+the rigidity thresholds, check it on real carriers, and compute the covert-channel capacity: about
+\AminHundred~dB of filtering is needed to push a 100~m channel below the 32~b/s required to steer an
+imprint. We build a Wavelet-Kalman observer (per-arm phase EKFs, an RL-branch EKF based on
+Kirchhoff's law, and 1D wavelet scattering of its innovation) with a Neyman--Pearson verifier.
+On public ENF-WHU, ENF-video and PLAID recordings over five seeds, single-bus verification misses
+up to \MdrNagpTen\% of attacks. The observer misses at most \MdrOursmFive\% at injection SNRs of
+$-5$~dB and above, at an achieved false-alarm rate of \PfaOurs\%. It localises a compromised main
+bus in 99\% of attacks, where a two-arm verifier misses \EfourMdrTwoArmpTen\%. Spectral kurtosis
+detects more weak ($-20$~dB) imprints, and heavy motor starts raise the observer's false alarms to
+\EtwoPfaOursThree\%. The bus arms come from non-nuclear grids and the UPS arm is modelled, so the
+results call for a plant measurement campaign before deployment.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Electrical network frequency, video authentication, power-line communication, Cram\'er--Rao bound,
+extended Kalman filter, wavelet scattering, nuclear security.
+\end{IEEEkeywords}

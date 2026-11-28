@@ -1,0 +1,200 @@
+\section{Results}
+\label{sec:results}
+Across the five seeds there are 599 attack-free and 210 attacked test trials per SNR. Rates are
+means $\pm$ standard deviation over seeds. A rate of 1\% therefore corresponds to about six of 599
+clean trials or two of 210 attacked trials, so differences below about one percentage point are
+within sampling noise.
+
+\subsection{Gate 0 and the physics layer}
+The rolling-shutter check passed. The optical ENF of the real video tracks the simultaneous mains
+recording ($\rho=\OptRho$) once the read-out time is estimated from the data ($T_{ro}=\TroMs$~ms).
+The recovered lag (\OptLag~s) agrees with the file timestamps to within their 1~s resolution. On
+real PLAID motor starts, adding the RL term to the source EKF reduces the innovation energy in the
+first half-second of inrush to a median \InnovRatio{} of its value without the term, and the identified
+branch resistance is physically plausible (median \RMedian~$\Omega$).
+
+\begin{table}[t]
+\centering
+\caption{Real-carrier check of the CRLB~\eqref{eq:crlb}: 1~s ML frequency estimates on ENF-WHU
+mains references with real ENF-free noise, 300 segments per row. Efficiency is
+CRLB/$\widehat{\mathrm{Var}}$ with a Gaussian-consistent MAD variance. Values above 1 indicate that
+the white-Gaussian assumption fails for this colored, heavy-tailed noise, as the excess kurtosis
+shows; they do not mean the bound is beaten.}
+\label{tab:crlb}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{\input{generated/tab_crlb.tex}}
+\end{table}
+
+Table~\ref{tab:crlb} checks the bound on real data. The bulk of the estimation errors sits within
+about a factor of two of~\eqref{eq:crlb}. The errors are heavy-tailed, however (excess kurtosis up
+to two orders of magnitude), so the sample variance exceeds the bound several times over, and
+averaging three arms gains 1.2--2.7$\times$ rather than 3$\times$. The practical consequence: rigidity
+thresholds must be calibrated on real attack-free data, as our NP thresholds are, not set
+analytically from~\eqref{eq:crlb}.
+
+\subsection{E1: detection versus injection SNR}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig2_crlb_mdr_waterfall.png}
+\caption{(a) Missed-detection rate versus attacker injection SNR at a target $P_{FA}=1\%$; the
+achieved $P_{FA}$ of each method is given in the legend. Bands span the five seeds. The dashed
+curve is the CRLB floor of an ideal rigidity detector. (b) Ablations of the observer. All methods
+use the same test recordings and NP thresholds set on the same calibration recordings.}
+\label{fig:waterfall}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{E1: false-alarm rate and MDR (\%) at a target $P_{FA}=1\%$, mean$\pm$s.d.\ over five seeds
+(599 clean and 210 attacked test trials per SNR in total). The lower block holds ablations and the
+CRLB floor.}
+\label{tab:e1}
+\footnotesize
+\input{generated/tab_e1.tex}
+\end{table*}
+
+Fig.~\ref{fig:waterfall} and Table~\ref{tab:e1} answer three questions.
+
+\emph{Does single-bus verification survive the attack?} No. Its MDR \emph{rises} with injection
+SNR, from \MdrNagmTwenty\% at $-20$~dB to \MdrNagpTen\% at $+10$~dB. This is the capture effect of
+Lemma~\ref{lem:capture}: above 0~dB the camera branch follows the replayed footage, so the media
+and its reference agree. Below 0~dB the check should succeed, but the weak media ENF of real
+recordings forces a loose threshold, so it still misses almost half of the attacks.
+
+\emph{Does the three-arm observer close the gap?} At $\ge-5$~dB, yes: MDR is at most
+\MdrOursmFive\% at an achieved $P_{FA}$ of \PfaOurs\%, the only method close to its 1\% target.
+At $-20$~dB it misses \MdrOursmTwenty\% of attacks. These are imprints at one tenth of the bus
+amplitude; by Lemma~\ref{lem:capture} they shift the camera branch by at most $\arcsin(0.1)\approx0.1$~rad
+and cannot mask the footage.
+
+\emph{Is it the best detector?} Not uniformly. Spectral kurtosis misses fewer weak imprints
+(\MdrSkmTwenty\% at $-20$~dB) but overshoots its false-alarm target (\PfaSk\%), and the CNN does the
+same (\PfaCnn\%). On the threshold-free AUC the observer is highest at the hardest SNRs
+(\AucOursmTwenty{} vs.\ \AucSkmTwenty{} for spectral kurtosis and \AucCnnmTwenty{} for the CNN at
+$-20$~dB; Table~\ref{tab:auc}). The MDR gap at $-20$~dB therefore comes partly from where each
+method's calibrated threshold lands, not only from separability. The CRLB floor
+(\MdrFloormTwenty\% at $-20$~dB) is far below every method. Real detectors are limited by the
+heavy-tailed noise and weak media ENF, not by the estimation bound.
+
+\begin{table}[t]
+\centering
+\caption{E1 threshold-free comparison: AUC, mean over five seeds.}
+\label{tab:auc}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{generated/tab_auc.tex}}
+\end{table}
+
+\textbf{Ablations} test specific hypotheses. \emph{H1: the third arm helps even when the imprint
+is on C.} Supported: with $K=2$ the MDR at $-20$~dB rises from \MdrOursmTwenty\% to
+\MdrKtwomTwenty\%. \emph{H2: the media cross-check carries information that rigidity alone does
+not.} Supported: without it MDR at $-20$~dB is \MdrNoMediamTwenty\%. \emph{H3: scattering helps.}
+Not supported on E1. Without scattering the verifier misses fewer weak imprints
+(\MdrNoScatmTwenty\%), but its achieved $P_{FA}$ (\PfaNoScat\%) overshoots the target. With 172
+features and about 715 training trials, the scattering block mainly makes the score distribution
+on clean data wider, so a conservative threshold results. The training-free rigidity statistic is
+the best-calibrated variant ($P_{FA}=\PfaAnalytic$\%) but has a non-vanishing MDR at high SNR. The
+2-of-3 vote names arm C correctly in \LocmTwenty\% of attacked trials at $-20$~dB and in \LocZero\%
+at $\ge0$~dB.
+
+\subsection{E2: heavy inductive motor starts}
+\begin{table}[t]
+\centering
+\caption{E2: real PLAID motor inrush dropped across the camera branch in all trials, both
+hypotheses; E1 thresholds are kept. $\kappa$ scales the real inrush current. ``No $i_C$'' removes
+the branch-current input from the RL-EKF.}
+\label{tab:e2}
+\footnotesize\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{\input{generated/tab_e2.tex}}
+\end{table}
+
+Legitimate transients are the main false-alarm risk in a plant full of pumps and switchgear.
+With measured inrush ($\kappa=1$), all learned detectors drift above target: spectral kurtosis and
+the CNN reach \EtwoPfaSkOne\% and \EtwoPfaCnnOne\%, the observer \EtwoPfaOursOne\%. At three times
+the measured inrush, spectral kurtosis rises to \EtwoPfaSkThree\% and the CNN to \EtwoPfaCnnThree\%.
+Both mistake the inrush for a keyed imprint. The observer rises to \EtwoPfaOursThree\%, about a
+third of the spectral-kurtosis rate but still ten times its target.
+
+The ablation without branch current gives \EtwoPfaOursThreeNoRL\%, statistically the same. We
+therefore cannot credit the RL-EKF for this robustness at these drop amplitudes. The robustness
+comes from the multi-arm features: an inrush on C changes the waveform of C but not its phase
+relation to M and U, or its agreement with the media. Fig.~\ref{fig:transient} shows the RL
+mechanism on one window. The RL-EKF residual follows the imprint ($\rho=\FigThreeRhoImp$) while
+its correlation with the inrush drop falls from \FigThreeRhoDropDv{} in $v_M-v_C$ to
+\FigThreeRhoDropRes. However, the residual RMS also falls during motor running (Fig.~\ref{fig:transient}d):
+the branch parameters absorb part of a 50~Hz imprint that is nearly collinear with the 50~Hz current.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig3_inductive_transient_separation.png}
+\caption{(a) Real PLAID washing-machine inrush: measured voltage, current, the RL drop identified
+by the source EKF, and the innovation with and without the RL term. (b, c) Wavelet scalograms of
+the inter-bus difference $v_M-v_C$ and of the coupled RL-EKF innovation for a window with real
+motor inrush ($\kappa=3$) and a $-10$~dB imprint. (d) 250~ms RMS envelopes: the residual carries
+the imprint, but loses part of it during motor running.}
+\label{fig:transient}
+\end{figure*}
+
+\subsection{E3--E4: UPS isolation and reference compromise}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_ups_inverter_cross_bus_matrix.png}
+\caption{(a--c) Phase-locking value between EKF phase tracks of the three arms, mean$\pm$s.d.\ over 40
+test windows of seed 42. An imprint on C weakens exactly the two edges incident on C (outlined),
+as Theorem~\ref{thm:rigid}(ii) predicts; a UPS on battery weakens the two edges incident on U.
+(d) ROC at $-20$~dB.}
+\label{fig:ups}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{E3: UPS on battery (free-running inverter). E4: imprint on the main-bus arm instead of
+the camera branch. MDR and $P_{FA}$ in \%, five seeds.}
+\label{tab:e34}
+\footnotesize\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{\input{generated/tab_e34.tex}}
+\end{table}
+
+Fig.~\ref{fig:ups}(a--c) visualises the rigidity argument. In synchronised mode all three edges
+lock (PLV \PLVSyncMC). On battery, the inverter drifts away, and the edges M--U and C--U fall to
+\PLVBattMU, while M--C stays at \PLVBattMC. An imprint on C at $+10$~dB reverses the pattern: M--C
+and C--U fall to \PLVAttMC, while M--U stays at \PLVAttMU.
+
+This matters operationally (Table~\ref{tab:e34}). The CNN, trained in synchronised mode, raises an
+alarm on \EthreePfaCnn\% of clean battery-mode trials. The observer with synchronised-mode
+thresholds rises to \EthreePfaOursSync\%. If the UPS state is known, which online UPS units
+report, then dropping arm U (the $K{=}2$ fallback) restores $P_{FA}=\EthreePfaOursKtwo\%$ with an
+MDR of \EthreeMdrOursKtwoZero\% at 0~dB.
+
+E4 tests Theorem~\ref{thm:rigid}(iii). When the imprint is placed on the main-bus arm, a two-arm
+verifier that trusts M misses \EfourMdrTwoArmZero\% of attacks at 0~dB and \EfourMdrTwoArmpTen\% at
+$+10$~dB. The three-arm observer misses \EfourMdrOursZero\% and \EfourMdrOurspTen\%, and the 2-of-3
+vote names M in \LocMZero\% and \LocMpTen\% of the attacked trials.
+
+\subsection{Closing the command channel}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig4_shannon_filter_attenuation.png}
+\caption{(a) Capacity density of a covert 2--30~MHz PLC channel at 100~m for increasing filter
+attenuation $A$. (b) Total capacity versus $A$ against the $R_{\mathrm{cmd}}=32$~b/s needed to steer
+an imprint. (c) Minimum attenuation versus cable length. These curves are analytical, using
+published noise~\cite{esmailian2003inbuilding} and cable~\cite{zimmermann2002multipath} models.}
+\label{fig:cap}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Covert-channel capacity without a filter and the minimum filter attenuation $A_{\min}$ for
+$C<32$~b/s, using the model of Fig.~\ref{fig:cap}.}
+\label{tab:cap}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{generated/tab_capacity.tex}}
+\end{table}
+
+Without a filter, a regulated-power PLC transmitter has hundreds of Mb/s of capacity to the camera
+branch (\CzeroHundred~Mb/s at 100~m; Fig.~\ref{fig:cap}, Table~\ref{tab:cap}). The steering command
+stream needs only 32~b/s, so the filter must remove almost all of that capacity:
+$A_{\min}\approx\AminHundred$~dB at 100~m, \AminHundredUnc~dB for an unconstrained transmitter, and
+still \AminFourHundredInd~dB for a long run in heavy industrial noise. A typical single-stage EMI
+filter (40--60~dB) leaves between about 6~kb/s and 200~Mb/s of covert capacity across the four
+scenarios, at least 190 times the command rate. Filtering alone does not close the
+channel, which motivates physical-layer attestation of the kind evaluated above.

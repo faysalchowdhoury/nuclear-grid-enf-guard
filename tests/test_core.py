@@ -33,6 +33,14 @@ def test_crlb_formula_matches_closed_form():
     assert enf.multibus_crlb([snr] * 3, n, fs) == pytest.approx(v / 3)
 
 
+def test_crlb_matches_kay_real_tone():
+    """Kay (1993) eq. 3.41: var(f) >= 12 / ((2 pi)^2 eta N (N^2-1)) cycles/sample, eta = A^2/(2 sigma^2)."""
+    A, sigma, n, fs = 1.0, 0.3, 500, 400.0
+    eta = A ** 2 / (2 * sigma ** 2)
+    kay = 12 / ((2 * np.pi) ** 2 * eta * n * (n ** 2 - 1)) * fs ** 2
+    assert enf.crlb_freq_var(A ** 2 / (4 * sigma ** 2), n, fs) == pytest.approx(kay)
+
+
 def test_crlb_scales_as_n_cubed():
     a = enf.crlb_freq_var(10.0, 1000, 400.0)
     b = enf.crlb_freq_var(10.0, 2000, 400.0)
@@ -59,7 +67,7 @@ def test_tone_snr_estimator():
     sigma = 0.1
     x = _tone(50.0, fs, n) + sigma * rng.standard_normal(n)
     est = enf.tone_snr(x, fs, 50.0)
-    true = 1.0 / (2 * sigma ** 2)
+    true = 1.0 / (4 * sigma ** 2)  # effective real-tone SNR A^2 / (4 sigma^2)
     assert 0.6 * true < est < 1.6 * true
 
 

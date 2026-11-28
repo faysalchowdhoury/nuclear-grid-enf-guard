@@ -103,6 +103,19 @@ def save_prov(p: dict, key: str | None = None) -> None:
             (PARTS / f"{k}.json").write_text(json.dumps(v, indent=1))
 
 
+MODELLED = {
+    "attack_imprint": "Synthesised by definition: the real H1_ref mains recording that accompanies the "
+                      "replayed (donor) recording, scaled to the injection SNR and added to the attacked arm.",
+    "ups_arm": "No public online-UPS recordings exist. Synchronised mode: type-2 PLL (wn = 2*pi*0.2 rad/s, "
+               "zeta = 0.707) driven by the real main-bus phase; battery mode: free-running crystal "
+               "(|offset| <= 50 ppm). Real ENF-WHU H0 noise is added.",
+    "plc_capacity": "Analytical: Esmailian et al. (2003) indoor noise model, Zimmermann-Dostert (2002) cable "
+                    "loss, HomePlug-AV/EN 50561 transmit mask; no recordings of the 2-30 MHz band were used.",
+    "motor_time_scaling": "Real PLAID currents re-interpreted at 25 kHz (60->50 Hz time scaling, amplitudes "
+                          "unchanged) and dropped across R, L identified from PLAID V/I.",
+}
+
+
 def merge(modelled: dict | None = None) -> None:
     p = load_prov()
     old = json.loads(PROV.read_text()) if PROV.exists() else {}
@@ -112,7 +125,7 @@ def merge(modelled: dict | None = None) -> None:
                      "member or full stream). Components that are modelled rather than recorded "
                      "are listed under modelled_components.",
            "datasets": p["datasets"],
-           "modelled_components": modelled or old.get("modelled_components", {})}
+           "modelled_components": modelled or MODELLED}
     PROV.write_text(json.dumps(out, indent=1))
 
 

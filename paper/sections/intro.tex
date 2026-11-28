@@ -1,0 +1,76 @@
+\section{Introduction}
+\IEEEPARstart{N}{uclear} power plants are protected by guarded perimeters, vetted staff and
+segmented networks~\cite{iaea2011computer}. Their surveillance therefore faces a different
+priority order from public venues such as airports. A plant has no passengers. Privacy and
+throughput weigh little, and the integrity of what a camera claims to see weighs most: a missed
+intrusion is the costliest error. Stuxnet showed that adversaries will reach air-gapped
+industrial plants through indirect channels~\cite{langner2011stuxnet}. A replayed video feed is
+the classic way to hide physical access.
+
+Electrical network frequency (ENF) authentication offers a physical watermark for live footage.
+The mains frequency wanders by tens of millihertz around its nominal value, the wander is common
+to a whole synchronous grid, and it leaks into recordings through hum and through the 100/120~Hz
+flicker of lighting that rolling-shutter sensors sample row by row~\cite{grigoras2005digital,
+garg2013seeing,su2014rolling,choi2022analysis}. Nagothu et~al.\ used this to detect false-frame
+injection at the edge: the ENF in the video is compared with the ENF measured on the power line
+that feeds the camera~\cite{nagothu2019detecting}.
+
+That comparison assumes the adversary cannot touch the power wiring. The assumption is weaker
+than it looks. Power lines already serve as covert channels out of air-gapped
+computers~\cite{guri2020powerhammer}. Broadband power-line communication (PLC) in the 2--30~MHz
+band~\cite{ieee1901} can carry commands to a small device on a camera branch, and that device can
+modulate a load so that the branch carries the ENF of a different time. Under this attack the
+verifier's own reference agrees with the replayed footage. Taking more measurements on the same
+branch does not help.
+
+This paper asks what a verifier must measure, and with what precision, to keep ENF attestation
+sound when one power branch is adversarial. Our answer is geometric. Three electrical arms, the
+main plant bus, the camera's power-over-Ethernet branch and an online UPS output, are each locked
+to the bulk grid. Their pairwise phase differences behave like the edges of a rigid triangle. An
+imprint that moves one vertex stretches the two edges that touch it and leaves the third intact.
+To the best of our knowledge, this is the first ENF verifier designed for an adversary who
+controls the reference power branch.
+
+\noindent\textbf{Contributions.}
+\begin{itemize}
+\item \emph{Prove} a three-arm rigidity theorem with a compression-by-contradiction clause: an
+imprint cannot both mask replayed footage and keep the camera branch rigid, and with three arms
+the tampered arm is identifiable, while with two it is not (Theorem~\ref{thm:rigid}, verified in
+Table~\ref{tab:e34}).
+\item \emph{Derive} the estimation floor (CRLB) that sets the rigidity thresholds and check it on
+real carriers with real noise (Table~\ref{tab:crlb}). \emph{Derive} the covert-channel capacity
+and the filter attenuation needed to close it (Fig.~\ref{fig:cap}, Table~\ref{tab:cap}).
+\item \emph{Build} a Wavelet-Kalman circuit observer: per-arm phase EKFs, a coupled RL-branch EKF
+grounded in Kirchhoff's law, and 1D wavelet scattering of its innovation, with no neural network
+in the signal path (Fig.~\ref{fig:arch}).
+\item \emph{Evaluate} on public ENF-WHU, ENF-video and PLAID recordings over five seeds against
+single-bus correlation, an unstructured CNN and spectral kurtosis, with motor-start, UPS-isolation
+and reference-compromise stress tests (Figs.~\ref{fig:waterfall}--\ref{fig:ups}).
+\end{itemize}
+
+\section{Related Work}
+\textbf{ENF as a forensic and authentication signal.} ENF matching began in audio
+forensics~\cite{grigoras2005digital}. Garg et~al.\ showed that optical sensors and video carry
+it~\cite{garg2013seeing}, and rolling shutters raise the effective sampling rate from the frame
+rate to the row rate~\cite{su2014rolling,choi2022analysis}. Estimation work improves robustness to
+weak traces through spectrum combining~\cite{hajjahmad2013spectrum} and harmonic
+enhancement~\cite{hua2021robust}, and moving-camera video has been timestamped
+too~\cite{fernandez2020temporal}. These works treat the grid reference as trusted. We use two of
+their public datasets (ENF-WHU and the ENF Moving Video Database) and do not modify the
+estimators' core.
+
+\textbf{ENF for live-feed integrity.} Nagothu et~al.\ compared the video ENF with the camera's
+supply ENF to catch false-frame injection~\cite{nagothu2019detecting}. Their threat model forges
+frames, not the power line. Our attack keeps their check satisfied, so we use their method as the
+primary baseline rather than as a competitor on the same threat.
+
+\textbf{Power lines as an attack surface.} Covert exfiltration over power
+lines~\cite{guri2020powerhammer} and broadband PLC standards~\cite{ieee1901} show that a branch can
+carry hidden data. Channel and noise models for indoor lines~\cite{zimmermann2002multipath,
+esmailian2003inbuilding} let us bound that capacity.
+
+\textbf{What is missing.} No prior ENF verifier tolerates an adversarial reference. The obvious
+fix, a second reference, does not work (Theorem~\ref{thm:rigid}(iii)): two arms that disagree
+cannot tell which one lies. This is the same reason that Byzantine agreement needs $2f{+}1$
+participants~\cite{lamport1982byzantine}. A generic learner trained on waveforms also struggles
+with the physics of near-frequency imprints, which we test directly with the CNN baseline.

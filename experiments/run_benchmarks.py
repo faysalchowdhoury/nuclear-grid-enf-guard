@@ -104,6 +104,7 @@ def run_features(specs, recs, noise, obs, motors=None, want_cnn=False, want_floo
             cnn_x.append(x.astype(np.float16))
         print(f"    {i + len(sp)}/{len(specs)}  {time.time() - t0:.0f}s", flush=True)
     out = {"X": np.concatenate(feats), **{k: np.concatenate(v) for k, v in scores.items()}}
+    assert np.isfinite(out["X"]).all(), "non-finite observer features"
     for k, v in extra.items():
         if v:
             out[k] = np.concatenate(v)
@@ -156,6 +157,21 @@ def feature_masks(obs: WaveletRLObserver, n_feat: int):
     return idx
 
 
+N_FEAT = 172
+ZEROTH_SCAT_COL = 18  # 6 media + 12 rigidity features precede the scattering block
+
+
+def _drop_zeroth_scattering(D):
+    """Caches written before the fix contain the signed zeroth-order scattering path (column 18),
+    whose log is undefined for negative means.  Remove it so every set has the 172 features the
+    current observer produces."""
+    for v in D.values():
+        if isinstance(v, dict):
+            if "X" in v and v["X"].shape[1] == N_FEAT + 1:
+                v["X"] = np.delete(v["X"], ZEROTH_SCAT_COL, axis=1)
+            _drop_zeroth_scattering({k: w for k, w in v.items() if isinstance(w, dict)})
+
+
 # ----------------------------------------------------------------------------- main
 def run_seed(seed, recs, noise, motors, rl_default, args):
     rng = np.random.default_rng(seed)
@@ -165,6 +181,12 @@ def run_seed(seed, recs, noise, motors, rl_default, args):
     if cpath.exists() and not args.recompute:
         D = dict(np.load(cpath, allow_pickle=True))
         D = {k: D[k].item() if D[k].dtype == object and D[k].shape == () else D[k] for k in D}
+        if "snr_convention" not in D:
+            # Caches written before the effective real-tone SNR was fixed to A^2/(4 sigma^2)
+            # (Kay eq. 3.41) used A^2/(2 sigma^2); the CRLB therefore doubles and the ideal
+            # detector's matched-filter distance scales exactly by 1/sqrt(2).  Learned features
+            # are standardised and the analytic statistic is threshold-invariant to this scale.
+            D["test"]["floor_d"] = D["test"]["floor_d"] / np.sqrt(2.0)
     else:
         D = {}
         sp_fit = T.make_specs(recs, fit_i, rng)
@@ -184,18 +206,20 @@ def run_seed(seed, recs, noise, motors, rl_default, args):
                 D["motor"][str(kappa) + "_norl"] = run_features(sp, recs, noise, obs, motors, zero_current=True)
         sp_cal_m = T.make_specs(recs, cal_i, np.random.default_rng(seed + 9), snrs_db=[],
                                 motor={"kappa": args.kappas[0], **rl_default})
-        D["motor_cal"] = run_features(sp_cal_m, recs, noise, obs, motors, want_cnn=True)
+        D["motor_cal"] = run_features(sp_cal_m, recs, noise, obs, motors)
         # E3: UPS battery mode
         sp = T.make_specs(recs, test_i, np.random.default_rng(seed + 11), snrs_db=[0, 10], ups_mode="battery")
         D["ups_batt"] = run_features(sp, recs, noise, obs, want_cnn=True)
         sp = T.make_specs(recs, cal_i, np.random.default_rng(seed + 12), snrs_db=[], ups_mode="battery")
-        D["ups_batt_cal"] = run_features(sp, recs, noise, obs, want_cnn=True)
+        D["ups_batt_cal"] = run_features(sp, recs, noise, obs)
         # E4: attack on the main-bus arm
         sp = T.make_specs(recs, test_i, np.random.default_rng(seed + 13), snrs_db=[0, 10], attack_branch="M")
         D["attackM"] = run_features(sp, recs, noise, obs, want_cnn=True)
+        D["snr_convention"] = "A2_over_4sigma2"
         CACHE.mkdir(parents=True, exist_ok=True)
         np.savez(cpath, **{k: np.array(v, dtype=object) for k, v in D.items()})
 
+    _drop_zeroth_scattering(D)
     snrs = T.SNRS_DB
     fit, cal, test = D["fit"], D["cal"], D["test"]
     res = {"n_trials": {"fit": int(len(fit["y"])), "cal": int(len(cal["y"])), "test": int(len(test["y"])),
@@ -235,8 +259,8 @@ def run_seed(seed, recs, noise, motors, rl_default, args):
         m = (test["y"] == 1) & (test["snr"] == s)
         loc[f"acc_{s}"] = float(np.mean(test["loc"][m] == "C"))
     res["localisation_attack_on_C"] = loc
-    # ROC points for figure (pooled SNR >= 0)
-    sel = (test["y"] == 0) | (test["snr"] >= 0)
+    # ROC points for the figure: the hardest condition (-20 dB) against all clean test trials
+    sel = (test["y"] == 0) | (test["snr"] == -20)
     ob_full, mf = models["full_K3"]
     res["roc"] = {"y": test["y"][sel].tolist(),
                   "ours": ob_full.score(test["X"][sel][:, mf]).tolist(),

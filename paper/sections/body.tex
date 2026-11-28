@@ -1,0 +1,11 @@
+\input{sections/intro.tex}
+\input{sections/theory.tex}
+\input{sections/method.tex}
+\input{sections/results.tex}
+\input{sections/discussion.tex}
+
+\section*{Reproducibility}
+Seeds 42, 101, 202, 303 and 404. All experiments ran on a CPU (Python 3.12, PyTorch 2 CPU, kymatio,
+SciPy). \texttt{scripts/run\_all.sh} regenerates every artifact, figure and number. Table entries
+and quoted numbers are read from \texttt{artifacts/results\_summary.json} by
+\texttt{paper/make\_tables.py}.

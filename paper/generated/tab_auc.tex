@@ -1,0 +1,12 @@
+\begin{tabular}{l ccccccc}
+\toprule
+Method & \multicolumn{7}{c}{AUC at injection SNR (dB)}\\
+\cmidrule(lr){2-8}
+ & -20 & -15 & -10 & -5 & +0 & +5 & +10\\
+\midrule
+Single-bus ENF corr.~\cite{nagothu2019detecting} & 0.928 & 0.936 & 0.930 & 0.935 & 0.895 & 0.810 & 0.698\\
+Unstructured 1D-CNN & 0.913 & 0.979 & 0.998 & 1.000 & 1.000 & 1.000 & 1.000\\
+Spectral kurtosis~\cite{antoni2006spectral} & 0.973 & 0.993 & 0.997 & 0.994 & 0.997 & 1.000 & 0.991\\
+\textbf{Three-arm Wavelet-EKF (ours)} & 0.987 & 0.995 & 0.999 & 1.000 & 1.000 & 1.000 & 1.000\\
+\bottomrule
+\end{tabular}

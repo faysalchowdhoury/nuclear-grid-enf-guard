@@ -28,7 +28,7 @@ def select_harmonic(x: np.ndarray, fs: float, f0: float = 50.0, hmax: int = 3, h
 
 
 def stft_enf(x: np.ndarray, fs: float, f0: float = 50.0, h: int = 1, win_s: float = 8.0,
-             hop_s: float = 1.0, nfft_mult: int = 16, half_bw: float = 0.5) -> np.ndarray:
+             hop_s: float = 1.0, nfft_mult: int = 4, half_bw: float = 0.5) -> np.ndarray:
     """Frame-wise ENF estimate (Hz, at the fundamental) via zero-padded periodogram
     peak with quadratic interpolation inside ``h*f0 +- h*half_bw``.
 
@@ -89,8 +89,15 @@ def pearson(a: np.ndarray, b: np.ndarray, axis: int = -1) -> np.ndarray:
 
 
 def crlb_freq_var(snr: float | np.ndarray, n: int, fs: float) -> np.ndarray:
-    """CRLB on the variance (Hz^2) of an unbiased frequency estimate of a single real/complex
-    tone with SNR = A^2 / (2 sigma^2) from N samples at rate fs (Rife & Boorstyn 1974)."""
+    """CRLB (Hz^2) on an unbiased frequency estimate from N samples at rate fs:
+
+        Var(f_hat) >= 6 fs^2 / ((2 pi)^2 * SNR * N (N^2 - 1)).
+
+    This is the Rife-Boorstyn bound for a complex tone b exp(j(w n + phi)) in circular white
+    noise of total variance s^2, with SNR = b^2 / s^2.  For a REAL tone A cos(.) in real white
+    noise of variance sigma^2 the exact bound (Kay 1993, eq. 3.41: 12/((2 pi)^2 eta N(N^2-1)),
+    eta = A^2/(2 sigma^2)) is recovered with the effective SNR := A^2 / (4 sigma^2), which is
+    what :func:`tone_snr` returns."""
     return 6.0 * fs ** 2 / ((2 * np.pi) ** 2 * np.asarray(snr) * n * (n ** 2 - 1))
 
 
@@ -100,7 +107,8 @@ def multibus_crlb(snrs, n: int, fs: float) -> float:
 
 
 def tone_snr(x: np.ndarray, fs: float, fc: float, half_bw: float = 0.5) -> float:
-    """Estimate A^2/(2 sigma^2) for the tone near ``fc`` from the periodogram
+    """Estimate the effective real-tone SNR A^2/(4 sigma^2) (see :func:`crlb_freq_var`) for the
+    tone near ``fc`` from the periodogram
     (tone power in a narrow band vs. median noise PSD across a 10 Hz neighbourhood)."""
     n = x.size
     X = np.abs(np.fft.rfft(x * np.hanning(n))) ** 2
@@ -110,5 +118,6 @@ def tone_snr(x: np.ndarray, fs: float, fc: float, half_bw: float = 0.5) -> float
     noise_bin = np.median(X[nb])
     p_tone = X[inb].sum() - noise_bin * inb.sum()
     # Parseval (one-sided): sum_k |X_k|^2 over the tone = n A^2/4 sum(w^2); noise bin
-    # E|X_k|^2 = sigma^2 sum(w^2)  =>  A^2/(2 sigma^2) = 2 p_tone / (n * noise_bin).
-    return float(max(2.0 * p_tone / (n * max(noise_bin, 1e-30)), 1e-12))
+    # E|X_k|^2 = sigma^2 sum(w^2)  =>  A^2/sigma^2 = 4 p_tone / (n * noise_bin),
+    # effective SNR A^2/(4 sigma^2) = p_tone / (n * noise_bin).
+    return float(max(p_tone / (n * max(noise_bin, 1e-30)), 1e-12))
