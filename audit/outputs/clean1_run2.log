@@ -1,0 +1,370 @@
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m experiments.run_benchmarks ===
+recordings 48  noise files 50  motor clips 26  RL {'R': 0.7647442462719419, 'L': 1.29674246287742e-07}
+ seed 42: fit 718 cal 84 test 413 trials
+    48/718  22s
+    96/718  42s
+    144/718  62s
+    192/718  84s
+    240/718  104s
+    288/718  122s
+    336/718  146s
+    384/718  166s
+    432/718  188s
+    480/718  210s
+    528/718  223s
+    576/718  242s
+    624/718  263s
+    672/718  285s
+    718/718  306s
+    48/84  20s
+    84/84  35s
+    48/413  19s
+    96/413  40s
+    144/413  60s
+    192/413  81s
+    240/413  101s
+    288/413  117s
+    336/413  128s
+    384/413  147s
+    413/413  159s
+    48/245  15s
+    96/245  28s
+    144/245  43s
+    192/245  56s
+    240/245  69s
+    245/245  73s
+    48/245  10s
+    96/245  20s
+    144/245  33s
+    192/245  45s
+    240/245  59s
+    245/245  64s
+    48/245  15s
+    96/245  30s
+    144/245  43s
+    192/245  60s
+    240/245  76s
+    245/245  81s
+    48/84  11s
+    84/84  19s
+    48/203  9s
+    96/203  21s
+    144/203  31s
+    192/203  42s
+    203/203  46s
+    48/84  9s
+    84/84  16s
+    48/203  12s
+    96/203  22s
+    144/203  33s
+    192/203  43s
+    203/203  47s
+seed 42 done in 970s
+ seed 101: fit 712 cal 90 test 413 trials
+    48/712  11s
+    96/712  19s
+    144/712  28s
+    192/712  42s
+    240/712  51s
+    288/712  61s
+    336/712  72s
+    384/712  82s
+    432/712  92s
+    480/712  104s
+    528/712  122s
+    576/712  134s
+    624/712  142s
+    672/712  149s
+    712/712  155s
+    48/90  11s
+    90/90  20s
+    48/413  11s
+    96/413  22s
+    144/413  38s
+    192/413  58s
+    240/413  74s
+    288/413  83s
+    336/413  92s
+    384/413  100s
+    413/413  105s
+    48/245  8s
+    96/245  20s
+    144/245  32s
+    192/245  41s
+    240/245  49s
+    245/245  52s
+    48/245  13s
+    96/245  29s
+    144/245  45s
+    192/245  60s
+    240/245  68s
+    245/245  70s
+    48/245  10s
+    96/245  18s
+    144/245  24s
+    192/245  31s
+    240/245  37s
+    245/245  39s
+    48/90  6s
+    90/90  12s
+    48/203  8s
+    96/203  14s
+    144/203  20s
+    192/203  26s
+    203/203  29s
+    48/90  6s
+    90/90  11s
+    48/203  6s
+    96/203  12s
+    144/203  18s
+    192/203  24s
+    203/203  27s
+seed 101 done in 596s
+ seed 202: fit 713 cal 88 test 414 trials
+    48/713  7s
+    96/713  15s
+    144/713  22s
+    192/713  28s
+    240/713  34s
+    288/713  40s
+    336/713  47s
+    384/713  53s
+    432/713  60s
+    480/713  66s
+    528/713  72s
+    576/713  79s
+    624/713  85s
+    672/713  92s
+    713/713  97s
+    48/88  6s
+    88/88  12s
+    48/414  7s
+    96/414  13s
+    144/414  20s
+    192/414  26s
+    240/414  33s
+    288/414  39s
+    336/414  46s
+    384/414  52s
+    414/414  56s
+    48/246  6s
+    96/246  12s
+    144/246  19s
+    192/246  25s
+    240/246  31s
+    246/246  33s
+    48/246  6s
+    96/246  12s
+    144/246  19s
+    192/246  25s
+    240/246  31s
+    246/246  33s
+    48/246  6s
+    96/246  16s
+    144/246  25s
+    192/246  34s
+    240/246  41s
+    246/246  43s
+    48/88  7s
+    88/88  13s
+    48/204  6s
+    96/204  12s
+    144/204  19s
+    192/204  25s
+    204/204  29s
+    48/88  7s
+    88/88  12s
+    48/204  7s
+    96/204  13s
+    144/204  20s
+    192/204  27s
+    204/204  29s
+seed 202 done in 427s
+ seed 303: fit 711 cal 88 test 416 trials
+    48/711  6s
+    96/711  13s
+    144/711  19s
+    192/711  25s
+    240/711  31s
+    288/711  37s
+    336/711  44s
+    384/711  50s
+    432/711  56s
+    480/711  62s
+    528/711  68s
+    576/711  75s
+    624/711  81s
+    672/711  87s
+    711/711  92s
+    48/88  6s
+    88/88  12s
+    48/416  6s
+    96/416  13s
+    144/416  19s
+    192/416  26s
+    240/416  32s
+    288/416  39s
+    336/416  45s
+    384/416  52s
+    416/416  56s
+    48/248  6s
+    96/248  12s
+    144/248  19s
+    192/248  25s
+    240/248  31s
+    248/248  33s
+    48/248  6s
+    96/248  12s
+    144/248  18s
+    192/248  25s
+    240/248  31s
+    248/248  33s
+    48/248  6s
+    96/248  12s
+    144/248  19s
+    192/248  25s
+    240/248  31s
+    248/248  33s
+    48/88  6s
+    88/88  11s
+    48/206  6s
+    96/206  12s
+    144/206  18s
+    192/206  24s
+    206/206  26s
+    48/88  6s
+    88/88  11s
+    48/206  6s
+    96/206  12s
+    144/206  18s
+    192/206  25s
+    206/206  27s
+seed 303 done in 400s
+ seed 404: fit 718 cal 84 test 413 trials
+    48/718  6s
+    96/718  12s
+    144/718  18s
+    192/718  24s
+    240/718  30s
+    288/718  36s
+    336/718  42s
+    384/718  48s
+    432/718  55s
+    480/718  61s
+    528/718  67s
+    576/718  73s
+    624/718  80s
+    672/718  86s
+    718/718  92s
+    48/84  6s
+    84/84  11s
+    48/413  6s
+    96/413  13s
+    144/413  19s
+    192/413  26s
+    240/413  32s
+    288/413  39s
+    336/413  45s
+    384/413  52s
+    413/413  56s
+    48/245  6s
+    96/245  12s
+    144/245  18s
+    192/245  24s
+    240/245  30s
+    245/245  32s
+    48/245  6s
+    96/245  12s
+    144/245  18s
+    192/245  24s
+    240/245  30s
+    245/245  32s
+    48/245  6s
+    96/245  12s
+    144/245  18s
+    192/245  24s
+    240/245  30s
+    245/245  32s
+    48/84  6s
+    84/84  11s
+    48/203  6s
+    96/203  12s
+    144/203  18s
+    192/203  24s
+    203/203  26s
+    48/84  6s
+    84/84  11s
+    48/203  6s
+    96/203  12s
+    144/203  18s
+    192/203  24s
+    203/203  27s
+seed 404 done in 398s
+wrote artifacts/e5_manifest.json
+wrote artifacts/results_summary.json
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m experiments.run_benchmarks ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig1_architecture ===
+No TeX to Unicode mapping for '\\__radicalbig__'.
+No TeX to Unicode mapping for '\\__radicalbig__'.
+No TeX to Unicode mapping for '\\__radicalbig__'.
+No TeX to Unicode mapping for '\\__radicalbig__'.
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig1_architecture ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig2_waterfall ===
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig2_waterfall ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig3_transient ===
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig3_transient ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig4_capacity ===
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig4_capacity ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig5_coherence ===
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig5_coherence ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m paper.make_tables ===
+wrote ['numbers.tex', 'tab_auc.tex', 'tab_capacity.tex', 'tab_crlb.tex', 'tab_e1.tex', 'tab_e1_matched.tex', 'tab_e2.tex', 'tab_e34.tex', 'tab_e5.tex']
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m paper.make_tables ===
+latex(documented order) exit 12
+      2 ! Undefined control sequence.
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m pytest -q ===
+......................F.                                                 [100%]
+================================== FAILURES ===================================
+__________________ test_e5_manifest_provenance_and_isolation __________________
+
+    @pytest.mark.skipif(not (ROOT / "artifacts" / "e5_manifest.json").exists(), reason="E5 not run")
+    def test_e5_manifest_provenance_and_isolation():
+        man = json.loads((ROOT / "artifacts" / "e5_manifest.json").read_text())
+        prov = json.loads((ROOT / "artifacts" / "data_provenance.json").read_text())
+        files = prov["datasets"]["ENF-Moving-Video-DB"]["files"]
+        assert man["optical_source"]["sha256"] == files[E5.VIDEO_FILE]["sha256"]
+        assert man["mains_source"]["sha256"] == files[E5.MAINS]["sha256"]
+        assert man["optical_source"]["trace_sha256"] == E5.sha256(E5.OPT_CACHE)
+        assert man["windows_disjoint"] and len(man["windows"]) == 11
+        assert man["seeds"] == SEEDS
+        assert len(man["trials"]) == 11 * 3 * len(SEEDS)
+        g0 = json.loads((ROOT / "artifacts" / "gate0_enfwhu.json").read_text())
+        n_inc = g0["n_included"]
+        recs_ids = sorted(k for k in g0["per_recording"] if k not in g0["excluded"])
+        for s in SEEDS:
+            _, _, test = T.split(n_inc, s)
+            test_ids = {recs_ids[i] for i in test}
+            donors = {t["donor_rid"] for t in man["trials"] if t["seed_run"] == s and t["y"] == 1}
+>           assert donors <= test_ids, f"seed {s}: E5 donor outside the held-out test split"
+E           AssertionError: seed 42: E5 donor outside the held-out test split
+E           assert {'021', '047'...', '108', ...} <= {'001', '003'...', '019', ...}
+E             
+E             Extra items in the left set:
+E             '096'
+E             '122'
+E             '108'
+E             '115'
+E             '121'
+
+tests\test_protocol.py:114: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_protocol.py::test_e5_manifest_provenance_and_isolation - As...
+1 failed, 23 passed in 4.94s
+=== EXIT 1 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m pytest -q ===
+=== EXTRA: anomaly_audit (not in run_all.sh) ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m paper.make_tables ===
+wrote ['numbers.tex', 'tab_auc.tex', 'tab_capacity.tex', 'tab_crlb.tex', 'tab_e1.tex', 'tab_e1_matched.tex', 'tab_e2.tex', 'tab_e34.tex', 'tab_e5.tex']
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m paper.make_tables ===
+latex(with audit) exit 0
+0
+=== ALL DONE ===

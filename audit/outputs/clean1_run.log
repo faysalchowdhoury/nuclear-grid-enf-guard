@@ -1,0 +1,296 @@
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m data_pipeline.download merge ===
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m data_pipeline.download merge ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m experiments.plaid_rl ===
+identifiable clips (i_peak >= 5 A, 0 < R < 5 ohm): 31
+68 clips  R median 0.765 ohm  IQR [0.49183525 0.88421158]
+L median 0.000 mH  IQR [0.         0.03291616]
+inductive inrush innovation energy ratio RL/noRL median 0.505
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m experiments.plaid_rl ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m data_pipeline.gate0 ===
+{
+ "video": "MOV1_20190505_110016A",
+ "frames": 20402,
+ "duration_s": 680.32,
+ "frame_interval_mean_ms": 33.347384932111176,
+ "frame_interval_std_ms": 0.48682877288791776,
+ "variable_frame_rate": true,
+ "T_ro_estimated_ms": 30.5,
+ "optical_enf_vs_mains_rho": 0.997299350005684,
+ "optical_lag_s": 14,
+ "nominal_lag_s": 13.0,
+ "n_matched_s": 663,
+ "audio_track_harmonic": 1,
+ "audio_enf_vs_mains_rho": 0.0,
+ "audio_lag_s": 40
+}
+{
+ "ENF-WHU_ref_vs_audio_MSC_at_ENF": {
+  "median": 0.0686909444630146,
+  "p10": 0.030754769593477248,
+  "n": 48
+ },
+ "ENF-WHU_media_ref_rho": {
+  "median": 0.2967719264451566,
+  "frac_ge_0.5": 0.36923076923076925,
+  "n": 130
+ }
+} 
+GATE0 PASS: True
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m data_pipeline.gate0 ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m theory.crlb ===
+{'snr_db_wideband': 0, 'snr_inband_measured': 5.72, 'efficiency_K1': 0.242, 'efficiency_robust_K1': 0.797, 'excess_kurtosis_K1': 11.8, 'efficiency_K2': 0.0937, 'efficiency_robust_K2': 0.378, 'excess_kurtosis_K2': 88.7, 'efficiency_K3': 0.109, 'efficiency_robust_K3': 0.414, 'excess_kurtosis_K3': 57.0, 'robust_var_ratio_K1_over_K3': 1.56}
+{'snr_db_wideband': 5, 'snr_inband_measured': 16.2, 'efficiency_K1': 0.0573, 'efficiency_robust_K1': 0.783, 'excess_kurtosis_K1': 96.1, 'efficiency_K2': 0.0864, 'efficiency_robust_K2': 0.548, 'excess_kurtosis_K2': 54.3, 'efficiency_K3': 0.113, 'efficiency_robust_K3': 0.425, 'excess_kurtosis_K3': 39.6, 'robust_var_ratio_K1_over_K3': 1.63}
+{'snr_db_wideband': 10, 'snr_inband_measured': 41.2, 'efficiency_K1': 0.306, 'efficiency_robust_K1': 0.753, 'excess_kurtosis_K1': 5.76, 'efficiency_K2': 0.413, 'efficiency_robust_K2': 0.618, 'excess_kurtosis_K2': 2.27, 'efficiency_K3': 0.362, 'efficiency_robust_K3': 0.675, 'excess_kurtosis_K3': 3.59, 'robust_var_ratio_K1_over_K3': 2.69}
+{'snr_db_wideband': 15, 'snr_inband_measured': 151.0, 'efficiency_K1': 0.17, 'efficiency_robust_K1': 1.43, 'excess_kurtosis_K1': 36.1, 'efficiency_K2': 0.195, 'efficiency_robust_K2': 0.769, 'excess_kurtosis_K2': 13.6, 'efficiency_K3': 0.228, 'efficiency_robust_K3': 0.555, 'excess_kurtosis_K3': 7.65, 'robust_var_ratio_K1_over_K3': 1.16}
+{'snr_db_wideband': 20, 'snr_inband_measured': 335.0, 'efficiency_K1': 0.0349, 'efficiency_robust_K1': 1.17, 'excess_kurtosis_K1': 215.0, 'efficiency_K2': 0.0652, 'efficiency_robust_K2': 0.834, 'excess_kurtosis_K2': 189.0, 'efficiency_K3': 0.0883, 'efficiency_robust_K3': 0.809, 'excess_kurtosis_K3': 152.0, 'robust_var_ratio_K1_over_K3': 2.07}
+{'snr_db_wideband': 25, 'snr_inband_measured': 946.0, 'efficiency_K1': 0.518, 'efficiency_robust_K1': 1.91, 'excess_kurtosis_K1': 29.6, 'efficiency_K2': 0.317, 'efficiency_robust_K2': 1.4, 'excess_kurtosis_K2': 40.4, 'efficiency_K3': 0.372, 'efficiency_robust_K3': 0.952, 'excess_kurtosis_K3': 24.0, 'robust_var_ratio_K1_over_K3': 1.49}
+{'snr_db_wideband': 30, 'snr_inband_measured': 2330.0, 'efficiency_K1': 0.434, 'efficiency_robust_K1': 1.92, 'excess_kurtosis_K1': 45.9, 'efficiency_K2': 0.491, 'efficiency_robust_K2': 1.14, 'excess_kurtosis_K2': 17.6, 'efficiency_K3': 0.135, 'efficiency_robust_K3': 1.19, 'excess_kurtosis_K3': 86.5, 'robust_var_ratio_K1_over_K3': 1.86}
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m theory.crlb ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m theory.capacity ===
+{
+ "band_hz": [
+  2000000.0,
+  30000000.0
+ ],
+ "r_cmd_bps": 32.0,
+ "models": {
+  "regulated_tx_residential_noise": {
+   "10": {
+    "C0_bps": 475441847.11182314,
+    "A_min_db": 113.95962302403983
+   },
+   "50": {
+    "C0_bps": 435111004.5160846,
+    "A_min_db": 108.57173409400416
+   },
+   "100": {
+    "C0_bps": 384698966.0652714,
+    "A_min_db": 102.89548895268447
+   },
+   "200": {
+    "C0_bps": 283969902.10944843,
+    "A_min_db": 94.6974420807345
+   },
+   "400": {
+    "C0_bps": 122530099.00048783,
+    "A_min_db": 84.79649369500336
+   }
+  },
+  "regulated_tx_industrial_noise": {
+   "10": {
+    "C0_bps": 289505312.49613404,
+    "A_min_db": 93.95962302404017
+   },
+   "50": {
+    "C0_bps": 249223466.50775227,
+    "A_min_db": 88.57173409400433
+   },
+   "100": {
+    "C0_bps": 199021507.50377047,
+    "A_min_db": 82.8954889526839
+   },
+   "200": {
+    "C0_bps": 105538779.01186892,
+    "A_min_db": 74.69744208073487
+   },
+   "400": {
+    "C0_bps": 28818125.32699661,
+    "A_min_db": 64.79649369500467
+   }
+  },
+  "unconstrained_tx_residential_noise": {
+   "10": {
+    "C0_bps": 661468898.06471,
+    "A_min_db": 133.95962302403976
+   },
+   "50": {
+    "C0_bps": 621137562.2015319,
+    "A_min_db": 128.5717340940039
+   },
+   "100": {
+    "C0_bps": 570723407.5216435,
+    "A_min_db": 122.89548895268418
+   },
+   "200": {
+    "C0_bps": 469896052.67531896,
+    "A_min_db": 114.69744208073412
+   },
+   "400": {
+    "C0_bps": 271974894.0466765,
+    "A_min_db": 104.79649369500336
+   }
+  },
+  "unconstrained_tx_industrial_noise": {
+   "10": {
+    "C0_bps": 475441847.11182314,
+    "A_min_db": 113.95962302403983
+   },
+   "50": {
+    "C0_bps": 435111004.5160846,
+    "A_min_db": 108.57173409400416
+   },
+   "100": {
+    "C0_bps": 384698966.0652714,
+    "A_min_db": 102.89548895268447
+   },
+   "200": {
+    "C0_bps": 283969902.1094485,
+    "A_min_db": 94.6974420807345
+   },
+   "400": {
+    "C0_bps": 122530099.00048783,
+    "A_min_db": 84.79649369500336
+   }
+  }
+ },
+ "low_snr_closed_form_A_min_db_d100": 102.89549097546157
+}
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m theory.capacity ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m experiments.run_benchmarks --seeds 42 ===
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\experiments\run_benchmarks.py", line 543, in <module>
+    main()
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\experiments\run_benchmarks.py", line 491, in main
+    per_seed[str(s)] = run_seed(s, recs, noise, motors, rl_default, args, e5src)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\experiments\run_benchmarks.py", line 221, in run_seed
+    raise RuntimeError(f"{cpath} was written by an older pipeline; rerun with --recompute")
+RuntimeError: C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\artifacts\cache\seed42.npz was written by an older pipeline; rerun with --recompute
+recordings 48  noise files 50  motor clips 26  RL {'R': 0.7647442462719419, 'L': 1.29674246287742e-07}
+=== EXIT 1 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m experiments.run_benchmarks --seeds 42 ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m experiments.run_benchmarks ===
+recordings 48  noise files 50  motor clips 26  RL {'R': 0.7647442462719419, 'L': 1.29674246287742e-07}
+ seed 42: fit 718 cal 84 test 413 trials
+    48/718  16s
+    96/718  45s
+    144/718  67s
+    192/718  89s
+    240/718  110s
+    288/718  131s
+    336/718  150s
+    384/718  169s
+    432/718  190s
+    480/718  212s
+    528/718  231s
+    576/718  252s
+    624/718  272s
+    672/718  293s
+    718/718  314s
+    48/84  22s
+    84/84  39s
+    48/413  22s
+    96/413  45s
+    144/413  66s
+    192/413  89s
+    240/413  106s
+    288/413  117s
+    336/413  135s
+    384/413  169s
+    413/413  204s
+    48/245  29s
+    96/245  56s
+    144/245  89s
+    192/245  141s
+    240/245  187s
+    245/245  208s
+    48/245  59s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\experiments\run_benchmarks.py", line 543, in <module>
+    main()
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\experiments\run_benchmarks.py", line 491, in main
+    per_seed[str(s)] = run_seed(s, recs, noise, motors, rl_default, args, e5src)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\experiments\run_benchmarks.py", line 236, in run_seed
+    D["motor"][str(kappa)] = run_features(sp, recs, noise, obs, motors, want_cnn=True)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\experiments\run_benchmarks.py", line 101, in run_features
+    scores["nagothu"].append(nagothu(b))
+                             ^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\experiments\run_benchmarks.py", line 55, in nagothu
+    return B.nagothu_single_bus_score(batch["media"], batch["C"], T.FS, T.F0, batch["h_media"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\models\baselines.py", line 26, in nagothu_single_bus_score
+    eb = enf.stft_enf(branch, fs, f0, h=1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\models\enf.py", line 39, in stft_enf
+    f, _, Z = stft(x, fs=fs, window="hann", nperseg=nper, noverlap=nper - int(hop_s * fs),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\Downloads\nuclear-grid-enf-guard\.venv\Lib\site-packages\scipy\signal\_spectral_py.py", line 1613, in stft
+    freqs, time, Zxx = _spectral_helper(x, x, fs, window, nperseg, noverlap,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\Downloads\nuclear-grid-enf-guard\.venv\Lib\site-packages\scipy\signal\_spectral_py.py", line 2329, in _spectral_helper
+    result = result.astype(outdtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 248. MiB for an array with shape (48, 53, 6401) and data type complex128
+=== EXIT 1 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m experiments.run_benchmarks ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig1_architecture ===
+No TeX to Unicode mapping for '\\__radicalbig__'.
+No TeX to Unicode mapping for '\\__radicalbig__'.
+No TeX to Unicode mapping for '\\__radicalbig__'.
+No TeX to Unicode mapping for '\\__radicalbig__'.
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig1_architecture ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig2_waterfall ===
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\figures\fig2_waterfall.py", line 79, in <module>
+    main()
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\figures\fig2_waterfall.py", line 26, in main
+    R = json.loads((S.ART / "results_summary.json").read_text())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\sheel\\AppData\\Local\\Temp\\claude\\101519ef249ba81a\\03fcfadb-e547-470d-9e2d-a0e7331765bd\\scratchpad\\clean1\\artifacts\\results_summary.json'
+=== EXIT 1 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig2_waterfall ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig3_transient ===
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig3_transient ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig4_capacity ===
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig4_capacity ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig5_coherence ===
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\figures\fig5_coherence.py", line 103, in <module>
+    main()
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\figures\fig5_coherence.py", line 86, in main
+    rp = json.loads((T.ART / "results_per_seed.json").read_text())["42"]["roc"]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\sheel\\AppData\\Local\\Temp\\claude\\101519ef249ba81a\\03fcfadb-e547-470d-9e2d-a0e7331765bd\\scratchpad\\clean1\\artifacts\\results_per_seed.json'
+=== EXIT 1 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m figures.fig5_coherence ===
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m paper.make_tables ===
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\paper\make_tables.py", line 331, in <module>
+    main()
+  File "C:\Users\sheel\AppData\Local\Temp\claude\101519ef249ba81a\03fcfadb-e547-470d-9e2d-a0e7331765bd\scratchpad\clean1\paper\make_tables.py", line 39, in main
+    R = json.loads((ART / "results_summary.json").read_text())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sheel\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\sheel\\AppData\\Local\\Temp\\claude\\101519ef249ba81a\\03fcfadb-e547-470d-9e2d-a0e7331765bd\\scratchpad\\clean1\\artifacts\\results_summary.json'
+=== EXIT 1 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m paper.make_tables ===
+latex exit 0
+=== STEP /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m pytest -q ===
+............s.s.......ss                                                 [100%]
+20 passed, 4 skipped in 17.99s
+=== EXIT 0 : /c/Users/sheel/Downloads/nuclear-grid-enf-guard/.venv/Scripts/python.exe -m pytest -q ===
+=== ALL DONE ===
