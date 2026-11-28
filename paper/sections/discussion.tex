@@ -14,14 +14,23 @@ non-Gaussian noise (Table~\ref{tab:crlb}), and the need to calibrate thresholds 
 We therefore treat the CRLB as a design limit for how small the rigidity thresholds can be. It is
 not a performance target that a deployed verifier approaches.
 
-\textbf{Where does the observer fail, and why?} Three failure modes are visible. (1) Weak imprints
-($\le-15$~dB) on recordings whose media ENF is poor. These imprints cannot mask footage
-(Lemma~\ref{lem:capture}), so the cost is limited to detecting an attempt, not a successful replay.
-(2) Heavy motor inrush raises false alarms to \EtwoPfaOursThree\%. That is lower than the baselines
-but too high for a plant control room, and the RL-EKF did not reduce it in our ablation. (3) A
-change of UPS operating state breaks synchronised-mode thresholds unless the state is fed to the
-verifier. Failures (2) and (3) are protocol problems with a clear remedy: state-aware thresholds
-and recalibration that includes routine plant transients.
+\textbf{Where does the observer fail?} Three failure modes are visible. (1) Weak imprints
+($\le-15$~dB). Part of this is threshold placement: with fewer than 100 calibration trials the
+calibrated MDR at $-20$~dB (\MdrOursmTwenty\%) is well above the MDR at a matched test $P_{FA}$
+(\MdrMatchOneOursmTwenty\%). The remainder is shared with spectral kurtosis and varies strongly
+between splits. These imprints cannot mask footage (Lemma~\ref{lem:capture}), so the cost is
+limited to detecting an attempt, not a successful replay. (2) Heavy motor inrush raises false
+alarms to \EtwoPfaOursThree\%. That is lower than the baselines but too high for a plant control
+room. The RL-EKF did not reduce it in our ablation, but removing the scattering block raised it to
+\EtwoPfaNoScatThree\%. (3) A change of UPS operating state breaks synchronised-mode thresholds unless
+the state is fed to the verifier. Once it is, a generic CNN does as well as the observer. Failures
+(2) and (3) are protocol problems with a clear remedy: state-aware thresholds and recalibration that
+includes routine plant transients.
+
+\textbf{What does E5 add?} It removes one objection to E1--E4: that the media were audio. The
+detectors and thresholds transferred, unchanged, to optical ENF read from a real rolling-shutter
+video, and the capture failure of the single-bus check reappeared in every window. One video and
+\EfiveNWin{} windows establish feasibility, not error rates.
 
 \textbf{Self-critique.} One objection is that the arms M and C are built from the same mains
 reference with independent real noise, which makes them more similar than two real buses. This
@@ -37,15 +46,27 @@ In order of importance:
 is a PLL/crystal model, because no public online-UPS recordings exist. Next step: a three-bus
 recording campaign in an industrial facility with an online UPS and large motors.
 (2) \emph{Small effective sample.} Only \NRecIncluded{} of \NRecTotal{} ENF-WHU recordings pass the
-media-ENF presence test, so each seed tests about 14 recordings and the seed-to-seed spread is
-large (Table~\ref{tab:e1}). Next step: video datasets with stronger optical ENF and longer
-simultaneous references.
-(3) \emph{Imprint model.} The adversary adds a scaled real mains recording. An adaptive adversary
+media-ENF presence test. Each seed therefore tests \NUTestRec{} recordings and calibrates on
+\NUCalRec{}, and the seed-to-seed spread is large (Tables~\ref{tab:e1} and~\ref{tab:e1matched}).
+The seeds re-split the same recordings, so they are not independent replications, and differences
+inside the seed spread are not evidence. Next step: video datasets with stronger optical ENF and
+longer simultaneous references.
+(3) \emph{One optical recording.} E5 uses a single 663~s video/mains pair, one camera, one static
+scene and one grid. It can show that ENF-WHU-calibrated detectors transfer to real rolling-shutter
+optical ENF without retuning, and that the capture failure of single-bus verification also occurs
+with optical media. It cannot estimate optical false-alarm or miss rates beyond a coarse bound
+(upper 95\% limit about \EfivePfaOursHi\% with $n=\EfiveNWin$ windows). It does not cover moving
+scenes, other cameras or lighting, or a physical attack on a camera. Its $H_0$ media are optical
+and its $H_1$ donor media are audio, because ENF-WHU contains no video, so a modality effect is not
+excluded. Next step: several videos with simultaneous mains references, with donor footage from
+the same camera type.
+(4) \emph{Imprint model.} The adversary adds a scaled real mains recording. An adaptive adversary
 could shape the imprint against the verifier. Theorem~\ref{thm:rigid}(i) still applies, since it
 holds for any $s(t)$, but our empirical MDRs do not cover adaptive attacks.
-(4) \emph{Capacity analysis is model-based.} The 2--30~MHz band was not observed in any recording
-used here.
-(5) \emph{RL identifiability.} Branch inductance was not identifiable at 60~Hz from PLAID, and a
+(5) \emph{Capacity analysis is model-based.} The 2--30~MHz band was not observed in any recording
+used here, and the 20~dB coupling loss models a tap inside the camera's distribution panel, not a
+path across a step-down transformer.
+(6) \emph{RL identifiability.} Branch inductance was not identifiable at 60~Hz from PLAID, and a
 50~Hz imprint is nearly collinear with 50~Hz current, so the RL-EKF partly absorbs it.
 
 \section{Conclusion}
@@ -55,7 +76,9 @@ the replayed footage's ENF on that branch. With real recordings, its missed-dete
 arms restore soundness against a single compromised arm. A capture lemma and a triangle-inequality
 argument show that masking and stealth are mutually exclusive, and that three arms, but not two,
 identify the tampered arm. The Wavelet-Kalman observer realises this with $\le$\MdrOursmFive\% MDR at
-$\ge-5$~dB, near-target false alarms, and 99\% localisation of a compromised main bus. It does
-not beat spectral kurtosis on weak imprints in clean conditions, and it is not yet robust enough to
-heavy motor starts for deployment. Covert PLC command channels need about \AminHundred~dB of
+$\ge-5$~dB, near-target false alarms, and \LocMZero\% localisation of a compromised main bus, and it
+transferred without retuning to real rolling-shutter optical ENF in a small paired test. It does
+not beat spectral kurtosis on weak imprints at matched false-alarm rates. A CNN given the same UPS
+state performs as well, and the observer is not yet robust enough to heavy motor starts for
+deployment. No nuclear-plant recordings were used. Covert PLC command channels need about \AminHundred~dB of
 filtering to close, so physical-layer attestation remains necessary.

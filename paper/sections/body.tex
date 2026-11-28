@@ -6,6 +6,21 @@
 
 \section*{Reproducibility}
 Seeds 42, 101, 202, 303 and 404. All experiments ran on a CPU (Python 3.12, PyTorch 2 CPU, kymatio,
-SciPy). \texttt{scripts/run\_all.sh} regenerates every artifact, figure and number. Table entries
-and quoted numbers are read from \texttt{artifacts/results\_summary.json} by
-\texttt{paper/make\_tables.py}.
+SciPy). \path{scripts/run_all.sh} regenerates every artifact, figure and number. Table entries
+and quoted numbers are read from \path{artifacts/results_summary.json} by
+\path{paper/make_tables.py}. The window-by-window E5 allocation, donor provenance and per-trial
+decisions are in \path{artifacts/e5_manifest.json}.
+
+\section*{Data Availability}
+All recordings used in this study are public and were not collected by the authors: ENF-WHU
+(MIT licence, \url{https://github.com/ghua-ac/ENF-WHU-Dataset}), the ENF Moving Video Database
+(CC-BY-4.0, Zenodo, \url{https://doi.org/10.5281/zenodo.3549379}) and PLAID 2018 (CC-BY-4.0,
+\url{https://doi.org/10.6084/m9.figshare.10084619}). The original files are not redistributed;
+the download scripts fetch them and record the URL, licence and SHA-256 hash of every file in
+\path{artifacts/data_provenance.json}. Code, derived artifacts, trial manifests and the scripts
+that generate every table and figure are available at
+\url{https://github.com/faysalchowdhoury/nuclear-grid-enf-guard}. No nuclear-plant recordings
+were used, and none are available to the authors.
+
+\section*{Conflict of Interest}
+The authors declare no conflict of interest.

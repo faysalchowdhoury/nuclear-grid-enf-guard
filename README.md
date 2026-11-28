@@ -3,7 +3,7 @@
 Code, data pipeline, figures and manuscript for
 
 > **Three-Arm Bus Rigidity and Wavelet-Kalman Attestation Against Power-Line Manipulation of
-> Nuclear Facility Surveillance**: S. M. Tanvir Faysal Alam Chowdhoury
+> Nuclear Facility Surveillance**: Faysal A. Chowdhoury and Lu Sun
 
 Electrical-network-frequency (ENF) authentication of camera footage compares the ENF in the video
 with the ENF on the camera's own power branch. An adversary who can reach that branch, for example
@@ -29,7 +29,7 @@ are `\input` from `paper/generated/`, which `paper/make_tables.py` writes.
 | Dataset | Licence | Used for |
 |---|---|---|
 | ENF-WHU (Hua et al., TIFS 2021) | MIT | mains references → bus arms; audio → media; ENF-free recordings → real sensor noise |
-| ENF Moving Video Database (Zenodo 10.5281/zenodo.3549379) | CC-BY-4.0 | rolling-shutter video + simultaneous mains → Gate 0 timing/coherence check |
+| ENF Moving Video Database (Zenodo 10.5281/zenodo.3549379) | CC-BY-4.0 | rolling-shutter video + simultaneous mains → Gate 0 timing/coherence check; E5 zero-shot optical replay evaluation (11 non-overlapping 60 s windows, manifest in `artifacts/e5_manifest.json`) |
 | PLAID 2018 (Medico et al., Sci. Data 2020) | CC-BY-4.0 | real induction-motor inrush V/I → R, L identification, motor-start stress |
 
 `artifacts/data_provenance.json` lists every file's URL, licence and SHA-256. The large originals
@@ -51,7 +51,8 @@ data_pipeline/  download.py (ENF-WHU, PLAID, Zenodo, SHA-256), video_rows.py (st
                 extraction), gate0.py (sample rates, T_ro estimation, coherence), http_range.py
 models/         enf.py, ekf.py (batched EKFs), circuit_observer.py (WaveletRLObserver), baselines.py
 theory/         crlb.py (CRLB on real carriers), capacity.py (covert PLC capacity, A_min)
-experiments/    trials.py (three-arm trials), plaid_rl.py (R, L identification), run_benchmarks.py (E1-E4)
+experiments/    trials.py (three-arm trials), plaid_rl.py (R, L identification), e5_optical.py (E5 windows,
+                optical ENF, paired specs), run_benchmarks.py (E1-E5)
 figures/        fig1..fig5 scripts and 400-dpi PNGs (white background, Times New Roman)
 paper/          main.tex, sections/, references.bib, make_tables.py, generated/, main.pdf
 tests/          pytest suite
@@ -75,5 +76,8 @@ free memory.
   seed's test split covers about 14 recordings.
 * The UPS arm is modelled, and the bus arms come from a campus grid and residential appliances, not
   from a plant.
+* E5 uses one 663 s video/mains pair: 11 optical windows are the unit of evidence, and the five
+  seeds only re-draw donors and sensor noise. It is a controlled replay injection on real optical
+  ENF, not a physical camera compromise, and donor media is audio ENF (ENF-WHU has no video).
 * A 50 Hz imprint is nearly collinear with 50 Hz branch current. With the commissioning prior the
   RL-EKF still absorbs part of the imprint during motor running (Fig. 3d).

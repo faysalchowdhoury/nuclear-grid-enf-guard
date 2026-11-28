@@ -1,15 +1,27 @@
 \begin{tabular}{l l c c c}
 \toprule
-Scenario & Method & $P_{FA}$ (\%) & MDR$_{0\,\mathrm{dB}}$ (\%) & MDR$_{+10\,\mathrm{dB}}$ (\%)\\
+Information & Method & $P_{FA}$ (\%) & MDR$_{0\,\mathrm{dB}}$ (\%) & MDR$_{+10\,\mathrm{dB}}$ (\%)\\
 \midrule
-UPS on battery & Single-bus ENF corr. & 4.9$\pm$8.1 & 67.6$\pm$28.4 & 93.8$\pm$7.8\\
- & 1D-CNN & 99.8$\pm$0.3 & 0.0$\pm$0.0 & 0.0$\pm$0.0\\
- & Ours $K{=}3$ (sync-mode threshold) & 10.1$\pm$12.2 & 0.0$\pm$0.0 & 0.0$\pm$0.0\\
- & Ours $K{=}2$ fallback (drop U) & 0.3$\pm$0.7 & 0.5$\pm$1.0 & 0.0$\pm$0.0\\
- & Ours $K{=}3$ recalibrated on battery mode & 0.3$\pm$0.7 & 2.9$\pm$2.8 & 0.0$\pm$0.0\\
+\multicolumn{5}{l}{\emph{E3: UPS on battery (U free-running)}}\\
+No UPS-state information & Single-bus ENF corr. & 4.9$\pm$8.1 & 67.6$\pm$28.4 & 93.8$\pm$7.8\\
+ & Spectral kurtosis & 1.7$\pm$0.9 & 1.0$\pm$1.2 & 0.5$\pm$1.0\\
+ & 1D-CNN (4 ch.) & 99.8$\pm$0.3 & 0.0$\pm$0.0 & 0.0$\pm$0.0\\
+ & Ours $K{=}3$ & 10.1$\pm$12.2 & 0.0$\pm$0.0 & 0.0$\pm$0.0\\
+ & Ours $K{=}3$ w/o scattering & 23.9$\pm$22.3 & 0.0$\pm$0.0 & 0.0$\pm$0.0\\
+\cmidrule(lr){2-5}
+State known: drop U ($K{=}2$) & 1D-CNN (3 ch.: M, C, media) & 0.3$\pm$0.4 & 1.0$\pm$1.2 & 1.4$\pm$2.9\\
+ & Ours $K{=}2$ & 0.3$\pm$0.7 & 0.5$\pm$1.0 & 0.0$\pm$0.0\\
+ & Ours $K{=}2$ w/o scattering & 1.5$\pm$1.9 & 0.0$\pm$0.0 & 0.0$\pm$0.0\\
+\cmidrule(lr){2-5}
+State known + battery cal. & 1D-CNN (4 ch.) & 1.0$\pm$1.3 & 96.7$\pm$4.4 & 90.5$\pm$9.9\\
+ & Ours $K{=}3$ & 0.3$\pm$0.7 & 2.9$\pm$2.8 & 0.0$\pm$0.0\\
+ & Ours $K{=}3$ w/o scattering & 1.8$\pm$1.7 & 1.0$\pm$1.2 & 0.0$\pm$0.0\\
 \midrule
-Imprint on M & Single-bus ENF corr. (branch C) & 4.9$\pm$8.1 & 49.0$\pm$20.0 & 45.2$\pm$11.4\\
+\multicolumn{5}{l}{\emph{E4: imprint on the main bus M}}\\
+ & Single-bus ENF corr. (branch C) & 4.9$\pm$8.1 & 49.0$\pm$20.0 & 45.2$\pm$11.4\\
  & Two-arm, trusts M & 4.9$\pm$8.1 & 73.3$\pm$28.7 & 91.4$\pm$12.7\\
+ & Spectral kurtosis (branch C) & 2.2$\pm$1.9 & 98.6$\pm$1.9 & 98.6$\pm$1.2\\
  & Ours $K{=}3$ & 1.0$\pm$1.2 & 5.2$\pm$6.3 & 1.4$\pm$2.9\\
+ & Ours $K{=}3$ w/o scattering & 1.8$\pm$1.7 & 3.3$\pm$2.9 & 2.4$\pm$3.0\\
 \bottomrule
 \end{tabular}

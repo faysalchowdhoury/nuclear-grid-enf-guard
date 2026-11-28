@@ -1,0 +1,20 @@
+\begin{tabular}{l l c c c}
+\toprule
+Condition & Method & Errors / trials (\%) & Windows & 95\% CI (\%)\\
+\midrule
+$H_0$ genuine (false alarms) & Single-bus ENF corr. & 0/55 (0.0) & 0/11 & [0, 26]\\
+ & Spectral kurtosis & 1/55 (1.8) & 1/11 & [0, 28]\\
+ & Training-free rigidity statistic & 1/55 (1.8) & 1/11 & [0, 28]\\
+ & Ours $K{=}3$ & 0/55 (0.0) & 0/11 & [0, 26]\\
+\midrule
+$H_1$ replay, 0~dB (misses) & Single-bus ENF corr. & 35/55 (63.6) & 11/11 & [35, 85]\\
+ & Spectral kurtosis & 0/55 (0.0) & 0/11 & [0, 26]\\
+ & Training-free rigidity statistic & 1/55 (1.8) & 1/11 & [0, 28]\\
+ & Ours $K{=}3$ & 0/55 (0.0) & 0/11 & [0, 26]\\
+\midrule
+$H_1$ replay, $+10$~dB (misses) & Single-bus ENF corr. & 50/55 (90.9) & 11/11 & [62, 98]\\
+ & Spectral kurtosis & 0/55 (0.0) & 0/11 & [0, 26]\\
+ & Training-free rigidity statistic & 0/55 (0.0) & 0/11 & [0, 26]\\
+ & Ours $K{=}3$ & 0/55 (0.0) & 0/11 & [0, 26]\\
+\bottomrule
+\end{tabular}

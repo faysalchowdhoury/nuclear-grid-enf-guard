@@ -15,7 +15,13 @@ Pipeline (no neural networks, no PINNs):
 3. Three-arm rigidity statistics: drift of every pairwise EKF phase difference,
    normalised by the CRLB-implied phase noise of the pair.
 4. Coupled RL branch EKF ``v_C = g(cos d x_M + sin d xq_M) - R i - L di/dt`` whose
-   innovation isolates whatever the circuit physics cannot explain.
+   innovation isolates whatever the circuit physics cannot explain.  The inter-bus gain
+   and phase ``(g, d)`` are *not* estimated online: they are fixed at their commissioning
+   calibration values (``g = 1, d = 0`` for co-located, calibrated sensors) through zero
+   process noise and a 1e-12 prior variance.  Only ``R`` moves (slowly, around a PLAID-derived
+   prior).  ``L`` starts at ``L_0 = 0``: branch inductance was not identifiable at mains
+   frequency on the PLAID records and its 50 Hz drop is negligible, so it is kept only as a
+   tightly constrained state (prior s.d. 2e-4) to absorb di/dt transients.
 5. 1D wavelet scattering (kymatio) of that innovation -> translation-invariant,
    deformation-stable descriptors of the unexplained residual.
 6. Neyman-Pearson verifier: L2-regularised logistic log-likelihood-ratio model with
@@ -128,9 +134,7 @@ class WaveletRLObserver:
         feats, info = [], {"tracks": tr}
         n = batch["C"].shape[-1]
         if c.use_media:
-            hm = batch.get("h_media", np.ones(len(batch["media"]), int))
-            me = np.stack([enf.stft_enf(batch["media"][b], c.fs, c.f0, h=int(hm[b]), win_s=8.0)
-                           for b in range(len(batch["media"]))])
+            me = media_enf_trace(batch, c.fs, c.f0)
             info["media_enf"] = me
             for k in c.arms:
                 a = tr[k]["if1s"]
@@ -161,6 +165,10 @@ class WaveletRLObserver:
             didt = np.gradient(iC, 1 / c.fs, axis=-1)
             r = np.var(batch["C"] - batch["M"], -1).mean() + 1e-9
             Bn = len(xM)
+            # State [g, delta, R, L].  (g, delta) = (1, 0) are the commissioning calibration
+            # values and are frozen (q = 0, prior variance 1e-12) so that a time-varying imprint
+            # cannot be absorbed as a gain/phase change.  R starts at the PLAID median with a
+            # loose prior and a 1e-12 random walk; L_0 = 0 (unidentifiable / negligible at 50 Hz).
             x0 = np.tile([1.0, 0.0, c.rl_R0, c.rl_L0], (Bn, 1))
             rl = ekf_branch_rl(batch["C"], xM, xqM, iC, didt, r=r, q=(0.0, 0.0, 1e-12, 1e-14),
                                x0=x0, P0=(1e-12, 1e-12, c.rl_sR ** 2, c.rl_sL ** 2))
@@ -203,6 +211,26 @@ class WaveletRLObserver:
 
     def decide(self, X: np.ndarray) -> np.ndarray:
         return self.score(X) > self.thr
+
+
+def media_enf_trace(batch: dict, fs: float, f0: float = 50.0) -> np.ndarray:
+    """Media ENF trace (8 s frames, 1 s hop) for every trial of a batch.
+
+    ``batch["media_enf"]`` (B, n_frames), when present, holds a precomputed trace for trials
+    whose media is not a waveform (E5: rolling-shutter optical ENF, extracted with the same
+    8 s / 1 s framing).  Rows that are NaN fall back to the STFT of ``batch["media"]``.
+    """
+    nb = len(batch["media"])
+    hm = batch.get("h_media", np.ones(nb, int))
+    pre = batch.get("media_enf")
+    rows = []
+    for b in range(nb):
+        if pre is not None and np.isfinite(pre[b]).all():
+            rows.append(np.asarray(pre[b], float))
+        else:
+            rows.append(enf.stft_enf(batch["media"][b], fs, f0, h=int(hm[b]), win_s=8.0))
+    L = min(r.size for r in rows)
+    return np.stack([r[:L] for r in rows])
 
 
 def analytic_rigidity_score(info: dict) -> np.ndarray:

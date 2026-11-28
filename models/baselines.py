@@ -18,12 +18,17 @@ from models import enf
 
 
 def nagothu_single_bus_score(media: np.ndarray, branch: np.ndarray, fs: float, f0: float = 50.0,
-                             h_media=None) -> np.ndarray:
+                             h_media=None, media_enf=None) -> np.ndarray:
+    """``media_enf`` (B, frames), optional: precomputed media ENF (8 s / 1 s framing) used
+    instead of the STFT of ``media`` for rows that are finite (E5 optical traces)."""
     hm = np.ones(len(media), int) if h_media is None else np.asarray(h_media, int)
     out = np.empty(len(media))
     eb = enf.stft_enf(branch, fs, f0, h=1)
     for b in range(len(media)):
-        em = enf.stft_enf(media[b], fs, f0, h=int(hm[b]))
+        if media_enf is not None and np.isfinite(media_enf[b]).all():
+            em = np.asarray(media_enf[b], float)
+        else:
+            em = enf.stft_enf(media[b], fs, f0, h=int(hm[b]))
         L = min(em.size, eb.shape[-1])
         out[b] = 1.0 - enf.pearson(em[:L], eb[b, :L])
     return out
@@ -59,6 +64,10 @@ class CNN1D(nn.Module):
 
     def forward(self, x):
         return self.net(x)[:, 0]
+
+
+CHANNELS = ("M", "C", "U", "media")
+K2_CHANNELS = (0, 1, 3)  # (M, C, media): what a K=2 verifier may use once the UPS arm is dropped
 
 
 def cnn_inputs(batch: dict) -> np.ndarray:

@@ -1,9 +1,13 @@
 \section{Results}
 \label{sec:results}
-Across the five seeds there are 599 attack-free and 210 attacked test trials per SNR. Rates are
-means $\pm$ standard deviation over seeds. A rate of 1\% therefore corresponds to about six of 599
-clean trials or two of 210 attacked trials, so differences below about one percentage point are
-within sampling noise.
+Across the five seeds there are \NTestHzeroTotal{} attack-free and \NTestHoneTotal{} attacked test
+trials per SNR. They come from \NUTestRec{} test recordings per seed, and the seeds re-split the same
+\NRecIncluded{} recordings. Rates are means $\pm$ standard deviation over seeds. A rate of 1\%
+corresponds to about one of \NTestHzero{} clean trials or less than one of \NTestHonePerSnr{}
+attacked trials in a single seed. We therefore do not read differences smaller than the seed
+spread as evidence for one method over another. Calibration-set false-alarm rates are
+\CalPfaOurs\% for every method by construction (thresholds at the 99th percentile of
+\NCalHzeroMin--\NCalHzeroMax{} calibration trials). All rates below are test-set rates.
 
 \subsection{Gate 0 and the physics layer}
 The rolling-shutter check passed. The optical ENF of the real video tracks the simultaneous mains
@@ -45,9 +49,10 @@ use the same test recordings and NP thresholds set on the same calibration recor
 
 \begin{table*}[t]
 \centering
-\caption{E1: false-alarm rate and MDR (\%) at a target $P_{FA}=1\%$, mean$\pm$s.d.\ over five seeds
-(599 clean and 210 attacked test trials per SNR in total). The lower block holds ablations and the
-CRLB floor.}
+\caption{E1: achieved test false-alarm rate and MDR (\%) with thresholds calibrated for
+$P_{FA}=1\%$, mean$\pm$s.d.\ over five seeds (\NTestHzeroTotal{} clean and \NTestHoneTotal{} attacked
+test trials per SNR in total, \NUTestRec{} test recordings per seed). The lower block holds
+ablations and the CRLB floor.}
 \label{tab:e1}
 \footnotesize
 \input{generated/tab_e1.tex}
@@ -67,14 +72,41 @@ At $-20$~dB it misses \MdrOursmTwenty\% of attacks. These are imprints at one te
 amplitude; by Lemma~\ref{lem:capture} they shift the camera branch by at most $\arcsin(0.1)\approx0.1$~rad
 and cannot mask the footage.
 
-\emph{Is it the best detector?} Not uniformly. Spectral kurtosis misses fewer weak imprints
-(\MdrSkmTwenty\% at $-20$~dB) but overshoots its false-alarm target (\PfaSk\%), and the CNN does the
-same (\PfaCnn\%). On the threshold-free AUC the observer is highest at the hardest SNRs
-(\AucOursmTwenty{} vs.\ \AucSkmTwenty{} for spectral kurtosis and \AucCnnmTwenty{} for the CNN at
-$-20$~dB; Table~\ref{tab:auc}). The MDR gap at $-20$~dB therefore comes partly from where each
-method's calibrated threshold lands, not only from separability. The CRLB floor
-(\MdrFloormTwenty\% at $-20$~dB) is far below every method. Real detectors are limited by the
-heavy-tailed noise and weak media ENF, not by the estimation bound.
+\emph{Is it the best detector?} Not uniformly. With calibrated thresholds, spectral kurtosis
+misses fewer weak imprints (\MdrSkmTwenty\% at $-20$~dB against \MdrOursmTwenty\%) but overshoots
+its false-alarm target (\PfaSk\%), and the CNN does the same (\PfaCnn\%). Table~\ref{tab:e1matched}
+removes the threshold from the comparison by reading every method's MDR at the same exact test
+$P_{FA}$. At 1\%, spectral kurtosis and the observer miss \MdrMatchOneSkmTwenty\% and
+\MdrMatchOneOursmTwenty\% of $-20$~dB imprints. At 3\% they miss \MdrMatchThreeSkmTwenty\% and
+\MdrMatchThreeOursmTwenty\%. Both differences are well inside the seed spread. The gap between the
+observer's calibrated MDR at $-20$~dB (\MdrOursmTwenty\%) and its matched value is the cost of
+placing the threshold with \NCalHzeroMin--\NCalHzeroMax{} calibration trials. Its achieved test
+$P_{FA}$ (\PfaOurs\%) is the closest to target, and the price is paid in weak-attack misses. In
+seed 42, for example, the calibrated threshold gives \SeedFtTwoOursPfa\% false alarms and
+\SeedFtTwoOursMdr\% missed detections at $-20$~dB, while the matched threshold gives
+\SeedFtTwoOursMatch\%. The AUCs at $-20$~dB are \AucOursmTwenty{} (seed interval
+\AucOursmTwentyLo--\AucOursmTwentyHi) and \AucSkmTwenty{} (\AucSkmTwentyLo--\AucSkmTwentyHi)
+(Table~\ref{tab:auc}). The intervals overlap, so we do not claim that either is better at this
+SNR. The seed dependence is large. In seed 202 the matched MDR at $-20$~dB is
+\SeedTwoOhTwoSkMatch\% for spectral kurtosis and \SeedTwoOhTwoOursMatch\% for the observer, against
+\SeedOtherSkMatchMin--\SeedOtherSkMatchMax\% and \SeedOtherOursMatchMin--\SeedOtherOursMatchMax\% in
+the other seeds. The saved trial-level arrays (\path{artifacts/anomaly_audit.json}) do not
+establish why this split is harder for both methods, so we report it as observed and do not
+assert a cause. The CRLB floor (\MdrFloormTwenty\% at $-20$~dB) is far below every method. In every
+seed and SNR, at most \FloorMaxTrialsBelowZ{} attacked trial has a matched-filter distance below the
+detection threshold. For seed 202 at $-5$~dB the floor is \FloorTwoOhTwoMfive\%. Real detectors are limited by the heavy-tailed noise, weak media ENF and finite
+calibration data, not by the estimation bound.
+
+\begin{table*}[t]
+\centering
+\caption{E1 at matched operating points: MDR (\%) at an exact test $P_{FA}$ of 1\% and 3\%, read
+from each seed's test ROC by linear interpolation (mean$\pm$s.d.\ over five seeds). These values use
+test labels to place the threshold. They measure separability, not the performance of a deployed
+detector, whose threshold must come from calibration data (Table~\ref{tab:e1}).}
+\label{tab:e1matched}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\input{generated/tab_e1_matched.tex}
+\end{table*}
 
 \begin{table}[t]
 \centering
@@ -88,10 +120,12 @@ heavy-tailed noise and weak media ENF, not by the estimation bound.
 is on C.} Supported: with $K=2$ the MDR at $-20$~dB rises from \MdrOursmTwenty\% to
 \MdrKtwomTwenty\%. \emph{H2: the media cross-check carries information that rigidity alone does
 not.} Supported: without it MDR at $-20$~dB is \MdrNoMediamTwenty\%. \emph{H3: scattering helps.}
-Not supported on E1. Without scattering the verifier misses fewer weak imprints
-(\MdrNoScatmTwenty\%), but its achieved $P_{FA}$ (\PfaNoScat\%) overshoots the target. With 172
-features and about 715 training trials, the scattering block mainly makes the score distribution
-on clean data wider, so a conservative threshold results. The training-free rigidity statistic is
+Not supported on E1. Without scattering the verifier misses fewer weak imprints with calibrated
+thresholds (\MdrNoScatmTwenty\%), but its achieved $P_{FA}$ (\PfaNoScat\%) overshoots the target.
+At matched test $P_{FA}$ the two variants are indistinguishable (\MdrMatchOneNoScatmTwenty\% and
+\MdrMatchOneOursmTwenty\% at 1\%; Table~\ref{tab:e1matched}). Scattering does matter under
+stress. Removing it more than doubles the false alarms with heavy motor starts (E2, $\kappa=3$) and
+with the UPS on battery (E3, no state information); see below. The training-free rigidity statistic is
 the best-calibrated variant ($P_{FA}=\PfaAnalytic$\%) but has a non-vanishing MDR at high SNR. The
 2-of-3 vote names arm C correctly in \LocmTwenty\% of attacked trials at $-20$~dB and in \LocZero\%
 at $\ge0$~dB.
@@ -114,10 +148,14 @@ the measured inrush, spectral kurtosis rises to \EtwoPfaSkThree\% and the CNN to
 Both mistake the inrush for a keyed imprint. The observer rises to \EtwoPfaOursThree\%, about a
 third of the spectral-kurtosis rate but still ten times its target.
 
-The ablation without branch current gives \EtwoPfaOursThreeNoRL\%, statistically the same. We
-therefore cannot credit the RL-EKF for this robustness at these drop amplitudes. The robustness
-comes from the multi-arm features: an inrush on C changes the waveform of C but not its phase
-relation to M and U, or its agreement with the media. Fig.~\ref{fig:transient} shows the RL
+The ablation without branch current gives \EtwoPfaOursThreeNoRL\%, within the seed spread. We
+therefore cannot credit the RL-EKF for this robustness at these drop amplitudes. The scattering
+block, by contrast, is needed: without it the observer's false alarms rise to
+\EtwoPfaNoScatOne\% at $\kappa=1$ and \EtwoPfaNoScatThree\% at $\kappa=3$, close to spectral
+kurtosis, while its MDR at $-10$~dB stays low (\EtwoMdrNoScatThreemTen\%). No fit or calibration
+trial contains a motor start, so this is a transfer result, not learned motor rejection. Our
+trial-level outputs show that the effect is there but do not identify which features cause it,
+so we do not offer a mechanism. Fig.~\ref{fig:transient} shows the RL
 mechanism on one window. The RL-EKF residual follows the imprint ($\rho=\FigThreeRhoImp$) while
 its correlation with the inrush drop falls from \FigThreeRhoDropDv{} in $v_M-v_C$ to
 \FigThreeRhoDropRes. However, the residual RMS also falls during motor running (Fig.~\ref{fig:transient}d):
@@ -147,8 +185,10 @@ as Theorem~\ref{thm:rigid}(ii) predicts; a UPS on battery weakens the two edges 
 
 \begin{table}[t]
 \centering
-\caption{E3: UPS on battery (free-running inverter). E4: imprint on the main-bus arm instead of
-the camera branch. MDR and $P_{FA}$ in \%, five seeds.}
+\caption{E3: UPS on battery (free-running inverter), grouped by the operational information each
+method receives, so rows within a group are matched. E4: imprint on the main-bus arm instead of
+the camera branch. Achieved test $P_{FA}$ and MDR in \%, mean$\pm$s.d.\ over five seeds; same
+recording-level splits and calibration recordings for every method.}
 \label{tab:e34}
 \footnotesize\setlength{\tabcolsep}{2.2pt}
 \resizebox{\columnwidth}{!}{\input{generated/tab_e34.tex}}
@@ -159,16 +199,55 @@ lock (PLV \PLVSyncMC). On battery, the inverter drifts away, and the edges M--U 
 \PLVBattMU, while M--C stays at \PLVBattMC. An imprint on C at $+10$~dB reverses the pattern: M--C
 and C--U fall to \PLVAttMC, while M--U stays at \PLVAttMU.
 
-This matters operationally (Table~\ref{tab:e34}). The CNN, trained in synchronised mode, raises an
-alarm on \EthreePfaCnn\% of clean battery-mode trials. The observer with synchronised-mode
-thresholds rises to \EthreePfaOursSync\%. If the UPS state is known, which online UPS units
-report, then dropping arm U (the $K{=}2$ fallback) restores $P_{FA}=\EthreePfaOursKtwo\%$ with an
-MDR of \EthreeMdrOursKtwoZero\% at 0~dB.
+This matters operationally (Table~\ref{tab:e34}). Without UPS-state information, the CNN
+raises an alarm on \EthreePfaCnn\% of clean battery-mode trials, the observer on
+\EthreePfaOursSync\%, and the observer without scattering on \EthreePfaNoScatSync\%. Spectral
+kurtosis and single-bus correlation do not use arm U and are unaffected (\EthreePfaSk\% and
+\EthreePfaNag\%). Online UPS units report their state, so the fair comparison gives that state to
+every learned method. With the state known, dropping arm U works equally well for both learned
+methods. The three-channel CNN reaches $P_{FA}=\EthreePfaCnnKtwo\%$ with \EthreeMdrCnnKtwoZero\% MDR
+at 0~dB, and the $K{=}2$ observer reaches \EthreePfaOursKtwo\% and \EthreeMdrOursKtwoZero\%. The
+observer's advantage in E3 therefore came from the CNN being denied the UPS state, not from the
+architecture. With the state available, the two learned methods differ only when it is used to
+recalibrate a four-channel model on battery-mode recordings. The recalibrated CNN keeps false alarms at
+\EthreePfaCnnRecal\% but misses \EthreeMdrCnnRecalZero\% of attacks at 0~dB, whereas the
+recalibrated observer misses \EthreeMdrOursRecalZero\%.
 
 E4 tests Theorem~\ref{thm:rigid}(iii). When the imprint is placed on the main-bus arm, a two-arm
 verifier that trusts M misses \EfourMdrTwoArmZero\% of attacks at 0~dB and \EfourMdrTwoArmpTen\% at
-$+10$~dB. The three-arm observer misses \EfourMdrOursZero\% and \EfourMdrOurspTen\%, and the 2-of-3
-vote names M in \LocMZero\% and \LocMpTen\% of the attacked trials.
+$+10$~dB. Spectral kurtosis, which inspects only the camera branch, misses \EfourMdrSkZero\% and
+\EfourMdrSkpTen\%. The three-arm observer misses \EfourMdrOursZero\% and \EfourMdrOurspTen\%
+(\EfourMdrNoScatZero\% and \EfourMdrNoScatpTen\% without scattering), and the 2-of-3 vote names M in
+\LocMZero\% and \LocMpTen\% of the attacked trials.
+
+\subsection{E5: zero-shot replay on real rolling-shutter optical ENF}
+\begin{table}[t]
+\centering
+\caption{E5: zero-shot transfer of ENF-WHU-trained and ENF-WHU-calibrated detectors to real
+rolling-shutter optical ENF (Section~\ref{sec:e5protocol}). Paired design: \EfiveNWin{} unique
+non-overlapping 60~s windows of one video, each the base of one genuine and two replay trials;
+five seeds re-draw donors (\EfiveNDonors{} unique ENF-WHU test recordings) and sensor noise, giving
+\EfiveNPerCond{} trials per condition. ``Windows'' counts windows with at least one error. The 95\%
+Wilson interval uses $n=\EfiveNWin$ windows, not the \EfiveNPerCond{} trials.}
+\label{tab:e5}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{generated/tab_e5.tex}}
+\end{table}
+
+Table~\ref{tab:e5} transfers the E1 detectors, unchanged, to media ENF read from the rows of a real
+rolling-shutter video. On the \EfiveNWin{} genuine windows, the observer raised no false alarm in
+any seed (\EfivePfaOursErr/\EfiveNPerCond{} trials). Spectral kurtosis and the training-free
+rigidity statistic each raised one (\EfivePfaSkErr{} and \EfivePfaAnalyticErr). Under replay, the
+single-bus check failed in every window: it missed \EfiveMdrZeroNag\% of replays at 0~dB and
+\EfiveMdrpTenNag\% at $+10$~dB, where the imprint captures the camera branch
+(Lemma~\ref{lem:capture}). The observer and spectral kurtosis missed none. These counts show that
+the ENF-WHU thresholds did not break on media from a different sensor modality and grid. With
+$n=\EfiveNWin$ windows, however, they cannot separate the three detectors that make zero or one
+error. The upper ends of their 95\% intervals are \EfivePfaOursHi--\EfivePfaSkHi\%. Because $H_0$
+media is optical and $H_1$ donor media is audio, a detector could in principle separate the
+hypotheses by modality. The observer's media features compare the media ENF trace with the bus
+arms and do not see the raw waveform, but E5 does not rule out a modality effect. It is a
+feasibility check on real optical ENF, not a measurement of operational error rates.
 
 \subsection{Closing the command channel}
 \begin{figure*}[t]

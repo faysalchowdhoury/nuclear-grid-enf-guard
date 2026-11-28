@@ -120,7 +120,11 @@ C(A)=\int_{2\,\mathrm{MHz}}^{30\,\mathrm{MHz}}\log_2\!\Big(1+\frac{S(f)\,|H(f)|^
 \end{equation}
 where $S(f)$ is the transmit power spectral density, $|H(f)|^2$ the cable and coupling loss, $N(f)$
 the background noise, and $A$ the attenuation of a power-line filter inserted at the camera
-branch. Steering an ENF imprint needs roughly one 16-bit set-point per second plus framing,
+branch. $|H(f)|^2$ combines Zimmermann--Dostert cable loss~\cite{zimmermann2002multipath} with a
+fixed 20~dB coupling loss. That value models a \emph{direct tap inside the distribution panel that
+feeds the camera branch}. It does not model propagation across a plant step-down transformer,
+which would add high-frequency loss and weaken the attacker's channel. The capacities below are
+therefore conservative from the defender's side. Steering an ENF imprint needs roughly one 16-bit set-point per second plus framing,
 $R_{\mathrm{cmd}}\approx32$~b/s. The minimum attenuation $A_{\min}$ solves $C(A_{\min})=R_{\mathrm{cmd}}$.
 At large $A$, $C(A)\approx10^{-A/10}\ln^{-1}2\int S|H|^2/N\,df$, so $A_{\min}$ grows only
 logarithmically with the attacker's power.

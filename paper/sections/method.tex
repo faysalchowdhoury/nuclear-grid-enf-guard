@@ -48,9 +48,13 @@ v_C=g\,\mathrm{Re}\{e^{-j\delta}z_M\}-R\,i_C-L\,\frac{di_C}{dt}+e,\qquad L\frac{
 where $z_M$ is the analytic signal of $v_M$. The state is $[g,\delta,R,L]$. Two design choices
 follow from a failure we observed. If $(g,\delta)$ and $(R,L)$ are allowed to drift, they absorb a
 50~Hz imprint, because the imprint is nearly collinear with the 50~Hz current. Instead,
-$(g,\delta)$ are fixed by an attack-free commissioning calibration. $(R,L)$ start from a
-commissioning prior (median of the PLAID identification, $\sigma_R=0.4$, $\sigma_L=0.2$~mH) and may
-drift only slowly ($q_R=10^{-12}$ per sample). Legitimate inrush is then explained by~\eqref{eq:kvl},
+$(g,\delta)$ are not estimated online. They are held at their attack-free commissioning
+calibration values, $g=1$ and $\delta=0$ for co-located calibrated sensors, through zero process
+noise and a $10^{-12}$ prior variance. $R$ starts from a commissioning prior (median of the PLAID
+identification, $\sigma_R=0.4$) and may drift only slowly ($q_R=10^{-12}$ per sample). $L$ starts
+at $L_0=0$. It was not identifiable at mains frequency on PLAID (Section~\ref{sec:gate0}) and its
+50~Hz drop is negligible, so it is kept only as a tightly constrained state
+($\sigma_L=2\times10^{-4}$, $q_L=10^{-14}$) that can absorb $di/dt$ transients. Legitimate inrush is then explained by~\eqref{eq:kvl},
 and the innovation $e$ keeps what the circuit cannot explain.
 
 \subsection{Wavelet scattering of the innovation}
@@ -125,7 +129,39 @@ Every non-overlapping window gives an attack-free trial. The first three windows
 also give one attack trial per SNR in $\{-20,-15,\dots,+10\}$~dB, with a donor recording from the
 same split. Arm sensor SNRs are 30~dB (M, U) and 20~dB (C), using real ENF-free noise. Seeds are
 42, 101, 202, 303 and 404. Per seed there are on average \NFit{} fit, \NCal{} calibration and
-\NTest{} test trials (\NTestHzero{} attack-free).
+\NTest{} test trials. The test trials comprise \NTestHzero{} attack-free trials (one per distinct
+window) and \NTestHonePerSnr{} attacked trials per SNR, drawn from only \NUTestRec{} test recordings
+per seed (\NUFitRec{} fit and \NUCalRec{} calibration recordings). The attacked trials reuse \NUTestHoneBase{} base windows,
+which also appear as attack-free trials, and \NUTestDonors{} donor recordings, so trials are not
+independent samples. The calibration set has \NCalHzeroMin--\NCalHzeroMax{} attack-free trials
+from \NUCalRec{} recordings, which limits how precisely a 1\% threshold can be set. The seeds
+re-split the same \NRecIncluded{} recordings, so they measure sensitivity to the split rather than
+independent replication.
+
+\subsection{E5: zero-shot replay on real optical ENF}
+\label{sec:e5protocol}
+E5 is a \emph{controlled replay-injection experiment on real rolling-shutter optical ENF}. It is not
+a physical compromise of a camera. Its source is the single matched Zenodo pair used in Gate~0: the
+video \path{MOV1_20190505_110016A} and the mains recording
+\path{74852a0e021cL_tensiunator3_20190505_110029}. With $\tau$ denoting mains-file time, the
+Gate~0 alignment (video time $=\tau+\EfiveLag$~s) gives \EfiveNWin{} non-overlapping half-open
+windows $[60k,60k+60)$~s, $k=0,\dots,10$. These windows are the complete optical evaluation set. The
+optical ENF is re-extracted with the observer's media framing (8~s frames, 1~s hop) at the Gate~0
+read-out time ($T_{ro}=\EfiveTroMs$~ms, not re-estimated). It agrees with the mains ENF of every
+window ($\rho=\EfiveRhoMin$--\EfiveRhoMax). The bus arms M and C are the mains window with
+independent real ENF-free sensor noise, as in E1, and U is the modelled synchronised UPS.
+
+The transfer is zero-shot. Every model and threshold comes from the ENF-WHU fit and calibration
+recordings of the same seed, and nothing is trained, tuned or recalibrated on the video. The design
+is paired. Each window is the base of one genuine trial ($H_0$: optical ENF and clean mains) and,
+reusing the same window, of one replay trial at each of 0 and $+10$~dB ($H_1$: the media is
+replaced by a donor's ENF and the donor's mains reference is imprinted on C). Donors come only
+from the seed's held-out ENF-WHU \emph{test} recordings. ENF-WHU contains no video, so donor media
+is audio ENF. $H_0$ and $H_1$ media therefore differ in modality as well as in content. Five
+seeds re-draw donors and sensor noise. They give \EfiveNTrials{} trials (\EfiveNPerCond{} per
+condition) from \EfiveNWin{} unique windows and \EfiveNDonors{} unique donor recordings. The
+window, not the trial, is the unit of evidence. We report error counts, the number of windows
+with at least one error, and a Wilson 95\% interval computed with $n=\EfiveNWin$.
 
 \subsection{Baselines and metrics}
 Each baseline answers one question. \emph{Single-bus ENF correlation}~\cite{nagothu2019detecting}:
@@ -133,9 +169,21 @@ what does the current practice achieve when its reference can be reached? \emph{
 1D-CNN} (four conv layers on raw 200~Hz waveforms of all arms and the media, the same inputs as
 ours): is the physics structure needed, or does a generic learner suffice? \emph{Spectral
 kurtosis}~\cite{antoni2006spectral}: does a classic non-stationarity detector see the imprint?
-The primary metric is the missed-detection rate (MDR) at $P_{FA}=1\%$, because in a
-zero-passenger, integrity-first site a missed intrusion costs more than an investigated alarm.
-AUC is reported as a threshold-free check. The \emph{CRLB floor} is the MDR of an ideal
+Every method uses the same recording-level partitions, and every learned method uses the same
+fit recordings and the same calibration recordings for its threshold. Operational information is
+matched as well. In E3, any method that is told the UPS state may use it in the same way: the
+CNN gets a $K{=}2$ variant with the same architecture and epoch/optimiser budget on the three
+channels (M, C, media), and the recalibrated variants of the CNN and the observer receive the
+same battery-mode calibration recordings.
+The primary metric is the missed-detection rate (MDR) at $P_{FA}=1\%$, because at a site where
+integrity outranks availability a missed intrusion costs more than an investigated alarm.
+Thresholds are calibrated, so the achieved test $P_{FA}$ differs between methods. We therefore also
+report the MDR at an exact test $P_{FA}$ of 1\% and 3\%, read from each seed's test ROC by linear
+interpolation. That number uses test labels and is not an operational detector. It separates
+feature separability from the variance of a threshold set on fewer than 100 calibration trials.
+AUC is reported as a threshold-free check. Spreads are standard deviations over the five seeds.
+Because the seeds share recordings, we treat seed-level intervals as descriptive and do not claim
+differences that are smaller than the seed spread. The \emph{CRLB floor} is the MDR of an ideal
 matched-filter detector of the frequency deviation that the imprint induces on arm C relative to
 M, with per-second estimation variance exactly at~\eqref{eq:crlb} (Gaussian approximation). It
 bounds what any unbiased-estimator rigidity test can achieve. It does not bound the media

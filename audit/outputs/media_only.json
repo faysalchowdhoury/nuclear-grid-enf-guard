@@ -1,0 +1,58 @@
+{
+ "per_seed": {
+  "42": {
+   "n": 42,
+   "ours_alarms": 0,
+   "nagothu_alarms": 19,
+   "analytic_alarms": 0,
+   "E5_n": 22,
+   "E5_ours_alarms": 0,
+   "E5_nagothu_alarms": 8
+  },
+  "101": {
+   "n": 42,
+   "ours_alarms": 0,
+   "nagothu_alarms": 33,
+   "analytic_alarms": 1,
+   "E5_n": 22,
+   "E5_ours_alarms": 0,
+   "E5_nagothu_alarms": 18
+  },
+  "202": {
+   "n": 42,
+   "ours_alarms": 3,
+   "nagothu_alarms": 24,
+   "analytic_alarms": 1,
+   "E5_n": 22,
+   "E5_ours_alarms": 1,
+   "E5_nagothu_alarms": 16
+  },
+  "303": {
+   "n": 42,
+   "ours_alarms": 3,
+   "nagothu_alarms": 17,
+   "analytic_alarms": 1,
+   "E5_n": 22,
+   "E5_ours_alarms": 1,
+   "E5_nagothu_alarms": 11
+  },
+  "404": {
+   "n": 42,
+   "ours_alarms": 2,
+   "nagothu_alarms": 16,
+   "analytic_alarms": 1,
+   "E5_n": 22,
+   "E5_ours_alarms": 0,
+   "E5_nagothu_alarms": 7
+  }
+ },
+ "total": {
+  "n": 210,
+  "ours_alarms": 8,
+  "nagothu_alarms": 109,
+  "analytic_alarms": 4,
+  "E5_n": 110,
+  "E5_ours_alarms": 2,
+  "E5_nagothu_alarms": 60
+ }
+}
